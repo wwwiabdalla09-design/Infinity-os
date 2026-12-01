@@ -1,48 +1,155 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Infinity S</title>
-  <style>
-    body {
-      margin: 0;
-      background: #080d18;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
-
-    .desktop {
-      padding: 60px 20px;
-    }
-
-    h1 {
-      color: #00c8ff;
-      font-size: 42px;
-    }
-
-    p {
-      color: #aab8cc;
-    }
-
-    button {
-      background: #087ca7;
-      color: white;
-      border: 0;
-      padding: 14px 25px;
-      border-radius: 10px;
-      font-size: 17px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infinity S</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(ellipse at 20% 20%, #174d70, transparent 45%),
+    radial-gradient(ellipse at 80% 80%, #35245f, transparent 45%),
+    linear-gradient(135deg, #071321, #101a35);
+}
+.topbar {
+  height: 38px;
+  background: #101827cc;
+  backdrop-filter: blur(18px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  font-size: 13px;
+}
+.logo { color: #54d7ff; font-weight: bold; }
+.desktop {
+  height: calc(100vh - 38px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 85px;
+}
+h1 {
+  font-size: 42px;
+  margin: 0;
+  color: #65dfff;
+  letter-spacing: 2px;
+}
+.subtitle {
+  color: #c1d4e8;
+  margin-top: 10px;
+}
+.dock {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  padding: 12px 18px;
+  border: 1px solid #ffffff35;
+  border-radius: 22px;
+  background: #ffffff20;
+  backdrop-filter: blur(22px);
+}
+.app {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  border: 0;
+  background: #172e4b;
+  color: white;
+  font-size: 23px;
+}
+.app:active { transform: scale(.9); }
+.window {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(85%, 340px);
+  padding: 25px;
+  text-align: center;
+  border: 1px solid #ffffff40;
+  border-radius: 20px;
+  background: #14253deF;
+  box-shadow: 0 15px 60px #0009;
+}
+.window h2 { color: #65dfff; }
+.window button {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 20px;
+  background: #087ca7;
+  color: white;
+}
+</style>
 </head>
 <body>
-  <div class="desktop">
-    <h1>Infinity S</h1>
-    <p>مرحباً بك في نظام التشغيل الخاص بي</p>
-    <button onclick="alert('مرحباً بك في Infinity S!')">
-      ابدأ التشغيل
-    </button>
-  </div>
+
+<div class="topbar">
+  <span class="logo">∞ Infinity S</span>
+  <span id="clock">10:00</span>
+</div>
+
+<main class="desktop">
+  <h1>Infinity S</h1>
+  <p class="subtitle">عالمك الرقمي يبدأ من هنا</p>
+</main>
+
+<div class="dock">
+  <button class="app" onclick="openWindow('welcome')">∞</button>
+  <button class="app" onclick="openWindow('apps')">▦</button>
+  <button class="app" onclick="openWindow('settings')">⚙</button>
+</div>
+
+<div class="window" id="welcome">
+  <h2>مرحباً بك</h2>
+  <p>أهلاً بك في Infinity S</p>
+  <button onclick="closeWindows()">إغلاق</button>
+</div>
+
+<div class="window" id="apps">
+  <h2>التطبيقات</h2>
+  <p>مساحة تطبيقات Infinity S</p>
+  <button onclick="closeWindows()">إغلاق</button>
+</div>
+
+<div class="window" id="settings">
+  <h2>الإعدادات</h2>
+  <p>إعدادات النظام قيد التطوير</p>
+  <button onclick="closeWindows()">إغلاق</button>
+</div>
+
+<script>
+function openWindow(id) {
+  closeWindows();
+  document.getElementById(id).style.display = "block";
+}
+function closeWindows() {
+  document.querySelectorAll(".window").forEach(w => {
+    w.style.display = "none";
+  });
+}
+function updateClock() {
+  document.getElementById("clock").textContent =
+    new Date().toLocaleTimeString("ar", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+}
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+
 </body>
 </html>
