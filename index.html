@@ -69,28 +69,45 @@ h1{font-size:42px;color:#65dfff;margin:0}
  background:#087ca7;color:white;margin:5px
 }
 .fileitem{
- padding:12px;background:#ffffff12;border-radius:9px;margin:8px 0
+ 
+.system-info{
+ display:flex;
+ align-items:center;
+ gap:16px;
+ font-size:12px;
+ color:#dcecff;
 }
-.minimized{
- position:fixed;bottom:82px;left:12px;z-index:999;
- display:flex;gap:6px;flex-wrap:wrap;max-width:85%
+#systemStatus{
+ color:#65e6a5;
 }
-.minimized button{
- background:#17334e;color:white;border:1px solid #ffffff35;
- border-radius:9px;padding:8px
+#date{
+ color:#b9cce0;
 }
-@media(max-width:500px){
- .win{top:65px;width:94%;height:65vh}
- .app{width:43px;height:43px}
+#clock{
+ font-weight:bold;
+ color:#ffffff;
+ direction:ltr;
 }
-</style>
+.topbar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:12px 18px;
+}
+
 </head>
 <body>
 
+
 <div class="topbar">
  <span class="logo">∞ Infinity S</span>
- <span id="clock"></span>
+ <div class="system-info">
+  <span id="systemStatus">● النظام يعمل</span>
+  <span id="date"></span>
+  <span id="clock"></span>
+ </div>
 </div>
+
 
 <main class="desktop">
  <h1>Infinity S</h1>
@@ -179,16 +196,29 @@ h1{font-size:42px;color:#65dfff;margin:0}
 </div>
 
 <script>
-let topZ=20;
-function openWin(id){
- const w=document.getElementById(id);
- w.style.display='flex';
- w.dataset.minimized='false';
- w.style.zIndex=++topZ;
- document.querySelectorAll('.minimized button[data-id="'+id+'"]').forEach(b=>b.remove());
+
+function updateSystemInfo(){
+ const now = new Date();
+
+ document.getElementById('clock').textContent =
+  now.toLocaleTimeString('ar', {
+   hour:'2-digit',
+   minute:'2-digit',
+   second:'2-digit'
+  });
+
+ document.getElementById('date').textContent =
+  now.toLocaleDateString('ar', {
+   weekday:'long',
+   year:'numeric',
+   month:'long',
+   day:'numeric'
+  });
 }
-function closeWin(id){
- document.getElementById(id).style.display='none';
+
+updateSystemInfo();
+setInterval(updateSystemInfo, 1000);
+
  document.querySelectorAll('.minimized button[data-id="'+id+'"]').forEach(b=>b.remove());
 }
 function minWin(id){
