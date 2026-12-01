@@ -4,780 +4,602 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#05091b">
+<meta name="theme-color" content="#070b19">
 <title>Infinity S 4.0</title>
 
 <style>
-:root{
-  --bg:#05091b;
-  --panel:rgba(9,20,48,.78);
-  --panel2:rgba(30,48,91,.55);
-  --text:#f5f8ff;
-  --muted:#a7b8dc;
-  --accent:#42aaff;
-  --purple:#a46cff;
-  --border:rgba(111,174,255,.28);
-  --shadow:0 20px 65px rgba(0,0,0,.45);
+:root {
+  --bg:#070b19;
+  --panel:rgba(13,22,45,.78);
+  --panel2:rgba(20,32,62,.88);
+  --line:rgba(139,170,255,.19);
+  --text:#f4f6ff;
+  --muted:#9aa9ca;
+  --blue:#55aaff;
+  --purple:#a879ff;
+  --cyan:#55e6ee;
+  --shadow:0 18px 55px rgba(0,0,0,.38);
 }
 *{box-sizing:border-box}
 body{
-  margin:0;min-height:100vh;overflow:hidden;
-  font-family:Arial,sans-serif;color:var(--text);
-  background:
-    radial-gradient(ellipse at 50% 42%,rgba(26,105,255,.2),transparent 42%),
-    radial-gradient(ellipse at 80% 70%,rgba(130,48,255,.19),transparent 40%),
-    radial-gradient(ellipse at 15% 15%,rgba(0,153,255,.16),transparent 35%),
-    linear-gradient(135deg,#020616,#07142e 55%,#100b29);
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  font-family:Arial,sans-serif;
+  color:var(--text);
+  background:var(--bg);
 }
-body::before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  opacity:.8;
-  background-image:
-    radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 60%),
-    radial-gradient(1px 1px at 80px 90px,#8fcaff 50%,transparent 60%),
-    radial-gradient(2px 2px at 150px 40px,#fff 50%,transparent 60%),
-    radial-gradient(1px 1px at 220px 120px,#c9a5ff 50%,transparent 60%),
-    radial-gradient(1px 1px at 270px 20px,#fff 50%,transparent 60%);
-  background-size:300px 180px;
-}
-body::after{
-  content:"";position:fixed;width:650px;height:650px;border-radius:50%;
-  left:50%;top:27%;transform:translateX(-50%);
-  border:1px solid rgba(70,150,255,.13);
-  box-shadow:0 0 100px rgba(0,110,255,.12),inset 0 0 90px rgba(80,90,255,.1);
-  pointer-events:none;
-}
-body.light{
-  --panel:rgba(237,244,255,.84);
-  --panel2:rgba(205,222,255,.65);
-  --text:#172344;--muted:#526486;
-  --border:rgba(45,91,170,.2);
-  --shadow:0 20px 65px rgba(35,60,110,.2);
-  background:linear-gradient(135deg,#dceaff,#eef1ff 55%,#e4d9ff);
-}
-body.light::before{opacity:.12}
 button,input,textarea{font:inherit}
-button{cursor:pointer;-webkit-tap-highlight-color:transparent}
-
-/* الشريط العلوي */
+button{cursor:pointer;color:inherit}
+#space{
+  position:fixed;inset:0;overflow:hidden;z-index:-2;
+  background:
+    radial-gradient(ellipse at 15% 20%,rgba(63,79,180,.28),transparent 35%),
+    radial-gradient(ellipse at 85% 75%,rgba(104,44,174,.26),transparent 35%),
+    radial-gradient(ellipse at 50% 45%,#111b3c,#070b19 72%);
+}
+#space:before,#space:after{
+  content:"";position:absolute;inset:-50%;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%,#fff 50%,transparent 60%),
+    radial-gradient(1px 1px at 30% 70%,#fff 50%,transparent 60%),
+    radial-gradient(2px 2px at 65% 30%,#b9d9ff 50%,transparent 60%),
+    radial-gradient(1px 1px at 80% 60%,#fff 50%,transparent 60%),
+    radial-gradient(1px 1px at 45% 45%,#fff 50%,transparent 60%),
+    radial-gradient(2px 2px at 90% 15%,#b5aaff 50%,transparent 60%);
+  background-size:330px 300px;
+  opacity:.55;
+  animation:stars 100s linear infinite;
+}
+#space:after{
+  background-size:470px 390px;
+  opacity:.3;animation-duration:150s;animation-direction:reverse;
+}
+@keyframes stars{to{transform:translate(180px,100px)}}
+body.light{
+  --bg:#dce8ff;--panel:rgba(239,245,255,.86);
+  --panel2:rgba(226,236,255,.95);
+  --line:rgba(42,80,150,.2);
+  --text:#172440;--muted:#586b91;
+  --shadow:0 18px 45px rgba(30,50,90,.17);
+}
+body.light #space{
+  background:
+    radial-gradient(ellipse at 20% 20%,#d1dfff,transparent 40%),
+    radial-gradient(ellipse at 80% 80%,#e5d5ff,transparent 40%),
+    linear-gradient(135deg,#dce8ff,#f2f5ff);
+}
+body.light #space:before,body.light #space:after{opacity:.16}
 .topbar{
-  height:68px;padding:0 22px;display:flex;align-items:center;
-  justify-content:space-between;gap:15px;position:relative;z-index:50;
-  background:rgba(3,9,27,.7);
-  border-bottom:1px solid var(--border);
-  backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);
+  position:absolute;top:0;left:0;right:0;height:48px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;background:rgba(7,12,29,.48);
+  border-bottom:1px solid var(--line);backdrop-filter:blur(18px);
+  z-index:10;
 }
-body.light .topbar{background:rgba(230,239,255,.8)}
-.brand{display:flex;align-items:center;gap:10px;min-width:160px}
-.brand-logo{
-  font-size:42px;color:#65c6ff;
-  text-shadow:0 0 12px #168dff,0 0 28px #168dff;
-}
-.brand-name{font-size:19px;font-weight:bold;letter-spacing:2px}
-.brand-version{font-size:10px;color:var(--muted);margin-top:4px}
-.search{
-  width:min(390px,36vw);position:relative;
-}
-.search input{
-  width:100%;border:1px solid rgba(86,158,255,.48);
-  border-radius:30px;padding:12px 43px 12px 15px;
-  background:rgba(16,42,91,.6);color:var(--text);
-  outline:none;box-shadow:0 0 25px rgba(0,120,255,.12);
-}
-.search span{position:absolute;right:15px;top:10px;font-size:19px}
-.top-info{display:flex;align-items:center;gap:13px;color:var(--muted);font-size:12px}
-.online-dot{
-  display:inline-block;width:8px;height:8px;border-radius:50%;
-  background:#37e9a2;box-shadow:0 0 12px #37e9a2;margin-left:5px;
-}
-.top-button{
-  color:var(--text);background:var(--panel2);
-  border:1px solid var(--border);border-radius:10px;padding:9px 12px;
-}
-
-/* تخطيط سطح المكتب */
+body.light .topbar{background:rgba(235,242,255,.65)}
+.brand{font-weight:bold;letter-spacing:1px;color:var(--text)}
+.brand span{color:var(--cyan)}
+.top-right{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--muted)}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#45e5a3;display:inline-block}
 .desktop{
-  height:calc(100vh - 68px);position:relative;z-index:1;
-  display:grid;grid-template-columns:245px 1fr;
-  gap:20px;padding:22px 20px 105px;
+  position:absolute;inset:48px 0 85px;padding:24px;
 }
-.sidebar{
-  align-self:center;width:100%;padding:17px;
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:22px;backdrop-filter:blur(25px);
-  box-shadow:var(--shadow),0 0 25px rgba(0,120,255,.1);
+.welcome{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-58%);
+  text-align:center;width:min(90%,460px);pointer-events:none;
 }
-.sidebar-heading{
-  display:flex;justify-content:space-between;align-items:center;
-  font-size:16px;font-weight:bold;margin:0 0 17px;
+.logo{
+  width:92px;height:92px;border-radius:28px;margin:auto auto 18px;
+  display:grid;place-items:center;font-size:42px;font-weight:bold;
+  color:white;background:linear-gradient(140deg,#318fff,#8e5aff 70%,#37d8e9);
+  box-shadow:0 0 45px #547cff55, inset 0 1px 8px #ffffff55;
+  border:1px solid #ffffff55;
 }
-.sidebar-item{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:8px;padding:12px 9px;margin:8px 0;
-  background:var(--panel2);border:1px solid var(--border);
-  border-radius:13px;font-size:13px;
+.welcome h1{font-size:30px;margin:0 0 8px;letter-spacing:2px}
+.welcome p{color:var(--muted);font-size:13px;line-height:1.8;margin:0}
+.version{font-size:11px;color:var(--cyan);margin-top:12px}
+.desktop-icons{
+  position:absolute;top:20px;right:20px;
+  display:grid;grid-template-columns:repeat(2,75px);gap:14px;
 }
-.sidebar-item button{
-  background:linear-gradient(120deg,#167dff,#795bff);
-  color:white;border:0;border-radius:9px;padding:7px 12px;font-size:11px;
+.desktop-icon{
+  border:1px solid var(--line);background:rgba(255,255,255,.055);
+  backdrop-filter:blur(16px);border-radius:17px;padding:12px 5px;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-size:11px;min-height:76px;transition:.2s;
 }
-.sidebar-icon{font-size:22px}
-.sidebar-footer{
-  border-top:1px solid var(--border);margin-top:14px;
-  padding-top:13px;text-align:center;color:var(--muted);font-size:11px;
+.desktop-icon:hover{background:rgba(100,150,255,.2);transform:translateY(-3px)}
+.desktop-icon .emoji{font-size:25px}
+.control{
+  position:absolute;top:62px;left:16px;width:210px;
+  padding:14px;border:1px solid var(--line);border-radius:19px;
+  background:var(--panel);backdrop-filter:blur(20px);box-shadow:var(--shadow);
 }
-.workspace{position:relative;min-width:0}
-.system-card{
-  position:absolute;top:5px;left:5px;width:210px;
-  padding:15px;border-radius:17px;
-  background:var(--panel);border:1px solid var(--border);
-  backdrop-filter:blur(20px);box-shadow:var(--shadow);
+.control h3{font-size:12px;margin:0 0 12px;color:var(--muted)}
+.control-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.control-btn{
+  border:1px solid var(--line);border-radius:12px;
+  background:rgba(110,145,220,.1);padding:12px 5px;
+  font-size:11px;text-align:center;
 }
-.system-card small{color:var(--muted);font-size:10px}
-.system-card strong{display:block;margin:12px 0;font-size:15px}
-.system-card .ready{color:#42e9a2}
-.hero{
-  position:absolute;top:24%;left:0;right:0;text-align:center;
-  pointer-events:none;user-select:none;
+.control-btn strong{display:block;font-size:20px;margin-bottom:6px}
+.control-btn.active{background:rgba(70,150,255,.28);border-color:#61aaff88}
+.control-foot{font-size:10px;color:var(--muted);margin-top:12px}
+.dock-wrap{
+  position:absolute;bottom:13px;left:50%;transform:translateX(-50%);
+  z-index:20;max-width:94%;overflow:visible;
 }
-.hero .eyebrow{
-  color:#9ccaff;font-size:12px;letter-spacing:6px;margin-bottom:17px;
-  text-shadow:0 0 15px #168dff;
-}
-.hero h1{
-  margin:0;font-size:clamp(43px,8vw,90px);letter-spacing:4px;
-  font-weight:900;
-  background:linear-gradient(100deg,#fff,#76c8ff 45%,#c6a1ff);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 23px rgba(45,144,255,.6));
-}
-.hero-line{
-  width:55%;height:2px;margin:18px auto;
-  background:linear-gradient(90deg,transparent,#168dff,#bd82ff,transparent);
-  box-shadow:0 0 18px #168dff;
-}
-.hero p{font-size:17px;margin:15px 0;color:var(--text)}
-.hero small{font-size:10px;letter-spacing:4px;color:var(--muted)}
-.desktop-label{
-  position:absolute;bottom:105px;left:10px;color:var(--muted);
-  font-size:10px;letter-spacing:1px;
-}
-
-/* مركز التحكم المنبثق */
-.control-panel{
-  position:fixed;top:78px;right:15px;width:min(290px,90vw);
-  padding:17px;border:1px solid var(--border);border-radius:20px;
-  background:var(--panel);backdrop-filter:blur(30px);
-  box-shadow:var(--shadow);z-index:100;display:none;
-}
-.control-panel.show{display:block}
-.control-panel h3{margin:0 0 15px}
-.control-item{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:11px;margin:8px 0;border-radius:12px;
-  background:var(--panel2);border:1px solid var(--border);font-size:12px;
-}
-.control-item button{
-  background:linear-gradient(120deg,#167dff,#795bff);
-  border:0;color:white;border-radius:8px;padding:7px 12px;
-}
-
-/* شريط التطبيقات */
 .dock{
-  position:fixed;bottom:17px;left:50%;transform:translateX(-50%);
-  display:flex;align-items:center;gap:9px;padding:10px 13px;
-  max-width:96vw;overflow-x:auto;
-  background:rgba(5,17,44,.82);border:1px solid rgba(100,175,255,.4);
-  border-radius:23px;backdrop-filter:blur(28px);
-  box-shadow:0 15px 55px rgba(0,0,0,.45),0 0 25px rgba(0,110,255,.13);
-  z-index:80;
+  display:flex;gap:9px;padding:10px 13px;
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:22px;backdrop-filter:blur(22px);box-shadow:var(--shadow);
 }
-body.light .dock{background:rgba(235,242,255,.9)}
 .dock button{
-  flex:0 0 auto;width:62px;height:62px;
-  border:1px solid var(--border);border-radius:17px;
-  background:linear-gradient(145deg,rgba(31,104,195,.5),rgba(75,52,145,.55));
-  color:var(--text);font-size:27px;transition:.2s;
+  width:47px;height:47px;border:1px solid transparent;border-radius:14px;
+  background:rgba(255,255,255,.07);font-size:23px;transition:.2s;
 }
-.dock button:active{transform:scale(.9)}
-.dock button:hover{transform:translateY(-5px);box-shadow:0 0 22px #258dff}
-.dock button.active{border-color:#62baff;box-shadow:0 0 15px rgba(40,140,255,.4)}
-.dock-divider{width:1px;height:42px;background:var(--border);flex:0 0 1px}
-.dock .mini-app{width:45px;height:45px;font-size:20px}
-
-/* النوافذ */
+.dock button:hover{transform:translateY(-7px);background:rgba(90,150,255,.25)}
+.dock button.running{border-color:#64c5ff88}
 .window{
-  position:absolute;top:55px;left:50%;transform:translateX(-50%);
-  width:min(740px,95%);height:min(610px,75vh);min-height:290px;
-  display:none;flex-direction:column;
-  color:var(--text);background:var(--panel);
-  border:1px solid var(--border);border-radius:20px;
-  box-shadow:var(--shadow),0 0 35px rgba(40,130,255,.1);
-  overflow:hidden;backdrop-filter:blur(30px);
-  z-index:10;animation:windowIn .2s ease;
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:min(650px,92vw);height:min(470px,72vh);
+  background:var(--panel2);border:1px solid var(--line);
+  border-radius:19px;box-shadow:var(--shadow);backdrop-filter:blur(25px);
+  display:none;flex-direction:column;overflow:hidden;z-index:30;
 }
 .window.open{display:flex}
-@keyframes windowIn{
-  from{opacity:0;transform:translateX(-50%) scale(.96)}
-  to{opacity:1;transform:translateX(-50%) scale(1)}
-}
 .window.maximized{
-  top:8px;left:8px;transform:none;
-  width:calc(100% - 16px);height:calc(100% - 110px);
+  width:calc(100vw - 24px);height:calc(100vh - 145px);
+  top:calc(50% - 5px);
 }
-.titlebar{
-  min-height:51px;display:flex;align-items:center;
-  justify-content:space-between;padding:0 15px;
-  background:linear-gradient(100deg,rgba(32,105,200,.25),rgba(133,75,190,.2));
-  border-bottom:1px solid var(--border);font-weight:bold;font-size:14px;
+.window-header{
+  height:47px;min-height:47px;padding:0 13px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--line);background:rgba(100,140,220,.07);
 }
-.window-actions{display:flex;gap:10px;direction:ltr}
+.window-title{font-size:13px;font-weight:bold}
+.window-actions{display:flex;gap:7px}
 .window-actions button{
-  width:13px;height:13px;padding:0;border:0;border-radius:50%;
+  border:1px solid var(--line);background:rgba(255,255,255,.08);
+  width:27px;height:27px;border-radius:8px;
 }
-.close-btn{background:#ff5f57}
-.minimize-btn{background:#febc2e}
-.maximize-btn{background:#28c840}
-.window-content{padding:17px;overflow:auto;flex:1}
+.window-actions .close{background:#e35d7166}
+.window-body{padding:15px;overflow:auto;flex:1}
+.app-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
 .action{
-  background:linear-gradient(120deg,#48b4ff,#a17aff);
-  color:#07152c;border:0;border-radius:10px;
-  padding:10px 13px;font-weight:bold;
+  border:1px solid var(--line);background:rgba(90,145,230,.13);
+  padding:9px 12px;border-radius:10px;font-size:12px;
 }
-.secondary{
-  background:var(--panel2);color:var(--text);
-  border:1px solid var(--border);border-radius:10px;padding:9px 12px;
+.action:hover{background:rgba(90,145,230,.27)}
+.input,.area{
+  width:100%;background:rgba(0,0,0,.15);color:var(--text);
+  border:1px solid var(--line);border-radius:10px;padding:11px;
+  outline:none;
 }
-input,textarea{
-  width:100%;background:var(--panel2);color:var(--text);
-  border:1px solid var(--border);border-radius:10px;padding:11px;outline:none;
+body.light .input,body.light .area{background:#ffffffaa}
+.area{min-height:190px;resize:vertical;line-height:1.7}
+.file-list{display:grid;gap:7px}
+.file-row{
+  display:flex;align-items:center;gap:10px;padding:11px;
+  background:rgba(120,150,220,.08);border:1px solid var(--line);
+  border-radius:11px;font-size:12px;
 }
-input:focus,textarea:focus{border-color:var(--accent)}
-textarea{resize:vertical;min-height:180px}
-.row{display:flex;gap:8px;margin-bottom:12px}
-.row>*{min-width:0}
-.muted{color:var(--muted);font-size:13px;line-height:1.7}
-.file-list{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
-  gap:10px;margin:15px 0;
+.file-row.selected{border-color:var(--blue);background:rgba(70,140,255,.2)}
+.file-row button{margin-right:auto;border:0;background:transparent;font-size:18px}
+.file-emoji{font-size:20px}
+.muted{color:var(--muted);font-size:11px}
+.note-status{font-size:11px;color:var(--cyan);margin-top:8px}
+.browser-bar{display:flex;gap:7px;margin-bottom:12px}
+.browser-bar input{flex:1;min-width:0}
+.browser-info{
+  border:1px solid var(--line);border-radius:14px;padding:18px;
+  background:rgba(100,140,220,.07);line-height:1.8;font-size:13px;
 }
-.file-item{
-  background:var(--panel2);border:1px solid var(--border);
-  border-radius:13px;padding:14px 8px;color:var(--text);
-  text-align:center;overflow-wrap:anywhere;
+.settings-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 4px;border-bottom:1px solid var(--line);font-size:13px;
 }
-.file-item.selected{outline:2px solid var(--accent)}
-.file-item .symbol{display:block;font-size:28px;margin-bottom:8px}
-.info{
-  background:var(--panel2);border:1px solid var(--border);
-  padding:13px;border-radius:12px;margin:9px 0;font-size:13px;
+.toggle{
+  width:43px;height:24px;border:0;border-radius:20px;
+  background:#58627a;position:relative;
 }
-.empty-state{grid-column:1/-1;text-align:center;padding:25px;color:var(--muted)}
-.browser-frame{
-  border:1px solid var(--border);border-radius:14px;padding:18px;
-  margin-top:15px;background:rgba(80,140,255,.05);color:var(--muted);
+.toggle:after{
+  content:"";position:absolute;width:18px;height:18px;
+  top:3px;right:3px;background:white;border-radius:50%;transition:.2s;
 }
-hr{border:0;border-top:1px solid var(--border);margin:15px 0}
-
-/* الهواتف */
-@media(max-width:700px){
-  .topbar{height:58px;padding:0 10px;gap:6px}
-  .brand{min-width:0;gap:5px}
-  .brand-logo{font-size:29px}
-  .brand-name{font-size:12px;letter-spacing:1px}
-  .brand-version{font-size:8px}
-  .search{width:34vw}
-  .search input{padding:9px 32px 9px 7px;font-size:10px}
-  .search span{right:10px;top:7px;font-size:15px}
-  .top-info{font-size:9px;gap:5px}
-  .top-info .status-word{display:none}
-  .top-button{padding:7px;font-size:10px}
-  .desktop{
-    height:calc(100vh - 58px);display:block;padding:10px 8px 85px;
-  }
-  .sidebar{display:none}
-  .workspace{height:100%}
-  .system-card{top:8px;left:5px;width:145px;padding:10px}
-  .system-card strong{font-size:12px;margin:8px 0}
-  .hero{top:30%}
-  .hero .eyebrow{font-size:9px;letter-spacing:3px}
-  .hero h1{font-size:clamp(35px,10vw,57px);letter-spacing:1px}
-  .hero p{font-size:13px}
-  .hero small{font-size:8px;letter-spacing:2px}
-  .dock{bottom:9px;gap:5px;padding:7px;max-width:98vw}
-  .dock button{width:45px;height:45px;font-size:20px;border-radius:13px}
-  .dock .mini-app{width:37px;height:37px;font-size:16px}
-  .window{top:45px;width:97%;height:calc(100vh - 135px);min-height:270px}
-  .window.maximized{top:5px;left:5px;width:calc(100% - 10px);height:calc(100% - 78px)}
-  .window-content{padding:11px}
-  .row{flex-wrap:wrap}
-  .row>button{flex:1}
-  .desktop-label{bottom:75px;font-size:8px}
-}
-@media(max-height:500px){
-  .hero{top:8%}
-  .system-card{display:none}
-  .window{height:65vh}
+.toggle.on{background:#438fff}
+.toggle.on:after{right:22px}
+.empty{text-align:center;color:var(--muted);padding:30px 10px;font-size:12px}
+.path{font-size:11px;color:var(--cyan);margin-bottom:12px}
+@media(max-width:600px){
+  .desktop{padding:12px}
+  .control{top:auto;bottom:12px;left:10px;width:145px;padding:9px}
+  .control h3{margin-bottom:7px}
+  .control-btn{padding:8px 3px;font-size:10px}
+  .control-btn strong{font-size:17px}
+  .desktop-icons{top:13px;right:12px;grid-template-columns:repeat(2,65px);gap:8px}
+  .desktop-icon{min-height:67px;padding:9px 3px}
+  .welcome{top:48%;width:90%}
+  .logo{width:72px;height:72px;font-size:34px;border-radius:23px}
+  .welcome h1{font-size:24px}
+  .dock{gap:5px;padding:8px}
+  .dock button{width:40px;height:42px;font-size:20px}
+  .window{height:min(520px,76vh)}
 }
 </style>
 </head>
 
 <body>
+<div id="space"></div>
 
 <header class="topbar">
-  <div class="brand">
-    <span class="brand-logo">∞</span>
-    <div>
-      <div class="brand-name">INFINITY S</div>
-      <div class="brand-version">VERSION 4.0</div>
-    </div>
-  </div>
-
-  <div class="search">
-    <span>⌕</span>
-    <input id="appSearch" placeholder="ابحث عن تطبيق..." onkeydown="if(event.key==='Enter')searchApp()">
-  </div>
-
-  <div class="top-info">
-    <span><span class="online-dot"></span><span class="status-word">النظام يعمل</span></span>
-    <span id="date">--</span>
+  <div class="brand">INFINITY <span>S</span></div>
+  <div class="top-right">
+    <span><i class="status-dot"></i> متصل بالنظام</span>
     <span id="clock">--:--</span>
-    <button class="top-button" onclick="toggleControlPanel()">☷</button>
+    <span>◈ 4.0</span>
   </div>
 </header>
 
-<aside class="control-panel" id="controlPanel">
-  <h3>☷ مركز التحكم</h3>
-  <div class="control-item"><span>🌙 المظهر</span><button onclick="toggleTheme()">تغيير</button></div>
-  <div class="control-item"><span>📁 مدير الملفات</span><button onclick="openWindow('filesWindow');toggleControlPanel(false)">فتح</button></div>
-  <div class="control-item"><span>📝 المفكرة</span><button onclick="openWindow('notesWindow');toggleControlPanel(false)">فتح</button></div>
-  <div class="control-item"><span>🌐 المتصفح</span><button onclick="openWindow('browserWindow');toggleControlPanel(false)">فتح</button></div>
-  <div class="control-item"><span>⚙️ الإعدادات</span><button onclick="openWindow('settingsWindow');toggleControlPanel(false)">فتح</button></div>
-  <p class="muted">Infinity S 4.0 — مركز التحكم</p>
-</aside>
-
 <main class="desktop">
-
-  <aside class="sidebar">
-    <div class="sidebar-heading"><span>☷ مركز التحكم</span><span>⚙️</span></div>
-    <div class="sidebar-item">
-      <span><span class="sidebar-icon">🌙</span> المظهر</span>
-      <button onclick="toggleTheme()">تغيير</button>
-    </div>
-    <div class="sidebar-item">
-      <span><span class="sidebar-icon">📁</span> مدير الملفات</span>
-      <button onclick="openWindow('filesWindow')">فتح</button>
-    </div>
-    <div class="sidebar-item">
-      <span><span class="sidebar-icon">📝</span> المفكرة</span>
-      <button onclick="openWindow('notesWindow')">فتح</button>
-    </div>
-    <div class="sidebar-item">
-      <span><span class="sidebar-icon">🌐</span> المتصفح</span>
-      <button onclick="openWindow('browserWindow')">فتح</button>
-    </div>
-    <div class="sidebar-item">
-      <span><span class="sidebar-icon">⚙️</span> معلومات النظام</span>
-      <button onclick="openWindow('settingsWindow')">فتح</button>
-    </div>
-    <div class="sidebar-footer">INFINITY S — 4.0</div>
-  </aside>
-
-  <section class="workspace">
-
-    <div class="system-card">
-      <small>INFINITY SYSTEM</small>
-      <strong>∞ <span class="ready">النظام جاهز</span></strong>
-      <small>بيئة تشغيل رقمية تجريبية</small>
-    </div>
-
-    <section class="hero">
-      <div class="eyebrow">THE FUTURE STARTS HERE</div>
-      <h1>INFINITY S</h1>
-      <div class="hero-line"></div>
-      <p>عالمك الرقمي يبدأ من هنا</p>
-      <small>INNOVATION · TECHNOLOGY · INFINITY</small>
-    </section>
-
-    <div class="desktop-label">INFINITY S DESKTOP ENVIRONMENT · 4.0</div>
-
-    <!-- مدير الملفات -->
-    <section class="window" id="filesWindow">
-      <div class="titlebar">
-        <span>📁 مدير الملفات</span>
-        <div class="window-actions">
-          <button class="close-btn" onclick="closeWindow('filesWindow')"></button>
-          <button class="minimize-btn" onclick="minimizeWindow('filesWindow')"></button>
-          <button class="maximize-btn" onclick="maximizeWindow('filesWindow')"></button>
-        </div>
-      </div>
-      <div class="window-content">
-        <div class="row">
-          <button class="secondary" onclick="goUp()">⬅ رجوع</button>
-          <button class="action" onclick="createItem('folder')">＋ مجلد</button>
-          <button class="action" onclick="createItem('file')">＋ ملف</button>
-        </div>
-        <div class="muted" id="folderPath">الموقع: الرئيسية</div>
-        <div class="file-list" id="fileList"></div>
-        <hr>
-        <div id="fileEditor" style="display:none">
-          <p id="editingName"></p>
-          <textarea id="fileText" placeholder="اكتب محتوى الملف هنا..."></textarea>
-          <div class="row" style="margin-top:9px">
-            <button class="action" onclick="saveFile()">حفظ الملف</button>
-            <button class="secondary" onclick="renameSelected()">إعادة تسمية</button>
-            <button class="secondary" onclick="deleteSelected()">حذف</button>
-          </div>
-        </div>
-        <div id="folderActions" style="display:none">
-          <div class="row">
-            <button class="secondary" onclick="renameSelected()">إعادة تسمية المجلد</button>
-            <button class="secondary" onclick="deleteSelected()">حذف المجلد</button>
-          </div>
-        </div>
-        <div id="newItemArea" style="display:none">
-          <hr>
-          <input id="newItemName" placeholder="اكتب اسم الملف أو المجلد">
-          <div class="row" style="margin-top:8px">
-            <button class="action" onclick="confirmCreate()">تأكيد</button>
-            <button class="secondary" onclick="cancelCreate()">إلغاء</button>
-          </div>
-        </div>
-        <p class="muted">ملفات تجريبية محفوظة داخل المتصفح، وليست ملفات تطبيق الملفات في الآيفون.</p>
-      </div>
-    </section>
-
-    <!-- المفكرة -->
-    <section class="window" id="notesWindow">
-      <div class="titlebar">
-        <span>📝 المفكرة</span>
-        <div class="window-actions">
-          <button class="close-btn" onclick="closeWindow('notesWindow')"></button>
-          <button class="minimize-btn" onclick="minimizeWindow('notesWindow')"></button>
-          <button class="maximize-btn" onclick="maximizeWindow('notesWindow')"></button>
-        </div>
-      </div>
-      <div class="window-content">
-        <p class="muted">اكتب ملاحظاتك، وسيتم حفظها تلقائياً.</p>
-        <textarea id="notesText" placeholder="ابدأ الكتابة هنا..."></textarea>
-        <p id="notesStatus" class="muted">الحفظ تلقائي.</p>
-      </div>
-    </section>
-
-    <!-- المتصفح -->
-    <section class="window" id="browserWindow">
-      <div class="titlebar">
-        <span>🌐 متصفح Infinity</span>
-        <div class="window-actions">
-          <button class="close-btn" onclick="closeWindow('browserWindow')"></button>
-          <button class="minimize-btn" onclick="minimizeWindow('browserWindow')"></button>
-          <button class="maximize-btn" onclick="maximizeWindow('browserWindow')"></button>
-        </div>
-      </div>
-      <div class="window-content">
-        <p class="muted">متصفح تجريبي لفتح المواقع في تبويب جديد.</p>
-        <div class="row">
-          <input id="siteAddress" placeholder="اكتب عنوان الموقع" dir="ltr">
-          <button class="action" onclick="openWebsite()">فتح</button>
-        </div>
-        <div class="browser-frame">
-          <div style="font-size:30px">🌐</div>
-          <strong>Infinity Browser</strong>
-          <p class="muted">أدخل عنوان موقع للانتقال إليه. بعض المواقع لا تسمح بعرضها داخل صفحات أخرى.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- الإعدادات -->
-    <section class="window" id="settingsWindow">
-      <div class="titlebar">
-        <span>⚙️ الإعدادات</span>
-        <div class="window-actions">
-          <button class="close-btn" onclick="closeWindow('settingsWindow')"></button>
-          <button class="minimize-btn" onclick="minimizeWindow('settingsWindow')"></button>
-          <button class="maximize-btn" onclick="maximizeWindow('settingsWindow')"></button>
-        </div>
-      </div>
-      <div class="window-content">
-        <h3>إعدادات النظام</h3>
-        <div class="info">اسم النظام: Infinity S</div>
-        <div class="info">الإصدار: 4.0</div>
-        <div class="info">اللغة: العربية</div>
-        <div class="info">المنصة: واجهة ويب تجريبية</div>
-        <hr>
-        <h3>المظهر</h3>
-        <p class="muted">غيّر مظهر سطح المكتب حسب تفضيلك.</p>
-        <button class="action" onclick="toggleTheme()">تغيير المظهر الفاتح / الداكن</button>
-        <hr>
-        <h3>حول النظام</h3>
-        <div class="info">
-          <strong>∞ INFINITY S</strong>
-          <p class="muted">مشروع تجريبي لبناء بيئة تشغيل رقمية بهوية مستقلة.</p>
-        </div>
-      </div>
-    </section>
-
+  <section class="welcome">
+    <div class="logo">∞</div>
+    <h1>INFINITY S</h1>
+    <p>مرحباً بك في عالمك الرقمي الخاص.<br>نظامك، رؤيتك، مستقبلك.</p>
+    <div class="version">INFINITY S · VERSION 4.0</div>
   </section>
+
+  <section class="desktop-icons">
+    <button class="desktop-icon" onclick="openApp('files')">
+      <span class="emoji">📁</span><span>الملفات</span>
+    </button>
+    <button class="desktop-icon" onclick="openApp('notes')">
+      <span class="emoji">📝</span><span>المفكرة</span>
+    </button>
+    <button class="desktop-icon" onclick="openApp('browser')">
+      <span class="emoji">🌐</span><span>المتصفح</span>
+    </button>
+    <button class="desktop-icon" onclick="openApp('settings')">
+      <span class="emoji">⚙️</span><span>الإعدادات</span>
+    </button>
+  </section>
+
+  <aside class="control">
+    <h3>مركز التحكم</h3>
+    <div class="control-grid">
+      <button class="control-btn active" id="wifiBtn" onclick="toggleControl(this)">
+        <strong>◉</strong>الاتصال
+      </button>
+      <button class="control-btn active" id="bluetoothBtn" onclick="toggleControl(this)">
+        <strong>ᛒ</strong>بلوتوث
+      </button>
+      <button class="control-btn" onclick="openApp('settings')">
+        <strong>☼</strong>المظهر
+      </button>
+      <button class="control-btn" onclick="showSystemInfo()">
+        <strong>ⓘ</strong>النظام
+      </button>
+    </div>
+    <div class="control-foot">INFINITY CONTROL CENTER</div>
+  </aside>
 </main>
 
-<nav class="dock" id="dock">
-  <button id="dock-files" title="مدير الملفات" onclick="openWindow('filesWindow')">📁</button>
-  <button id="dock-notes" title="المفكرة" onclick="openWindow('notesWindow')">📝</button>
-  <button id="dock-browser" title="المتصفح" onclick="openWindow('browserWindow')">🌐</button>
-  <button id="dock-settings" title="الإعدادات" onclick="openWindow('settingsWindow')">⚙️</button>
-  <div class="dock-divider" id="dockDivider" style="display:none"></div>
-  <div id="minimizedApps" style="display:flex;gap:7px;align-items:center"></div>
-</nav>
+<div class="dock-wrap">
+  <nav class="dock">
+    <button title="الملفات" onclick="openApp('files')">📁</button>
+    <button title="المفكرة" onclick="openApp('notes')">📝</button>
+    <button title="المتصفح" onclick="openApp('browser')">🌐</button>
+    <button title="الإعدادات" onclick="openApp('settings')">⚙️</button>
+    <button title="معلومات النظام" onclick="showSystemInfo()">∞</button>
+  </nav>
+</div>
+
+<!-- مدير الملفات -->
+<section class="window" id="win-files">
+  <div class="window-header">
+    <span class="window-title">📁 مدير الملفات</span>
+    <div class="window-actions">
+      <button onclick="minimizeApp('files')">−</button>
+      <button onclick="maximizeApp('files')">□</button>
+      <button class="close" onclick="closeApp('files')">×</button>
+    </div>
+  </div>
+  <div class="window-body">
+    <div class="app-toolbar">
+      <button class="action" onclick="createEntry('folder')">＋ مجلد</button>
+      <button class="action" onclick="createEntry('file')">＋ ملف</button>
+      <button class="action" onclick="renameEntry()">إعادة تسمية</button>
+      <button class="action" onclick="deleteEntry()">حذف</button>
+      <button class="action" onclick="goBackFolder()">↩ رجوع</button>
+    </div>
+    <div class="path" id="filePath">المساحة الرئيسية /</div>
+    <div class="file-list" id="fileList"></div>
+    <div id="fileEditor" style="display:none;margin-top:15px">
+      <div class="muted" id="editingName"></div>
+      <textarea class="area" id="fileContent" placeholder="اكتب محتوى الملف..."></textarea>
+      <button class="action" style="margin-top:8px" onclick="saveFileContent()">حفظ الملف</button>
+    </div>
+  </div>
+</section>
+
+<!-- المفكرة -->
+<section class="window" id="win-notes">
+  <div class="window-header">
+    <span class="window-title">📝 المفكرة</span>
+    <div class="window-actions">
+      <button onclick="minimizeApp('notes')">−</button>
+      <button onclick="maximizeApp('notes')">□</button>
+      <button class="close" onclick="closeApp('notes')">×</button>
+    </div>
+  </div>
+  <div class="window-body">
+    <p class="muted">ملاحظاتك تحفظ تلقائياً على هذا الجهاز.</p>
+    <textarea class="area" id="notesArea" placeholder="ابدأ الكتابة هنا..."></textarea>
+    <div class="note-status" id="noteStatus">جاهز</div>
+  </div>
+</section>
+
+<!-- المتصفح -->
+<section class="window" id="win-browser">
+  <div class="window-header">
+    <span class="window-title">🌐 متصفح Infinity</span>
+    <div class="window-actions">
+      <button onclick="minimizeApp('browser')">−</button>
+      <button onclick="maximizeApp('browser')">□</button>
+      <button class="close" onclick="closeApp('browser')">×</button>
+    </div>
+  </div>
+  <div class="window-body">
+    <div class="browser-bar">
+      <input class="input" id="browserAddress" placeholder="اكتب عنوان موقع أو كلمة بحث">
+      <button class="action" onclick="browse()">انتقال</button>
+    </div>
+    <div class="browser-info">
+      <div style="font-size:30px;margin-bottom:10px">🌌</div>
+      <strong>Infinity Web</strong>
+      <p>هذا متصفح تجريبي داخل واجهة النظام. عند إدخال عنوان موقع، سيتم فتحه في تبويب جديد في المتصفح الحقيقي.</p>
+      <p class="muted">مثال: google.com</p>
+    </div>
+  </div>
+</section>
+
+<!-- الإعدادات -->
+<section class="window" id="win-settings">
+  <div class="window-header">
+    <span class="window-title">⚙️ إعدادات النظام</span>
+    <div class="window-actions">
+      <button onclick="minimizeApp('settings')">−</button>
+      <button onclick="maximizeApp('settings')">□</button>
+      <button class="close" onclick="closeApp('settings')">×</button>
+    </div>
+  </div>
+  <div class="window-body">
+    <h3>التخصيص</h3>
+    <div class="settings-row">
+      <span>الوضع الفاتح</span>
+      <button class="toggle" id="themeToggle" onclick="toggleTheme()"></button>
+    </div>
+    <div class="settings-row">
+      <span>إصدار النظام</span><strong>4.0</strong>
+    </div>
+    <div class="settings-row">
+      <span>اسم النظام</span><strong>Infinity S</strong>
+    </div>
+    <div class="settings-row">
+      <span>حالة التخزين</span><strong>محلي</strong>
+    </div>
+    <div class="settings-row">
+      <span>المطور</span><strong>Infinity S Project</strong>
+    </div>
+    <p class="muted" style="line-height:1.8">
+      هذه نسخة تجريبية لواجهة نظام تشغيل تعمل داخل المتصفح، وليست نظام تشغيل مستقلاً.
+    </p>
+  </div>
+</section>
 
 <script>
-const appInfo={
-  filesWindow:{icon:"📁",name:"مدير الملفات",dockId:"dock-files"},
-  notesWindow:{icon:"📝",name:"المفكرة",dockId:"dock-notes"},
-  browserWindow:{icon:"🌐",name:"المتصفح",dockId:"dock-browser"},
-  settingsWindow:{icon:"⚙️",name:"الإعدادات",dockId:"dock-settings"}
-};
-let activeWindow=null;
+const STORAGE_FILES = "infinityFiles";
+const STORAGE_NOTES = "infinityNotes";
+const STORAGE_THEME = "infinityTheme";
 
-function updateDockActive(){
-  Object.keys(appInfo).forEach(id=>{
-    const b=document.getElementById(appInfo[id].dockId);
-    if(b)b.classList.toggle("active",activeWindow===id);
-  });
-}
-function removeMinimizedButton(id){
-  const b=document.getElementById("mini-"+id);
-  if(b)b.remove();
-  updateMinimizedDock();
-}
-function updateMinimizedDock(){
-  const area=document.getElementById("minimizedApps");
-  document.getElementById("dockDivider").style.display=
-    area.children.length?"block":"none";
-}
-function openWindow(id){
-  const win=document.getElementById(id);
-  if(!win)return;
-  document.querySelectorAll(".window").forEach(w=>w.classList.remove("open"));
-  removeMinimizedButton(id);
-  win.classList.add("open");
-  activeWindow=id;
-  updateDockActive();
-  if(id==="filesWindow")renderFiles();
-}
-function closeWindow(id){
-  const win=document.getElementById(id);
-  if(!win)return;
-  win.classList.remove("open","maximized");
-  removeMinimizedButton(id);
-  if(activeWindow===id)activeWindow=null;
-  updateDockActive();
-}
-function minimizeWindow(id){
-  const win=document.getElementById(id);
-  if(!win)return;
-  win.classList.remove("open");
-  const area=document.getElementById("minimizedApps");
-  const buttonId="mini-"+id;
-  if(!document.getElementById(buttonId)){
-    const b=document.createElement("button");
-    b.id=buttonId;b.className="mini-app";
-    b.textContent=appInfo[id].icon;
-    b.title="استعادة "+appInfo[id].name;
-    b.onclick=()=>openWindow(id);
-    area.appendChild(b);
-  }
-  if(activeWindow===id)activeWindow=null;
-  updateDockActive();updateMinimizedDock();
-}
-function maximizeWindow(id){
-  const win=document.getElementById(id);
-  if(win)win.classList.toggle("maximized");
-}
-function toggleControlPanel(force){
-  const p=document.getElementById("controlPanel");
-  if(typeof force==="boolean")p.classList.toggle("show",force);
-  else p.classList.toggle("show");
-}
-function searchApp(){
-  const q=document.getElementById("appSearch").value.trim().toLowerCase();
-  const apps=[
-    {words:["ملفات","مدير الملفات","files"],id:"filesWindow"},
-    {words:["مفكرة","ملاحظات","notes"],id:"notesWindow"},
-    {words:["متصفح","انترنت","browser"],id:"browserWindow"},
-    {words:["اعدادات","الإعدادات","settings"],id:"settingsWindow"}
-  ];
-  for(const app of apps){
-    if(app.words.some(w=>w.includes(q)||q.includes(w))){
-      openWindow(app.id);return;
-    }
-  }
-  if(q)alert("لم يتم العثور على تطبيق بهذا الاسم.");
-}
-function updateClock(){
-  const now=new Date();
-  document.getElementById("clock").textContent=
-    now.toLocaleTimeString("ar",{hour:"2-digit",minute:"2-digit"});
-  document.getElementById("date").textContent=
-    now.toLocaleDateString("ar",{day:"numeric",month:"short"});
-}
-updateClock();setInterval(updateClock,1000);
+let files = [];
+let currentFolder = null;
+let selectedFile = null;
+let editingFile = null;
 
-/* مدير الملفات — نفس مفتاح التخزين القديم */
-const storageKey="infinityFiles";
-let currentFolder="root",selectedItem=null,creationType=null;
-const defaultFiles=[
-  {id:"f1",name:"المستندات",type:"folder",parent:"root"},
-  {id:"f2",name:"الصور",type:"folder",parent:"root"},
-  {id:"f3",name:"الموسيقى",type:"folder",parent:"root"},
-  {id:"f4",name:"التنزيلات",type:"folder",parent:"root"}
-];
 function loadFiles(){
   try{
-    const saved=localStorage.getItem(storageKey);
-    return saved?JSON.parse(saved):defaultFiles;
-  }catch(e){return defaultFiles}
+    const saved = JSON.parse(localStorage.getItem(STORAGE_FILES));
+    if(Array.isArray(saved)) files = saved;
+  }catch(e){files=[]}
 }
-let files=loadFiles();
 function saveFiles(){
-  localStorage.setItem(storageKey,JSON.stringify(files));
+  localStorage.setItem(STORAGE_FILES,JSON.stringify(files));
 }
+function makeId(){
+  return Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+}
+function openApp(name){
+  const win=document.getElementById("win-"+name);
+  if(!win)return;
+  document.querySelectorAll(".window").forEach(w=>w.style.zIndex=30);
+  win.classList.add("open");
+  win.style.zIndex=31;
+  if(name==="files")renderFiles();
+  if(name==="notes")loadNotes();
+}
+function closeApp(name){
+  const win=document.getElementById("win-"+name);
+  if(win)win.classList.remove("open","maximized");
+}
+function minimizeApp(name){
+  const win=document.getElementById("win-"+name);
+  if(win)win.classList.remove("open");
+}
+function maximizeApp(name){
+  const win=document.getElementById("win-"+name);
+  if(win)win.classList.toggle("maximized");
+}
+function toggleControl(button){
+  button.classList.toggle("active");
+}
+function showSystemInfo(){
+  alert("INFINITY S 4.0\n\nالحالة: يعمل\nالواجهة: نشطة\nالتخزين: محلي\nالإصدار: 4.0");
+}
+function updateClock(){
+  document.getElementById("clock").textContent=
+    new Date().toLocaleTimeString("ar",{hour:"2-digit",minute:"2-digit"});
+}
+setInterval(updateClock,1000);
+updateClock();
+
+/* المظهر */
+function applyTheme(){
+  const light=localStorage.getItem(STORAGE_THEME)==="light";
+  document.body.classList.toggle("light",light);
+  document.getElementById("themeToggle").classList.toggle("on",light);
+}
+function toggleTheme(){
+  const next=document.body.classList.contains("light")?"dark":"light";
+  localStorage.setItem(STORAGE_THEME,next);
+  applyTheme();
+}
+applyTheme();
+
+/* الملفات */
 function renderFiles(){
   const list=document.getElementById("fileList");
   list.innerHTML="";
-  const folder=files.find(x=>x.id===currentFolder);
-  document.getElementById("folderPath").textContent=
-    currentFolder==="root"?"الموقع: الرئيسية":"الموقع: "+(folder?folder.name:"مجلد");
-  document.getElementById("fileEditor").style.display="none";
-  document.getElementById("folderActions").style.display="none";
-  selectedItem=null;
-  const visible=files.filter(x=>x.parent===currentFolder);
-  if(!visible.length)list.innerHTML='<div class="empty-state">هذا المجلد فارغ حالياً.</div>';
-  visible.forEach(item=>{
-    const b=document.createElement("button");
-    b.className="file-item";b.dataset.itemId=item.id;
-    b.innerHTML='<span class="symbol">'+(item.type==="folder"?"📁":"📄")+'</span><span></span>';
-    b.querySelector("span:last-child").textContent=item.name;
-    b.onclick=()=>selectItem(item.id);
-    b.ondblclick=()=>{
-      if(item.type==="folder"){currentFolder=item.id;renderFiles()}
-      else selectItem(item.id);
-    };
-    list.appendChild(b);
+  document.getElementById("filePath").textContent=
+    currentFolder ? "المساحة الرئيسية / "+getFolderName(currentFolder) : "المساحة الرئيسية /";
+  const visible=files.filter(f=>f.parent===currentFolder);
+  if(!visible.length){
+    list.innerHTML='<div class="empty">هذا المجلد فارغ حالياً</div>';
+    return;
+  }
+  visible.forEach(file=>{
+    const row=document.createElement("div");
+    row.className="file-row"+(selectedFile===file.id?" selected":"");
+    const emoji=document.createElement("span");
+    emoji.className="file-emoji";
+    emoji.textContent=file.type==="folder"?"📁":"📄";
+    const name=document.createElement("span");
+    name.textContent=file.name;
+    const open=document.createElement("button");
+    open.textContent=file.type==="folder"?"›":"↗";
+    open.title="فتح";
+    open.onclick=(e)=>{e.stopPropagation();openEntry(file.id)};
+    row.onclick=()=>{selectedFile=file.id;renderFiles()};
+    row.append(emoji,name,open);
+    list.appendChild(row);
   });
 }
-function selectItem(id){
-  selectedItem=files.find(x=>x.id===id);
-  if(!selectedItem)return;
-  document.querySelectorAll(".file-item").forEach(b=>{
-    b.classList.toggle("selected",b.dataset.itemId===id);
+function getFolderName(id){
+  const folder=files.find(f=>f.id===id);
+  return folder?folder.name:"مجلد";
+}
+function createEntry(type){
+  const name=prompt(type==="folder"?"اسم المجلد الجديد:":"اسم الملف الجديد:");
+  if(!name||!name.trim())return;
+  files.push({
+    id:makeId(),name:name.trim(),type:type,
+    parent:currentFolder,content:""
   });
-  if(selectedItem.type==="file"){
-    document.getElementById("fileEditor").style.display="block";
-    document.getElementById("folderActions").style.display="none";
-    document.getElementById("editingName").textContent=selectedItem.name;
-    document.getElementById("fileText").value=selectedItem.content||"";
-  }else{
+  saveFiles();selectedFile=null;renderFiles();
+}
+function openEntry(id){
+  const file=files.find(f=>f.id===id);
+  if(!file)return;
+  selectedFile=id;
+  if(file.type==="folder"){
+    currentFolder=id;
+    selectedFile=null;
     document.getElementById("fileEditor").style.display="none";
-    document.getElementById("folderActions").style.display="block";
-  }
-}
-function goUp(){
-  if(currentFolder==="root")return;
-  const folder=files.find(x=>x.id===currentFolder);
-  currentFolder=folder?folder.parent:"root";renderFiles();
-}
-function createItem(type){
-  creationType=type;
-  document.getElementById("newItemArea").style.display="block";
-  const input=document.getElementById("newItemName");
-  input.value="";
-  input.placeholder=type==="folder"?"اسم المجلد الجديد":"اسم الملف الجديد";
-}
-function cancelCreate(){
-  document.getElementById("newItemArea").style.display="none";
-  creationType=null;
-}
-function confirmCreate(){
-  const input=document.getElementById("newItemName");
-  const name=input.value.trim();
-  if(!name){input.focus();return}
-  if(creationType==="rename"){
-    if(selectedItem)selectedItem.name=name;
+    renderFiles();
   }else{
-    files.push({
-      id:"item-"+Date.now()+"-"+Math.floor(Math.random()*10000),
-      name,type:creationType,parent:currentFolder,content:""
-    });
+    editingFile=id;
+    document.getElementById("fileEditor").style.display="block";
+    document.getElementById("editingName").textContent=file.name;
+    document.getElementById("fileContent").value=file.content||"";
+    renderFiles();
   }
-  saveFiles();cancelCreate();renderFiles();
 }
-function saveFile(){
-  if(!selectedItem)return;
-  selectedItem.content=document.getElementById("fileText").value;
+function saveFileContent(){
+  const file=files.find(f=>f.id===editingFile);
+  if(!file)return;
+  file.content=document.getElementById("fileContent").value;
   saveFiles();
-  alert("تم حفظ الملف بنجاح.");
+  alert("تم حفظ الملف.");
 }
-function renameSelected(){
-  if(!selectedItem)return;
-  document.getElementById("newItemArea").style.display="block";
-  const input=document.getElementById("newItemName");
-  input.value=selectedItem.name;input.placeholder="اكتب الاسم الجديد";
-  creationType="rename";
+function renameEntry(){
+  const file=files.find(f=>f.id===selectedFile);
+  if(!file){alert("حدد ملفاً أو مجلداً أولاً.");return}
+  const name=prompt("اكتب الاسم الجديد:",file.name);
+  if(!name||!name.trim())return;
+  file.name=name.trim();saveFiles();renderFiles();
 }
-function deleteSelected(){
-  if(!selectedItem)return;
-  const ids=new Set([selectedItem.id]);
+function deleteEntry(){
+  if(!selectedFile){alert("حدد ملفاً أو مجلداً أولاً.");return}
+  const target=files.find(f=>f.id===selectedFile);
+  if(!target)return;
+  if(!confirm("هل تريد حذف هذا العنصر؟ سيتم حذف محتوياته التابعة أيضاً."))return;
+  const removeIds=new Set([selectedFile]);
   let changed=true;
   while(changed){
     changed=false;
-    files.forEach(item=>{
-      if(ids.has(item.parent)&&!ids.has(item.id)){
-        ids.add(item.id);changed=true;
+    files.forEach(f=>{
+      if(removeIds.has(f.parent)&&!removeIds.has(f.id)){
+        removeIds.add(f.id);changed=true;
       }
     });
   }
-  files=files.filter(item=>!ids.has(item.id));
-  if(ids.has(currentFolder))currentFolder="root";
-  selectedItem=null;saveFiles();renderFiles();
+  files=files.filter(f=>!removeIds.has(f.id));
+  if(removeIds.has(editingFile)){
+    editingFile=null;
+    document.getElementById("fileEditor").style.display="none";
+  }
+  selectedFile=null;saveFiles();renderFiles();
 }
+function goBackFolder(){
+  if(!currentFolder)return;
+  const folder=files.find(f=>f.id===currentFolder);
+  currentFolder=folder?folder.parent:null;
+  selectedFile=null;
+  document.getElementById("fileEditor").style.display="none";
+  renderFiles();
+}
+loadFiles();
 
-/* المفكرة — نفس مفتاح التخزين القديم */
-const notes=document.getElementById("notesText");
-notes.value=localStorage.getItem("infinityNotes")||"";
-notes.addEventListener("input",()=>{
-  localStorage.setItem("infinityNotes",notes.value);
-  document.getElementById("notesStatus").textContent="تم الحفظ تلقائياً.";
+/* المفكرة */
+const notesArea=document.getElementById("notesArea");
+function loadNotes(){
+  notesArea.value=localStorage.getItem(STORAGE_NOTES)||"";
+}
+let noteTimer;
+notesArea.addEventListener("input",()=>{
+  document.getElementById("noteStatus").textContent="جارٍ الحفظ...";
+  clearTimeout(noteTimer);
+  noteTimer=setTimeout(()=>{
+    localStorage.setItem(STORAGE_NOTES,notesArea.value);
+    document.getElementById("noteStatus").textContent="تم الحفظ تلقائياً ✓";
+  },350);
 });
+loadNotes();
 
 /* المتصفح */
-function openWebsite(){
-  let address=document.getElementById("siteAddress").value.trim();
-  if(!address)return;
-  if(!/^https?:\/\//i.test(address))address="https://"+address;
-  try{
-    const url=new URL(address);
-    if(url.protocol!=="http:"&&url.protocol!=="https:")return;
-    window.open(url.href,"_blank","noopener");
-  }catch(e){
-    document.getElementById("siteAddress").focus();
-    alert("عنوان الموقع غير صحيح.");
-  }
+function browse(){
+  let value=document.getElementById("browserAddress").value.trim();
+  if(!value)return;
+  let url;
+  if(/^https?:\/\//i.test(value))url=value;
+  else if(value.includes(".")&&!value.includes(" "))url="https://"+value;
+  else url="https://www.google.com/search?q="+encodeURIComponent(value);
+  window.open(url,"_blank","noopener");
 }
-
-/* المظهر — نفس مفتاح التخزين القديم */
-function toggleTheme(){
-  document.body.classList.toggle("light");
-  localStorage.setItem("infinityTheme",
-    document.body.classList.contains("light")?"light":"dark");
-}
-if(localStorage.getItem("infinityTheme")==="light"){
-  document.body.classList.add("light");
-}
-
-/* تشغيل النظام */
-renderFiles();
-updateMinimizedDock();
-updateDockActive();
+document.getElementById("browserAddress").addEventListener("keydown",e=>{
+  if(e.key==="Enter")browse();
+});
 </script>
 </body>
 </html>
