@@ -5,38 +5,37 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070b19">
-<title>Infinity S 4.0</title>
+<title>Infinity S 4.1</title>
 
 <style>
-:root {
+:root{
   --bg:#070b19;
-  --panel:rgba(13,22,45,.78);
-  --panel2:rgba(20,32,62,.88);
-  --line:rgba(139,170,255,.19);
-  --text:#f4f6ff;
-  --muted:#9aa9ca;
-  --blue:#55aaff;
-  --purple:#a879ff;
-  --cyan:#55e6ee;
-  --shadow:0 18px 55px rgba(0,0,0,.38);
+  --panel:rgba(15,25,52,.66);
+  --panel2:rgba(18,30,61,.91);
+  --line:rgba(190,215,255,.22);
+  --text:#f5f7ff;
+  --muted:#a5b3d1;
+  --blue:#58aaff;
+  --purple:#a77aff;
+  --cyan:#5de7ee;
+  --shadow:0 20px 65px rgba(0,0,0,.42);
 }
 *{box-sizing:border-box}
 body{
-  margin:0;
-  height:100vh;
-  overflow:hidden;
-  font-family:Arial,sans-serif;
-  color:var(--text);
+  margin:0;height:100vh;overflow:hidden;
+  font-family:Arial,sans-serif;color:var(--text);
   background:var(--bg);
 }
 button,input,textarea{font:inherit}
-button{cursor:pointer;color:inherit}
+button{color:inherit;cursor:pointer}
+
+/* SPACE BACKGROUND */
 #space{
-  position:fixed;inset:0;overflow:hidden;z-index:-2;
+  position:fixed;inset:0;z-index:-3;
   background:
-    radial-gradient(ellipse at 15% 20%,rgba(63,79,180,.28),transparent 35%),
-    radial-gradient(ellipse at 85% 75%,rgba(104,44,174,.26),transparent 35%),
-    radial-gradient(ellipse at 50% 45%,#111b3c,#070b19 72%);
+    radial-gradient(ellipse at 15% 15%,rgba(64,91,190,.35),transparent 38%),
+    radial-gradient(ellipse at 85% 75%,rgba(116,54,190,.29),transparent 40%),
+    radial-gradient(ellipse at 50% 50%,#111b3b,#070b19 75%);
 }
 #space:before,#space:after{
   content:"";position:absolute;inset:-50%;
@@ -48,180 +47,334 @@ button{cursor:pointer;color:inherit}
     radial-gradient(1px 1px at 45% 45%,#fff 50%,transparent 60%),
     radial-gradient(2px 2px at 90% 15%,#b5aaff 50%,transparent 60%);
   background-size:330px 300px;
-  opacity:.55;
+  opacity:.65;
   animation:stars 100s linear infinite;
 }
 #space:after{
   background-size:470px 390px;
-  opacity:.3;animation-duration:150s;animation-direction:reverse;
+  opacity:.35;
+  animation-duration:150s;
+  animation-direction:reverse;
 }
-@keyframes stars{to{transform:translate(180px,100px)}}
+@keyframes stars{
+  to{transform:translate(180px,100px)}
+}
 body.light{
-  --bg:#dce8ff;--panel:rgba(239,245,255,.86);
-  --panel2:rgba(226,236,255,.95);
-  --line:rgba(42,80,150,.2);
-  --text:#172440;--muted:#586b91;
-  --shadow:0 18px 45px rgba(30,50,90,.17);
+  --panel:rgba(239,246,255,.72);
+  --panel2:rgba(232,241,255,.96);
+  --line:rgba(65,100,170,.23);
+  --text:#172440;
+  --muted:#5d6e90;
+  --shadow:0 20px 50px rgba(40,65,110,.18);
 }
 body.light #space{
   background:
-    radial-gradient(ellipse at 20% 20%,#d1dfff,transparent 40%),
-    radial-gradient(ellipse at 80% 80%,#e5d5ff,transparent 40%),
+    radial-gradient(ellipse at 15% 15%,#c9d9ff,transparent 40%),
+    radial-gradient(ellipse at 85% 75%,#e1ceff,transparent 40%),
     linear-gradient(135deg,#dce8ff,#f2f5ff);
 }
-body.light #space:before,body.light #space:after{opacity:.16}
+body.light #space:before,body.light #space:after{opacity:.15}
+
+/* TOP BAR */
 .topbar{
-  position:absolute;top:0;left:0;right:0;height:48px;
+  position:absolute;top:0;left:0;right:0;height:49px;
   display:flex;align-items:center;justify-content:space-between;
-  padding:0 16px;background:rgba(7,12,29,.48);
-  border-bottom:1px solid var(--line);backdrop-filter:blur(18px);
-  z-index:10;
+  padding:0 17px;
+  background:rgba(7,12,29,.52);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(25px);
+  -webkit-backdrop-filter:blur(25px);
+  z-index:50;
 }
-body.light .topbar{background:rgba(235,242,255,.65)}
-.brand{font-weight:bold;letter-spacing:1px;color:var(--text)}
+body.light .topbar{background:rgba(235,243,255,.7)}
+.brand{
+  font-weight:bold;letter-spacing:1.5px;font-size:14px;
+}
 .brand span{color:var(--cyan)}
-.top-right{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--muted)}
-.status-dot{width:7px;height:7px;border-radius:50%;background:#45e5a3;display:inline-block}
+.top-right{
+  display:flex;align-items:center;gap:13px;
+  color:var(--muted);font-size:11px;
+}
+.status-dot{
+  display:inline-block;width:7px;height:7px;
+  background:#48e4a0;border-radius:50%;
+  box-shadow:0 0 9px #48e4a0;
+}
+
+/* DESKTOP */
 .desktop{
-  position:absolute;inset:48px 0 85px;padding:24px;
+  position:absolute;inset:49px 0 83px;padding:20px;
 }
 .welcome{
-  position:absolute;top:50%;left:50%;transform:translate(-50%,-58%);
-  text-align:center;width:min(90%,460px);pointer-events:none;
+  position:absolute;top:49%;left:50%;
+  transform:translate(-50%,-55%);
+  text-align:center;width:min(90%,460px);
+  pointer-events:none;
 }
 .logo{
-  width:92px;height:92px;border-radius:28px;margin:auto auto 18px;
-  display:grid;place-items:center;font-size:42px;font-weight:bold;
-  color:white;background:linear-gradient(140deg,#318fff,#8e5aff 70%,#37d8e9);
-  box-shadow:0 0 45px #547cff55, inset 0 1px 8px #ffffff55;
-  border:1px solid #ffffff55;
+  width:100px;height:100px;border-radius:31px;
+  margin:0 auto 18px;display:grid;place-items:center;
+  font-size:48px;font-weight:bold;color:white;
+  background:linear-gradient(140deg,#269aff,#8057f5 65%,#39dce9);
+  border:1px solid rgba(255,255,255,.6);
+  box-shadow:
+    0 0 35px rgba(75,135,255,.5),
+    inset 0 2px 8px rgba(255,255,255,.5),
+    inset 0 -5px 15px rgba(0,0,0,.15);
 }
-.welcome h1{font-size:30px;margin:0 0 8px;letter-spacing:2px}
-.welcome p{color:var(--muted);font-size:13px;line-height:1.8;margin:0}
-.version{font-size:11px;color:var(--cyan);margin-top:12px}
+.welcome h1{
+  font-size:30px;letter-spacing:3px;margin:0 0 9px;
+}
+.welcome p{
+  color:var(--muted);font-size:13px;line-height:1.9;
+}
+.version{
+  color:var(--cyan);font-size:11px;letter-spacing:2px;
+  margin-top:13px;
+}
+
+/* GLASS DESKTOP ICONS */
 .desktop-icons{
   position:absolute;top:20px;right:20px;
-  display:grid;grid-template-columns:repeat(2,75px);gap:14px;
+  display:grid;grid-template-columns:repeat(2,82px);gap:14px;
 }
 .desktop-icon{
-  border:1px solid var(--line);background:rgba(255,255,255,.055);
-  backdrop-filter:blur(16px);border-radius:17px;padding:12px 5px;
-  display:flex;flex-direction:column;align-items:center;gap:8px;
-  font-size:11px;min-height:76px;transition:.2s;
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:88px;padding:12px 5px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:8px;
+  border-radius:21px;
+  border:1px solid rgba(220,237,255,.38);
+  background:
+    linear-gradient(145deg,
+      rgba(255,255,255,.23),
+      rgba(255,255,255,.065) 48%,
+      rgba(110,145,255,.13)
+    );
+  backdrop-filter:blur(25px) saturate(190%);
+  -webkit-backdrop-filter:blur(25px) saturate(190%);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255,255,255,.48),
+    inset 0 -1px 2px rgba(130,170,255,.17),
+    0 9px 25px rgba(0,0,0,.27),
+    0 0 16px rgba(100,155,255,.08);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
 }
-.desktop-icon:hover{background:rgba(100,150,255,.2);transform:translateY(-3px)}
-.desktop-icon .emoji{font-size:25px}
+.desktop-icon:before{
+  content:"";position:absolute;z-index:-1;
+  top:0;left:0;right:0;height:48%;
+  background:linear-gradient(
+    180deg,rgba(255,255,255,.22),transparent
+  );
+  border-radius:20px 20px 50% 50%;
+}
+.desktop-icon:after{
+  content:"";position:absolute;
+  width:55px;height:100px;
+  top:-40px;left:-65px;
+  transform:rotate(35deg);
+  background:linear-gradient(
+    90deg,transparent,rgba(255,255,255,.15),transparent
+  );
+  transition:left .45s;
+}
+.desktop-icon:hover:after{left:120px}
+.desktop-icon:hover{
+  transform:translateY(-5px) scale(1.045);
+  border-color:rgba(135,200,255,.8);
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,.6),
+    0 0 25px rgba(75,150,255,.32),
+    0 14px 30px rgba(0,0,0,.3);
+}
+.desktop-icon:active{transform:scale(.94)}
+.desktop-icon .emoji{
+  font-size:29px;
+  filter:drop-shadow(0 3px 7px rgba(70,130,255,.45));
+}
+.desktop-icon span:last-child{
+  font-size:11px;text-shadow:0 1px 5px rgba(0,0,0,.35);
+}
+
+/* CONTROL CENTER */
 .control{
-  position:absolute;top:62px;left:16px;width:210px;
-  padding:14px;border:1px solid var(--line);border-radius:19px;
-  background:var(--panel);backdrop-filter:blur(20px);box-shadow:var(--shadow);
+  position:absolute;top:65px;left:17px;width:225px;
+  padding:15px;border-radius:22px;
+  border:1px solid var(--line);
+  background:var(--panel);
+  backdrop-filter:blur(28px) saturate(170%);
+  -webkit-backdrop-filter:blur(28px) saturate(170%);
+  box-shadow:var(--shadow);
 }
-.control h3{font-size:12px;margin:0 0 12px;color:var(--muted)}
-.control-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.control h3{
+  margin:0 0 13px;font-size:12px;color:var(--muted);
+  letter-spacing:1px;
+}
+.control-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:9px;
+}
 .control-btn{
-  border:1px solid var(--line);border-radius:12px;
-  background:rgba(110,145,220,.1);padding:12px 5px;
-  font-size:11px;text-align:center;
+  min-height:70px;padding:9px 5px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:rgba(120,155,230,.10);
+  font-size:11px;
+  transition:.2s;
 }
-.control-btn strong{display:block;font-size:20px;margin-bottom:6px}
-.control-btn.active{background:rgba(70,150,255,.28);border-color:#61aaff88}
-.control-foot{font-size:10px;color:var(--muted);margin-top:12px}
+.control-btn strong{
+  display:block;font-size:21px;margin-bottom:6px;
+}
+.control-btn.active{
+  background:linear-gradient(145deg,rgba(65,145,255,.38),rgba(105,90,230,.2));
+  border-color:rgba(120,185,255,.58);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.2);
+}
+.control-btn:hover{transform:scale(1.035)}
+.control-foot{
+  color:var(--muted);font-size:9px;
+  text-align:center;margin-top:12px;letter-spacing:1px;
+}
+
+/* DOCK */
 .dock-wrap{
-  position:absolute;bottom:13px;left:50%;transform:translateX(-50%);
-  z-index:20;max-width:94%;overflow:visible;
+  position:absolute;bottom:12px;left:50%;
+  transform:translateX(-50%);z-index:60;
+  max-width:96%;
 }
 .dock{
   display:flex;gap:9px;padding:10px 13px;
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:22px;backdrop-filter:blur(22px);box-shadow:var(--shadow);
+  border-radius:23px;
+  border:1px solid rgba(220,237,255,.28);
+  background:rgba(20,30,58,.68);
+  backdrop-filter:blur(30px) saturate(180%);
+  -webkit-backdrop-filter:blur(30px) saturate(180%);
+  box-shadow:0 12px 40px rgba(0,0,0,.38),
+    inset 0 1px 1px rgba(255,255,255,.23);
 }
+body.light .dock{background:rgba(235,243,255,.75)}
 .dock button{
-  width:47px;height:47px;border:1px solid transparent;border-radius:14px;
-  background:rgba(255,255,255,.07);font-size:23px;transition:.2s;
+  width:47px;height:47px;border-radius:15px;
+  border:1px solid rgba(255,255,255,.16);
+  background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.045));
+  font-size:23px;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.22);
+  transition:.2s;
 }
-.dock button:hover{transform:translateY(-7px);background:rgba(90,150,255,.25)}
-.dock button.running{border-color:#64c5ff88}
+.dock button:hover{
+  transform:translateY(-7px) scale(1.08);
+  border-color:rgba(125,190,255,.7);
+  box-shadow:0 0 18px rgba(75,150,255,.3);
+}
+
+/* WINDOWS */
 .window{
-  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  width:min(650px,92vw);height:min(470px,72vh);
-  background:var(--panel2);border:1px solid var(--line);
-  border-radius:19px;box-shadow:var(--shadow);backdrop-filter:blur(25px);
-  display:none;flex-direction:column;overflow:hidden;z-index:30;
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:min(650px,92vw);
+  height:min(470px,72vh);
+  display:none;flex-direction:column;overflow:hidden;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:21px;
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(30px);
+  -webkit-backdrop-filter:blur(30px);
+  z-index:30;
 }
 .window.open{display:flex}
 .window.maximized{
-  width:calc(100vw - 24px);height:calc(100vh - 145px);
+  width:calc(100vw - 24px);
+  height:calc(100vh - 145px);
   top:calc(50% - 5px);
 }
 .window-header{
-  height:47px;min-height:47px;padding:0 13px;
+  min-height:48px;height:48px;
+  padding:0 13px;
   display:flex;align-items:center;justify-content:space-between;
-  border-bottom:1px solid var(--line);background:rgba(100,140,220,.07);
+  border-bottom:1px solid var(--line);
+  background:rgba(120,155,220,.08);
 }
 .window-title{font-size:13px;font-weight:bold}
 .window-actions{display:flex;gap:7px}
 .window-actions button{
-  border:1px solid var(--line);background:rgba(255,255,255,.08);
-  width:27px;height:27px;border-radius:8px;
+  width:28px;height:28px;border-radius:9px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.08);
 }
-.window-actions .close{background:#e35d7166}
+.window-actions .close{background:rgba(220,75,95,.38)}
 .window-body{padding:15px;overflow:auto;flex:1}
 .app-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
 .action{
-  border:1px solid var(--line);background:rgba(90,145,230,.13);
-  padding:9px 12px;border-radius:10px;font-size:12px;
+  border:1px solid var(--line);
+  background:rgba(90,145,230,.14);
+  padding:9px 12px;border-radius:11px;font-size:12px;
 }
-.action:hover{background:rgba(90,145,230,.27)}
+.action:hover{background:rgba(90,145,230,.29)}
 .input,.area{
-  width:100%;background:rgba(0,0,0,.15);color:var(--text);
-  border:1px solid var(--line);border-radius:10px;padding:11px;
-  outline:none;
+  width:100%;color:var(--text);
+  background:rgba(0,0,0,.15);
+  border:1px solid var(--line);
+  border-radius:11px;padding:11px;outline:none;
 }
-body.light .input,body.light .area{background:#ffffffaa}
-.area{min-height:190px;resize:vertical;line-height:1.7}
-.file-list{display:grid;gap:7px}
+body.light .input,body.light .area{background:rgba(255,255,255,.7)}
+.area{min-height:190px;resize:vertical;line-height:1.8}
+.file-list{display:grid;gap:8px}
 .file-row{
-  display:flex;align-items:center;gap:10px;padding:11px;
-  background:rgba(120,150,220,.08);border:1px solid var(--line);
-  border-radius:11px;font-size:12px;
+  display:flex;align-items:center;gap:10px;
+  padding:11px;border-radius:12px;
+  background:rgba(120,150,220,.09);
+  border:1px solid var(--line);font-size:12px;
 }
-.file-row.selected{border-color:var(--blue);background:rgba(70,140,255,.2)}
-.file-row button{margin-right:auto;border:0;background:transparent;font-size:18px}
+.file-row.selected{
+  border-color:var(--blue);
+  background:rgba(70,140,255,.2);
+}
+.file-row button{
+  margin-right:auto;border:0;background:transparent;font-size:18px;
+}
 .file-emoji{font-size:20px}
 .muted{color:var(--muted);font-size:11px}
 .note-status{font-size:11px;color:var(--cyan);margin-top:8px}
 .browser-bar{display:flex;gap:7px;margin-bottom:12px}
 .browser-bar input{flex:1;min-width:0}
 .browser-info{
-  border:1px solid var(--line);border-radius:14px;padding:18px;
-  background:rgba(100,140,220,.07);line-height:1.8;font-size:13px;
+  border:1px solid var(--line);border-radius:15px;
+  padding:18px;background:rgba(100,140,220,.08);
+  line-height:1.9;font-size:13px;
 }
 .settings-row{
   display:flex;justify-content:space-between;align-items:center;
-  padding:14px 4px;border-bottom:1px solid var(--line);font-size:13px;
+  padding:14px 4px;border-bottom:1px solid var(--line);
+  font-size:13px;
 }
 .toggle{
-  width:43px;height:24px;border:0;border-radius:20px;
-  background:#58627a;position:relative;
+  width:44px;height:24px;border:0;border-radius:20px;
+  background:#59647c;position:relative;
 }
 .toggle:after{
   content:"";position:absolute;width:18px;height:18px;
-  top:3px;right:3px;background:white;border-radius:50%;transition:.2s;
+  top:3px;right:3px;background:white;border-radius:50%;
+  transition:.2s;
 }
 .toggle.on{background:#438fff}
-.toggle.on:after{right:22px}
+.toggle.on:after{right:23px}
 .empty{text-align:center;color:var(--muted);padding:30px 10px;font-size:12px}
 .path{font-size:11px;color:var(--cyan);margin-bottom:12px}
+
 @media(max-width:600px){
   .desktop{padding:12px}
-  .control{top:auto;bottom:12px;left:10px;width:145px;padding:9px}
+  .control{top:auto;bottom:12px;left:9px;width:150px;padding:9px}
   .control h3{margin-bottom:7px}
-  .control-btn{padding:8px 3px;font-size:10px}
-  .control-btn strong{font-size:17px}
-  .desktop-icons{top:13px;right:12px;grid-template-columns:repeat(2,65px);gap:8px}
-  .desktop-icon{min-height:67px;padding:9px 3px}
-  .welcome{top:48%;width:90%}
-  .logo{width:72px;height:72px;font-size:34px;border-radius:23px}
+  .control-btn{min-height:59px;padding:6px 3px;font-size:10px}
+  .control-btn strong{font-size:18px}
+  .desktop-icons{
+    top:13px;right:12px;
+    grid-template-columns:repeat(2,69px);gap:9px;
+  }
+  .desktop-icon{min-height:76px;padding:9px 3px;border-radius:18px}
+  .desktop-icon .emoji{font-size:25px}
+  .welcome{top:47%;width:90%}
+  .logo{width:75px;height:75px;font-size:36px;border-radius:24px}
   .welcome h1{font-size:24px}
   .dock{gap:5px;padding:8px}
   .dock button{width:40px;height:42px;font-size:20px}
@@ -236,9 +389,9 @@ body.light .input,body.light .area{background:#ffffffaa}
 <header class="topbar">
   <div class="brand">INFINITY <span>S</span></div>
   <div class="top-right">
-    <span><i class="status-dot"></i> متصل بالنظام</span>
+    <span><i class="status-dot"></i> النظام يعمل</span>
     <span id="clock">--:--</span>
-    <span>◈ 4.0</span>
+    <span>◈ 4.1</span>
   </div>
 </header>
 
@@ -247,7 +400,7 @@ body.light .input,body.light .area{background:#ffffffaa}
     <div class="logo">∞</div>
     <h1>INFINITY S</h1>
     <p>مرحباً بك في عالمك الرقمي الخاص.<br>نظامك، رؤيتك، مستقبلك.</p>
-    <div class="version">INFINITY S · VERSION 4.0</div>
+    <div class="version">GLASS EDITION · VERSION 4.1</div>
   </section>
 
   <section class="desktop-icons">
@@ -268,10 +421,10 @@ body.light .input,body.light .area{background:#ffffffaa}
   <aside class="control">
     <h3>مركز التحكم</h3>
     <div class="control-grid">
-      <button class="control-btn active" id="wifiBtn" onclick="toggleControl(this)">
+      <button class="control-btn active" onclick="toggleControl(this)">
         <strong>◉</strong>الاتصال
       </button>
-      <button class="control-btn active" id="bluetoothBtn" onclick="toggleControl(this)">
+      <button class="control-btn active" onclick="toggleControl(this)">
         <strong>ᛒ</strong>بلوتوث
       </button>
       <button class="control-btn" onclick="openApp('settings')">
@@ -295,7 +448,7 @@ body.light .input,body.light .area{background:#ffffffaa}
   </nav>
 </div>
 
-<!-- مدير الملفات -->
+<!-- FILE MANAGER -->
 <section class="window" id="win-files">
   <div class="window-header">
     <span class="window-title">📁 مدير الملفات</span>
@@ -323,7 +476,7 @@ body.light .input,body.light .area{background:#ffffffaa}
   </div>
 </section>
 
-<!-- المفكرة -->
+<!-- NOTES -->
 <section class="window" id="win-notes">
   <div class="window-header">
     <span class="window-title">📝 المفكرة</span>
@@ -340,7 +493,7 @@ body.light .input,body.light .area{background:#ffffffaa}
   </div>
 </section>
 
-<!-- المتصفح -->
+<!-- BROWSER -->
 <section class="window" id="win-browser">
   <div class="window-header">
     <span class="window-title">🌐 متصفح Infinity</span>
@@ -358,13 +511,13 @@ body.light .input,body.light .area{background:#ffffffaa}
     <div class="browser-info">
       <div style="font-size:30px;margin-bottom:10px">🌌</div>
       <strong>Infinity Web</strong>
-      <p>هذا متصفح تجريبي داخل واجهة النظام. عند إدخال عنوان موقع، سيتم فتحه في تبويب جديد في المتصفح الحقيقي.</p>
+      <p>متصفح تجريبي داخل واجهة النظام. أدخل عنوان موقع لفتحه في تبويب جديد.</p>
       <p class="muted">مثال: google.com</p>
     </div>
   </div>
 </section>
 
-<!-- الإعدادات -->
+<!-- SETTINGS -->
 <section class="window" id="win-settings">
   <div class="window-header">
     <span class="window-title">⚙️ إعدادات النظام</span>
@@ -381,7 +534,7 @@ body.light .input,body.light .area{background:#ffffffaa}
       <button class="toggle" id="themeToggle" onclick="toggleTheme()"></button>
     </div>
     <div class="settings-row">
-      <span>إصدار النظام</span><strong>4.0</strong>
+      <span>إصدار النظام</span><strong>4.1</strong>
     </div>
     <div class="settings-row">
       <span>اسم النظام</span><strong>Infinity S</strong>
@@ -390,15 +543,16 @@ body.light .input,body.light .area{background:#ffffffaa}
       <span>حالة التخزين</span><strong>محلي</strong>
     </div>
     <div class="settings-row">
-      <span>المطور</span><strong>Infinity S Project</strong>
+      <span>الإصدار</span><strong>Glass Edition</strong>
     </div>
-    <p class="muted" style="line-height:1.8">
-      هذه نسخة تجريبية لواجهة نظام تشغيل تعمل داخل المتصفح، وليست نظام تشغيل مستقلاً.
+    <p class="muted" style="line-height:1.9">
+      Infinity S واجهة نظام تشغيل تجريبية تعمل داخل المتصفح، وليست نظام تشغيل مستقلاً.
     </p>
   </div>
 </section>
 
 <script>
+/* STORAGE KEYS - KEEP COMPATIBILITY */
 const STORAGE_FILES = "infinityFiles";
 const STORAGE_NOTES = "infinityNotes";
 const STORAGE_THEME = "infinityTheme";
@@ -408,18 +562,17 @@ let currentFolder = null;
 let selectedFile = null;
 let editingFile = null;
 
-function loadFiles(){
-  try{
-    const saved = JSON.parse(localStorage.getItem(STORAGE_FILES));
-    if(Array.isArray(saved)) files = saved;
-  }catch(e){files=[]}
+/* CLOCK */
+function updateClock(){
+  document.getElementById("clock").textContent =
+    new Date().toLocaleTimeString("ar",{
+      hour:"2-digit",minute:"2-digit"
+    });
 }
-function saveFiles(){
-  localStorage.setItem(STORAGE_FILES,JSON.stringify(files));
-}
-function makeId(){
-  return Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-}
+updateClock();
+setInterval(updateClock,1000);
+
+/* WINDOWS */
 function openApp(name){
   const win=document.getElementById("win-"+name);
   if(!win)return;
@@ -445,16 +598,16 @@ function toggleControl(button){
   button.classList.toggle("active");
 }
 function showSystemInfo(){
-  alert("INFINITY S 4.0\n\nالحالة: يعمل\nالواجهة: نشطة\nالتخزين: محلي\nالإصدار: 4.0");
+  alert(
+    "INFINITY S 4.1\n\n"+
+    "الحالة: يعمل\n"+
+    "الواجهة: Glass Edition\n"+
+    "التخزين: محلي\n"+
+    "الإصدار: 4.1"
+  );
 }
-function updateClock(){
-  document.getElementById("clock").textContent=
-    new Date().toLocaleTimeString("ar",{hour:"2-digit",minute:"2-digit"});
-}
-setInterval(updateClock,1000);
-updateClock();
 
-/* المظهر */
+/* THEME */
 function applyTheme(){
   const light=localStorage.getItem(STORAGE_THEME)==="light";
   document.body.classList.toggle("light",light);
@@ -467,30 +620,58 @@ function toggleTheme(){
 }
 applyTheme();
 
-/* الملفات */
+/* FILE MANAGER */
+function loadFiles(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(STORAGE_FILES));
+    if(Array.isArray(saved))files=saved;
+  }catch(e){
+    files=[];
+  }
+}
+function saveFiles(){
+  localStorage.setItem(STORAGE_FILES,JSON.stringify(files));
+}
+function makeId(){
+  return Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+}
 function renderFiles(){
   const list=document.getElementById("fileList");
   list.innerHTML="";
-  document.getElementById("filePath").textContent=
-    currentFolder ? "المساحة الرئيسية / "+getFolderName(currentFolder) : "المساحة الرئيسية /";
+  document.getElementById("filePath").textContent =
+    currentFolder
+    ? "المساحة الرئيسية / "+getFolderName(currentFolder)
+    : "المساحة الرئيسية /";
+
   const visible=files.filter(f=>f.parent===currentFolder);
   if(!visible.length){
     list.innerHTML='<div class="empty">هذا المجلد فارغ حالياً</div>';
     return;
   }
+
   visible.forEach(file=>{
     const row=document.createElement("div");
     row.className="file-row"+(selectedFile===file.id?" selected":"");
+
     const emoji=document.createElement("span");
     emoji.className="file-emoji";
     emoji.textContent=file.type==="folder"?"📁":"📄";
+
     const name=document.createElement("span");
     name.textContent=file.name;
+
     const open=document.createElement("button");
     open.textContent=file.type==="folder"?"›":"↗";
     open.title="فتح";
-    open.onclick=(e)=>{e.stopPropagation();openEntry(file.id)};
-    row.onclick=()=>{selectedFile=file.id;renderFiles()};
+    open.onclick=(e)=>{
+      e.stopPropagation();
+      openEntry(file.id);
+    };
+
+    row.onclick=()=>{
+      selectedFile=file.id;
+      renderFiles();
+    };
     row.append(emoji,name,open);
     list.appendChild(row);
   });
@@ -500,17 +681,26 @@ function getFolderName(id){
   return folder?folder.name:"مجلد";
 }
 function createEntry(type){
-  const name=prompt(type==="folder"?"اسم المجلد الجديد:":"اسم الملف الجديد:");
+  const name=prompt(
+    type==="folder"?"اسم المجلد الجديد:":"اسم الملف الجديد:"
+  );
   if(!name||!name.trim())return;
+
   files.push({
-    id:makeId(),name:name.trim(),type:type,
-    parent:currentFolder,content:""
+    id:makeId(),
+    name:name.trim(),
+    type:type,
+    parent:currentFolder,
+    content:""
   });
-  saveFiles();selectedFile=null;renderFiles();
+  saveFiles();
+  selectedFile=null;
+  renderFiles();
 }
 function openEntry(id){
   const file=files.find(f=>f.id===id);
   if(!file)return;
+
   selectedFile=id;
   if(file.type==="folder"){
     currentFolder=id;
@@ -528,41 +718,62 @@ function openEntry(id){
 function saveFileContent(){
   const file=files.find(f=>f.id===editingFile);
   if(!file)return;
+
   file.content=document.getElementById("fileContent").value;
   saveFiles();
   alert("تم حفظ الملف.");
 }
 function renameEntry(){
   const file=files.find(f=>f.id===selectedFile);
-  if(!file){alert("حدد ملفاً أو مجلداً أولاً.");return}
+  if(!file){
+    alert("حدد ملفاً أو مجلداً أولاً.");
+    return;
+  }
   const name=prompt("اكتب الاسم الجديد:",file.name);
   if(!name||!name.trim())return;
-  file.name=name.trim();saveFiles();renderFiles();
+
+  file.name=name.trim();
+  saveFiles();
+  renderFiles();
 }
 function deleteEntry(){
-  if(!selectedFile){alert("حدد ملفاً أو مجلداً أولاً.");return}
+  if(!selectedFile){
+    alert("حدد ملفاً أو مجلداً أولاً.");
+    return;
+  }
+
   const target=files.find(f=>f.id===selectedFile);
   if(!target)return;
-  if(!confirm("هل تريد حذف هذا العنصر؟ سيتم حذف محتوياته التابعة أيضاً."))return;
+
+  if(!confirm("هل تريد حذف هذا العنصر ومحتوياته التابعة؟"))return;
+
   const removeIds=new Set([selectedFile]);
   let changed=true;
+
   while(changed){
     changed=false;
     files.forEach(f=>{
       if(removeIds.has(f.parent)&&!removeIds.has(f.id)){
-        removeIds.add(f.id);changed=true;
+        removeIds.add(f.id);
+        changed=true;
       }
     });
   }
+
   files=files.filter(f=>!removeIds.has(f.id));
+
   if(removeIds.has(editingFile)){
     editingFile=null;
     document.getElementById("fileEditor").style.display="none";
   }
-  selectedFile=null;saveFiles();renderFiles();
+
+  selectedFile=null;
+  saveFiles();
+  renderFiles();
 }
 function goBackFolder(){
   if(!currentFolder)return;
+
   const folder=files.find(f=>f.id===currentFolder);
   currentFolder=folder?folder.parent:null;
   selectedFile=null;
@@ -571,7 +782,7 @@ function goBackFolder(){
 }
 loadFiles();
 
-/* المفكرة */
+/* NOTES */
 const notesArea=document.getElementById("notesArea");
 function loadNotes(){
   notesArea.value=localStorage.getItem(STORAGE_NOTES)||"";
@@ -587,14 +798,19 @@ notesArea.addEventListener("input",()=>{
 });
 loadNotes();
 
-/* المتصفح */
+/* BROWSER */
 function browse(){
   let value=document.getElementById("browserAddress").value.trim();
   if(!value)return;
+
   let url;
-  if(/^https?:\/\//i.test(value))url=value;
-  else if(value.includes(".")&&!value.includes(" "))url="https://"+value;
-  else url="https://www.google.com/search?q="+encodeURIComponent(value);
+  if(/^https?:\/\//i.test(value)){
+    url=value;
+  }else if(value.includes(".")&&!value.includes(" ")){
+    url="https://"+value;
+  }else{
+    url="https://www.google.com/search?q="+encodeURIComponent(value);
+  }
   window.open(url,"_blank","noopener");
 }
 document.getElementById("browserAddress").addEventListener("keydown",e=>{
