@@ -4,20 +4,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090e20">
-<title>Infinity S 2.0</title>
+<meta name="theme-color" content="#070b19">
+<title>Infinity S 3.0</title>
 
 <style>
 :root {
-  --bg:#090e20;
-  --panel:rgba(17,25,49,.94);
-  --panel2:rgba(31,43,76,.88);
+  --bg:#070b19;
+  --panel:rgba(15,22,44,.88);
+  --panel2:rgba(29,39,72,.78);
   --text:#f4f6ff;
   --muted:#9daecc;
   --accent:#8295ff;
-  --accent2:#b18aff;
-  --border:rgba(255,255,255,.12);
-  --shadow:0 24px 80px rgba(0,0,0,.42);
+  --accent2:#bd83ff;
+  --border:rgba(177,194,255,.16);
+  --shadow:0 25px 90px rgba(0,0,0,.55);
 }
 
 * {
@@ -31,21 +31,58 @@ body {
   font-family:Arial,sans-serif;
   color:var(--text);
   background:
-    radial-gradient(ellipse at 15% 15%,rgba(66,100,205,.35),transparent 38%),
-    radial-gradient(ellipse at 85% 75%,rgba(126,63,190,.28),transparent 38%),
-    linear-gradient(135deg,#080d1d,#151b38 55%,#211638);
+    radial-gradient(ellipse at 50% 45%,rgba(63,76,164,.22),transparent 38%),
+    radial-gradient(ellipse at 15% 15%,rgba(38,91,205,.24),transparent 35%),
+    radial-gradient(ellipse at 90% 80%,rgba(128,54,190,.22),transparent 38%),
+    linear-gradient(135deg,#050816,#0c1430 52%,#160d29);
+  transition:background .3s,color .3s;
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.65;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px,#ffffff 45%,transparent 55%),
+    radial-gradient(1px 1px at 80px 90px,#a8c6ff 45%,transparent 55%),
+    radial-gradient(2px 2px at 150px 40px,#ffffff 45%,transparent 55%),
+    radial-gradient(1px 1px at 220px 120px,#c6a7ff 45%,transparent 55%),
+    radial-gradient(1px 1px at 270px 20px,#ffffff 45%,transparent 55%);
+  background-size:300px 180px;
+  z-index:0;
+}
+
+body::after {
+  content:"";
+  position:fixed;
+  width:550px;
+  height:550px;
+  border-radius:50%;
+  top:22%;
+  left:50%;
+  transform:translateX(-50%);
+  background:radial-gradient(circle,rgba(91,112,255,.13),rgba(117,69,201,.06) 45%,transparent 70%);
+  filter:blur(20px);
+  pointer-events:none;
+  z-index:0;
 }
 
 body.light {
-  --panel:rgba(241,245,255,.96);
-  --panel2:rgba(222,230,250,.94);
+  --panel:rgba(240,244,255,.91);
+  --panel2:rgba(220,229,252,.85);
   --text:#17213d;
-  --muted:#5b6888;
-  --border:rgba(20,30,60,.14);
-  --shadow:0 24px 70px rgba(30,40,80,.18);
+  --muted:#5c6a8b;
+  --border:rgba(40,55,100,.16);
+  --shadow:0 25px 70px rgba(50,65,110,.2);
   background:
-    radial-gradient(ellipse at 15% 15%,rgba(120,150,255,.25),transparent 38%),
-    linear-gradient(135deg,#e8edff,#dce3fa);
+    radial-gradient(ellipse at 50% 40%,rgba(130,150,255,.24),transparent 42%),
+    linear-gradient(135deg,#dce5ff,#eef1ff 55%,#e4d9ff);
+}
+
+body.light::before {
+  opacity:.15;
 }
 
 button,input,textarea {
@@ -56,35 +93,61 @@ button {
   -webkit-tap-highlight-color:transparent;
 }
 
+/* الشريط العلوي */
+
 .topbar {
-  height:52px;
-  padding:0 18px;
+  height:58px;
+  padding:0 22px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  background:rgba(5,9,24,.55);
+  background:rgba(5,9,24,.58);
   border-bottom:1px solid var(--border);
-  backdrop-filter:blur(20px);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
   position:relative;
-  z-index:30;
+  z-index:40;
 }
 
 body.light .topbar {
-  background:rgba(230,236,255,.7);
+  background:rgba(230,237,255,.75);
 }
 
 .brand {
   display:flex;
   align-items:center;
-  gap:9px;
+  gap:10px;
   font-size:14px;
   font-weight:bold;
-  letter-spacing:1px;
+  letter-spacing:2px;
 }
 
 .brand-symbol {
-  font-size:24px;
-  color:#9baaff;
+  font-size:27px;
+  color:#aabaff;
+  text-shadow:0 0 18px #8295ff;
+}
+
+.brand-version {
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:1px;
+}
+
+.top-actions {
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.control-button {
+  background:rgba(130,149,255,.13);
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:8px 12px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:12px;
 }
 
 .status {
@@ -99,60 +162,106 @@ body.light .topbar {
   display:inline-block;
   width:7px;
   height:7px;
-  background:#43d99b;
+  background:#43e5a4;
   border-radius:50%;
   margin-left:5px;
-  box-shadow:0 0 10px #43d99b;
+  box-shadow:0 0 12px #43e5a4;
 }
+
+/* سطح المكتب */
 
 .desktop {
   position:relative;
-  height:calc(100vh - 52px);
+  height:calc(100vh - 58px);
   padding:20px;
   overflow:hidden;
+  z-index:1;
+}
+
+.ambient-orb {
+  position:absolute;
+  width:min(65vw,520px);
+  height:min(65vw,520px);
+  border-radius:50%;
+  top:15%;
+  left:50%;
+  transform:translateX(-50%);
+  border:1px solid rgba(143,159,255,.08);
+  box-shadow:
+    0 0 70px rgba(91,111,255,.12),
+    inset 0 0 70px rgba(150,105,255,.08);
+  pointer-events:none;
+}
+
+.ambient-orb::before {
+  content:"";
+  position:absolute;
+  inset:12%;
+  border-radius:50%;
+  border:1px solid rgba(180,156,255,.1);
+  box-shadow:0 0 60px rgba(135,103,255,.12);
+}
+
+.ambient-orb::after {
+  content:"";
+  position:absolute;
+  inset:25%;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(91,116,255,.12),transparent 70%);
+  filter:blur(18px);
 }
 
 .welcome {
   position:absolute;
-  top:27%;
+  top:25%;
   left:0;
   right:0;
   text-align:center;
   pointer-events:none;
   user-select:none;
+  z-index:1;
 }
 
 .welcome .eyebrow {
-  color:#9daeff;
-  font-size:12px;
-  letter-spacing:4px;
-  margin-bottom:14px;
+  color:#a9b9ff;
+  font-size:11px;
+  letter-spacing:6px;
+  margin-bottom:18px;
+  text-shadow:0 0 18px rgba(130,149,255,.5);
 }
 
 .welcome h1 {
   margin:0;
-  font-size:clamp(38px,9vw,76px);
-  letter-spacing:3px;
-  font-weight:800;
-  background:linear-gradient(100deg,#ffffff,#a8b8ff,#c6a3ff);
+  font-size:clamp(42px,10vw,88px);
+  letter-spacing:5px;
+  font-weight:900;
+  background:linear-gradient(100deg,#ffffff 5%,#a8baff 45%,#d4aaff 90%);
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
-  filter:drop-shadow(0 5px 25px rgba(120,140,255,.2));
+  filter:drop-shadow(0 0 25px rgba(123,139,255,.38));
 }
 
-.welcome p {
+.welcome .subtitle {
   color:var(--muted);
   font-size:14px;
-  margin-top:12px;
+  margin-top:17px;
+  letter-spacing:1px;
 }
 
 .welcome-line {
-  width:70px;
-  height:3px;
-  margin:20px auto;
+  width:95px;
+  height:2px;
+  margin:22px auto;
   border-radius:5px;
-  background:linear-gradient(90deg,#8295ff,#bd91ff);
+  background:linear-gradient(90deg,transparent,#8295ff,#c08aff,transparent);
+  box-shadow:0 0 18px rgba(130,149,255,.6);
+}
+
+.welcome .small-text {
+  color:rgba(177,194,255,.58);
+  font-size:10px;
+  letter-spacing:3px;
 }
 
 .desktop-label {
@@ -160,33 +269,131 @@ body.light .topbar {
   bottom:105px;
   right:22px;
   color:var(--muted);
-  font-size:11px;
+  font-size:10px;
   opacity:.65;
+  letter-spacing:1px;
 }
+
+/* بطاقة النظام */
+
+.system-card {
+  position:absolute;
+  top:25px;
+  right:22px;
+  width:190px;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  background:rgba(13,20,42,.4);
+  backdrop-filter:blur(15px);
+  -webkit-backdrop-filter:blur(15px);
+  box-shadow:0 12px 35px rgba(0,0,0,.12);
+  z-index:2;
+}
+
+body.light .system-card {
+  background:rgba(240,244,255,.5);
+}
+
+.system-card-title {
+  font-size:11px;
+  color:var(--muted);
+  margin-bottom:12px;
+}
+
+.system-card-main {
+  font-size:14px;
+  font-weight:bold;
+  margin-bottom:5px;
+}
+
+.system-card-detail {
+  font-size:10px;
+  color:var(--muted);
+}
+
+/* مركز التحكم */
+
+.control-panel {
+  position:fixed;
+  top:68px;
+  left:16px;
+  width:min(285px,90vw);
+  padding:17px;
+  border:1px solid var(--border);
+  border-radius:19px;
+  background:var(--panel);
+  backdrop-filter:blur(30px);
+  -webkit-backdrop-filter:blur(30px);
+  box-shadow:var(--shadow);
+  z-index:80;
+  display:none;
+  animation:panelIn .2s ease;
+}
+
+.control-panel.show {
+  display:block;
+}
+
+@keyframes panelIn {
+  from {opacity:0;transform:translateY(-8px);}
+  to {opacity:1;transform:translateY(0);}
+}
+
+.control-panel h3 {
+  margin:0 0 15px;
+  font-size:15px;
+}
+
+.control-item {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 10px;
+  margin:7px 0;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  font-size:12px;
+}
+
+.control-item button {
+  border:0;
+  color:white;
+  background:linear-gradient(120deg,#758aff,#a17cff);
+  padding:7px 12px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:11px;
+}
+
+/* شريط التطبيقات */
 
 .dock {
   position:fixed;
-  bottom:17px;
+  bottom:18px;
   left:50%;
   transform:translateX(-50%);
   display:flex;
   align-items:center;
-  gap:8px;
-  padding:10px;
+  gap:9px;
+  padding:11px 13px;
   max-width:96vw;
-  min-height:70px;
-  background:rgba(8,13,31,.76);
-  border:1px solid rgba(255,255,255,.15);
-  border-radius:23px;
-  backdrop-filter:blur(24px);
-  box-shadow:0 12px 45px rgba(0,0,0,.3);
-  z-index:50;
+  min-height:76px;
+  background:rgba(7,12,30,.76);
+  border:1px solid rgba(170,188,255,.2);
+  border-radius:25px;
+  backdrop-filter:blur(28px);
+  -webkit-backdrop-filter:blur(28px);
+  box-shadow:
+    0 15px 55px rgba(0,0,0,.38),
+    inset 0 1px 0 rgba(255,255,255,.08);
+  z-index:60;
   overflow-x:auto;
 }
 
 body.light .dock {
-  background:rgba(235,240,255,.83);
-  border-color:rgba(30,40,70,.14);
+  background:rgba(235,240,255,.85);
 }
 
 .dock button {
@@ -194,17 +401,22 @@ body.light .dock {
   flex:0 0 auto;
   width:49px;
   height:49px;
-  border:1px solid var(--border);
-  border-radius:15px;
-  background:var(--panel2);
+  border:1px solid rgba(175,190,255,.18);
+  border-radius:16px;
+  background:linear-gradient(145deg,rgba(67,84,148,.5),rgba(29,39,78,.7));
   color:var(--text);
   font-size:23px;
   cursor:pointer;
-  transition:transform .18s,background .18s;
+  transition:transform .2s,box-shadow .2s,background .2s;
 }
 
 .dock button:active {
-  transform:scale(.88);
+  transform:scale(.87);
+}
+
+.dock button:hover {
+  transform:translateY(-5px);
+  box-shadow:0 0 20px rgba(130,149,255,.25);
 }
 
 .dock button.active::after {
@@ -216,45 +428,49 @@ body.light .dock {
   width:5px;
   height:5px;
   border-radius:50%;
-  background:#9eaeff;
+  background:#a8baff;
+  box-shadow:0 0 9px #8295ff;
 }
 
 .dock-divider {
   width:1px;
-  height:36px;
+  height:37px;
   flex:0 0 1px;
   background:var(--border);
   margin:0 2px;
 }
 
 .dock .mini-app {
-  width:43px;
-  height:43px;
+  width:42px;
+  height:42px;
   font-size:19px;
-  border-radius:13px;
-  background:rgba(130,149,255,.17);
-  border-color:rgba(130,149,255,.35);
+  border-radius:14px;
+  background:rgba(130,149,255,.2);
+  border-color:rgba(130,149,255,.4);
 }
+
+/* النوافذ */
 
 .window {
   position:absolute;
-  top:75px;
+  top:65px;
   left:50%;
   transform:translateX(-50%);
-  width:min(720px,94vw);
-  height:min(590px,72vh);
+  width:min(740px,94vw);
+  height:min(610px,74vh);
   min-height:300px;
   display:none;
   flex-direction:column;
   background:var(--panel);
   color:var(--text);
-  border:1px solid var(--border);
-  border-radius:19px;
-  box-shadow:var(--shadow);
+  border:1px solid rgba(165,185,255,.2);
+  border-radius:20px;
+  box-shadow:var(--shadow),0 0 35px rgba(91,115,255,.08);
   overflow:hidden;
-  backdrop-filter:blur(25px);
+  backdrop-filter:blur(30px);
+  -webkit-backdrop-filter:blur(30px);
   z-index:5;
-  animation:windowIn .2s ease-out;
+  animation:windowIn .22s ease-out;
 }
 
 .window.open {
@@ -264,7 +480,7 @@ body.light .dock {
 @keyframes windowIn {
   from {
     opacity:0;
-    transform:translateX(-50%) scale(.97);
+    transform:translateX(-50%) scale(.96);
   }
   to {
     opacity:1;
@@ -277,16 +493,16 @@ body.light .dock {
   left:12px;
   transform:none;
   width:calc(100% - 24px);
-  height:calc(100% - 105px);
+  height:calc(100% - 115px);
 }
 
 .titlebar {
-  min-height:49px;
+  min-height:51px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:0 15px;
-  background:var(--panel2);
+  padding:0 16px;
+  background:linear-gradient(100deg,rgba(68,86,157,.25),rgba(115,74,164,.17));
   border-bottom:1px solid var(--border);
   font-size:14px;
   font-weight:bold;
@@ -295,7 +511,7 @@ body.light .dock {
 .window-actions {
   display:flex;
   align-items:center;
-  gap:9px;
+  gap:10px;
   direction:ltr;
 }
 
@@ -307,34 +523,25 @@ body.light .dock {
   border-radius:50%;
   cursor:pointer;
   font-size:0;
-  transition:transform .15s,filter .15s;
+  transition:transform .15s;
 }
 
 .window-actions button:hover {
-  transform:scale(1.18);
-  filter:brightness(1.15);
+  transform:scale(1.2);
 }
 
-.window-actions .close-btn {
-  background:#ff5f57;
-}
-
-.window-actions .minimize-btn {
-  background:#febc2e;
-}
-
-.window-actions .maximize-btn {
-  background:#28c840;
-}
+.window-actions .close-btn {background:#ff5f57;}
+.window-actions .minimize-btn {background:#febc2e;}
+.window-actions .maximize-btn {background:#28c840;}
 
 .window-content {
-  padding:17px;
+  padding:18px;
   overflow:auto;
   flex:1;
 }
 
 .action {
-  background:linear-gradient(120deg,#8295ff,#a18aff);
+  background:linear-gradient(120deg,#8295ff,#a98aff);
   color:#10152f;
   border:0;
   border-radius:10px;
@@ -364,7 +571,7 @@ input,textarea {
 
 input:focus,textarea:focus {
   border-color:var(--accent);
-  box-shadow:0 0 0 2px rgba(130,149,255,.12);
+  box-shadow:0 0 0 2px rgba(130,149,255,.14);
 }
 
 textarea {
@@ -378,9 +585,7 @@ textarea {
   margin-bottom:12px;
 }
 
-.row > * {
-  min-width:0;
-}
+.row > * {min-width:0;}
 
 .muted {
   color:var(--muted);
@@ -408,6 +613,7 @@ textarea {
 
 .file-item.selected {
   outline:2px solid var(--accent);
+  background:rgba(130,149,255,.17);
 }
 
 .file-item .symbol {
@@ -433,20 +639,17 @@ hr {
 
 .browser-frame {
   border:1px solid var(--border);
-  border-radius:12px;
-  padding:16px;
+  border-radius:14px;
+  padding:18px;
   margin-top:15px;
   color:var(--muted);
   line-height:1.8;
+  background:rgba(130,149,255,.04);
 }
 
-.settings-heading {
-  margin-top:0;
-}
+.settings-heading {margin-top:0;}
 
-#notesStatus {
-  margin-top:10px;
-}
+#notesStatus {margin-top:10px;}
 
 .empty-state {
   grid-column:1/-1;
@@ -456,81 +659,71 @@ hr {
   font-size:13px;
 }
 
-@media(max-width:500px) {
-  .topbar {
-    padding:0 11px;
-  }
+/* الهواتف */
 
-  .brand {
-    font-size:12px;
-  }
-
-  .status {
-    gap:6px;
-    font-size:10px;
-  }
-
-  .desktop {
+@media(max-width:600px) {
+  .topbar {padding:0 10px;height:54px;}
+  .brand {font-size:11px;gap:6px;}
+  .brand-symbol {font-size:22px;}
+  .brand-version {font-size:9px;}
+  .top-actions {gap:6px;}
+  .control-button {padding:7px 8px;font-size:10px;}
+  .status {gap:6px;font-size:9px;}
+  .desktop {height:calc(100vh - 54px);padding:10px;}
+  .welcome {top:29%;}
+  .welcome .eyebrow {font-size:9px;letter-spacing:4px;}
+  .welcome h1 {font-size:clamp(37px,10vw,60px);letter-spacing:2px;}
+  .welcome .subtitle {font-size:12px;}
+  .welcome .small-text {font-size:8px;}
+  .ambient-orb {top:23%;width:85vw;height:85vw;}
+  .system-card {
+    top:15px;
+    right:12px;
+    width:145px;
     padding:10px;
   }
-
-  .welcome {
-    top:29%;
-  }
-
-  .welcome p {
-    font-size:12px;
-  }
-
+  .system-card-title {font-size:9px;}
+  .system-card-main {font-size:12px;}
+  .system-card-detail {font-size:9px;}
   .dock {
     bottom:10px;
     gap:5px;
     padding:7px;
-    min-height:60px;
+    min-height:61px;
   }
-
   .dock button {
-    width:43px;
-    height:43px;
-    font-size:20px;
+    width:42px;
+    height:42px;
+    font-size:19px;
+    border-radius:13px;
   }
-
   .dock .mini-app {
-    width:39px;
-    height:39px;
-    font-size:17px;
+    width:37px;
+    height:37px;
+    font-size:16px;
   }
-
   .window {
-    top:55px;
+    top:53px;
     width:96vw;
     height:calc(100vh - 145px);
     min-height:280px;
   }
-
   .window.maximized {
-    top:8px;
-    left:8px;
-    width:calc(100% - 16px);
-    height:calc(100% - 85px);
+    top:7px;
+    left:7px;
+    width:calc(100% - 14px);
+    height:calc(100% - 83px);
   }
+  .window-content {padding:12px;}
+  .row {flex-wrap:wrap;}
+  .row > button {flex:1;}
+  .desktop-label {right:12px;bottom:82px;font-size:9px;}
+}
 
-  .window-content {
-    padding:12px;
-  }
-
-  .row {
-    flex-wrap:wrap;
-  }
-
-  .row > button {
-    flex:1;
-  }
-
-  .desktop-label {
-    right:12px;
-    bottom:85px;
-  }
+@media(max-height:500px) {
+  .welcome {top:10%;}
+  .system-card {display:none;}
+  .window {height:65vh;}
 }
 </style>
 </head>
@@ -541,28 +734,69 @@ hr {
   <div class="brand">
     <span class="brand-symbol">∞</span>
     <span>INFINITY S</span>
-    <span style="color:var(--muted);font-size:10px">2.0</span>
+    <span class="brand-version">3.0</span>
   </div>
 
-  <div class="status">
-    <span><span class="online-dot"></span>النظام يعمل</span>
-    <span id="date">--</span>
-    <span id="clock">--:--</span>
+  <div class="top-actions">
+    <button class="control-button" onclick="toggleControlPanel()">☷ مركز التحكم</button>
+    <div class="status">
+      <span><span class="online-dot"></span>النظام يعمل</span>
+      <span id="date">--</span>
+      <span id="clock">--:--</span>
+    </div>
   </div>
 </header>
 
+<!-- مركز التحكم -->
+
+<aside class="control-panel" id="controlPanel">
+  <h3>☷ مركز التحكم</h3>
+
+  <div class="control-item">
+    <span>🌙 المظهر</span>
+    <button onclick="toggleTheme()">تغيير</button>
+  </div>
+
+  <div class="control-item">
+    <span>📁 مدير الملفات</span>
+    <button onclick="openWindow('filesWindow');toggleControlPanel(false)">فتح</button>
+  </div>
+
+  <div class="control-item">
+    <span>📝 المفكرة</span>
+    <button onclick="openWindow('notesWindow');toggleControlPanel(false)">فتح</button>
+  </div>
+
+  <div class="control-item">
+    <span>⚙️ معلومات النظام</span>
+    <button onclick="openWindow('settingsWindow');toggleControlPanel(false)">فتح</button>
+  </div>
+
+  <p class="muted">Infinity S 3.0 — مركز التحكم</p>
+</aside>
+
 <main class="desktop">
 
-  <section class="welcome">
-    <div class="eyebrow">YOUR DIGITAL WORLD</div>
-    <h1>INFINITY S</h1>
-    <div class="welcome-line"></div>
-    <p>عالمك الرقمي يبدأ من هنا</p>
+  <div class="ambient-orb"></div>
+
+  <section class="system-card">
+    <div class="system-card-title">INFINITY SYSTEM</div>
+    <div class="system-card-main">∞ النظام جاهز</div>
+    <div class="system-card-detail">بيئة تشغيل رقمية مستقلة</div>
   </section>
 
-  <div class="desktop-label">Infinity S Desktop Environment</div>
+  <section class="welcome">
+    <div class="eyebrow">THE FUTURE STARTS HERE</div>
+    <h1>INFINITY S</h1>
+    <div class="welcome-line"></div>
+    <p class="subtitle">عالمك الرقمي يبدأ من هنا</p>
+    <div class="small-text">INNOVATION · TECHNOLOGY · INFINITY</div>
+  </section>
+
+  <div class="desktop-label">INFINITY S DESKTOP ENVIRONMENT · 3.0</div>
 
   <!-- مدير الملفات -->
+
   <section class="window" id="filesWindow">
     <div class="titlebar">
       <span>📁 مدير الملفات</span>
@@ -618,6 +852,7 @@ hr {
   </section>
 
   <!-- المفكرة -->
+
   <section class="window" id="notesWindow">
     <div class="titlebar">
       <span>📝 المفكرة</span>
@@ -636,6 +871,7 @@ hr {
   </section>
 
   <!-- المتصفح -->
+
   <section class="window" id="browserWindow">
     <div class="titlebar">
       <span>🌐 متصفح Infinity</span>
@@ -665,6 +901,7 @@ hr {
   </section>
 
   <!-- الإعدادات -->
+
   <section class="window" id="settingsWindow">
     <div class="titlebar">
       <span>⚙️ الإعدادات</span>
@@ -679,7 +916,7 @@ hr {
       <h3 class="settings-heading">إعدادات النظام</h3>
 
       <div class="info">اسم النظام: Infinity S</div>
-      <div class="info">الإصدار: 2.0</div>
+      <div class="info">الإصدار: 3.0</div>
       <div class="info">اللغة: العربية</div>
       <div class="info">المنصة: واجهة ويب تجريبية</div>
 
@@ -702,8 +939,8 @@ hr {
 </main>
 
 <!-- شريط التطبيقات -->
-<nav class="dock" id="dock">
 
+<nav class="dock" id="dock">
   <button id="dock-files" title="مدير الملفات" onclick="openWindow('filesWindow')">📁</button>
   <button id="dock-notes" title="المفكرة" onclick="openWindow('notesWindow')">📝</button>
   <button id="dock-browser" title="المتصفح" onclick="openWindow('browserWindow')">🌐</button>
@@ -711,61 +948,40 @@ hr {
 
   <div class="dock-divider" id="dockDivider" style="display:none"></div>
   <div id="minimizedApps" style="display:flex;gap:7px;align-items:center"></div>
-
 </nav>
 
 <script>
-/* =========================
-   إعدادات النوافذ
-========================= */
+
+/* معلومات التطبيقات */
 
 const appInfo = {
-  filesWindow: {
-    icon:"📁",
-    name:"مدير الملفات",
-    dockId:"dock-files"
-  },
-  notesWindow: {
-    icon:"📝",
-    name:"المفكرة",
-    dockId:"dock-notes"
-  },
-  browserWindow: {
-    icon:"🌐",
-    name:"المتصفح",
-    dockId:"dock-browser"
-  },
-  settingsWindow: {
-    icon:"⚙️",
-    name:"الإعدادات",
-    dockId:"dock-settings"
-  }
+  filesWindow:{icon:"📁",name:"مدير الملفات",dockId:"dock-files"},
+  notesWindow:{icon:"📝",name:"المفكرة",dockId:"dock-notes"},
+  browserWindow:{icon:"🌐",name:"المتصفح",dockId:"dock-browser"},
+  settingsWindow:{icon:"⚙️",name:"الإعدادات",dockId:"dock-settings"}
 };
 
 let activeWindow = null;
 
+/* النوافذ */
+
 function updateDockActive() {
   Object.keys(appInfo).forEach(id => {
     const button = document.getElementById(appInfo[id].dockId);
-    if (button) {
-      button.classList.toggle("active", activeWindow === id);
-    }
+    if (button) button.classList.toggle("active",activeWindow === id);
   });
 }
 
 function removeMinimizedButton(id) {
   const button = document.getElementById("mini-" + id);
   if (button) button.remove();
-
   updateMinimizedDock();
 }
 
 function updateMinimizedDock() {
   const area = document.getElementById("minimizedApps");
   const divider = document.getElementById("dockDivider");
-
-  const hasItems = area.children.length > 0;
-  divider.style.display = hasItems ? "block" : "none";
+  divider.style.display = area.children.length ? "block" : "none";
 }
 
 function openWindow(id) {
@@ -783,23 +999,17 @@ function openWindow(id) {
 
   updateDockActive();
 
-  if (id === "filesWindow") {
-    renderFiles();
-  }
+  if (id === "filesWindow") renderFiles();
 }
 
 function closeWindow(id) {
   const win = document.getElementById(id);
   if (!win) return;
 
-  win.classList.remove("open");
-  win.classList.remove("maximized");
-
+  win.classList.remove("open","maximized");
   removeMinimizedButton(id);
 
-  if (activeWindow === id) {
-    activeWindow = null;
-  }
+  if (activeWindow === id) activeWindow = null;
 
   updateDockActive();
 }
@@ -815,19 +1025,15 @@ function minimizeWindow(id) {
 
   if (!document.getElementById(buttonId)) {
     const button = document.createElement("button");
-
     button.id = buttonId;
     button.className = "mini-app";
     button.textContent = appInfo[id].icon;
     button.title = "استعادة " + appInfo[id].name;
     button.onclick = () => openWindow(id);
-
     area.appendChild(button);
   }
 
-  if (activeWindow === id) {
-    activeWindow = null;
-  }
+  if (activeWindow === id) activeWindow = null;
 
   updateDockActive();
   updateMinimizedDock();
@@ -836,25 +1042,34 @@ function minimizeWindow(id) {
 function maximizeWindow(id) {
   const win = document.getElementById(id);
   if (!win) return;
-
   win.classList.toggle("maximized");
 }
 
-/* =========================
-   الساعة والتاريخ
-========================= */
+/* مركز التحكم */
+
+function toggleControlPanel(force) {
+  const panel = document.getElementById("controlPanel");
+
+  if (typeof force === "boolean") {
+    panel.classList.toggle("show",force);
+  } else {
+    panel.classList.toggle("show");
+  }
+}
+
+/* الساعة والتاريخ */
 
 function updateClock() {
   const now = new Date();
 
   document.getElementById("clock").textContent =
-    now.toLocaleTimeString("ar", {
+    now.toLocaleTimeString("ar",{
       hour:"2-digit",
       minute:"2-digit"
     });
 
   document.getElementById("date").textContent =
-    now.toLocaleDateString("ar", {
+    now.toLocaleDateString("ar",{
       day:"numeric",
       month:"short"
     });
@@ -863,9 +1078,7 @@ function updateClock() {
 updateClock();
 setInterval(updateClock,1000);
 
-/* =========================
-   مدير الملفات
-========================= */
+/* مدير الملفات */
 
 const storageKey = "infinityFiles";
 
@@ -884,7 +1097,7 @@ function loadFiles() {
   try {
     const saved = localStorage.getItem(storageKey);
     return saved ? JSON.parse(saved) : defaultFiles;
-  } catch (error) {
+  } catch(error) {
     return defaultFiles;
   }
 }
@@ -897,7 +1110,6 @@ function saveFiles() {
 
 function renderFiles() {
   const list = document.getElementById("fileList");
-
   list.innerHTML = "";
 
   const currentFolderItem = files.find(item => item.id === currentFolder);
@@ -922,6 +1134,8 @@ function renderFiles() {
     const button = document.createElement("button");
 
     button.className = "file-item";
+    button.dataset.itemId = item.id;
+
     button.innerHTML =
       '<span class="symbol">' +
       (item.type === "folder" ? "📁" : "📄") +
@@ -946,25 +1160,15 @@ function renderFiles() {
 
 function selectItem(id) {
   selectedItem = files.find(item => item.id === id);
-
   if (!selectedItem) return;
 
   document.querySelectorAll(".file-item").forEach(button => {
-    button.classList.remove("selected");
+    button.classList.toggle("selected",button.dataset.itemId === id);
   });
-
-  const selectedButton = Array.from(
-    document.querySelectorAll(".file-item")
-  ).find(button => button.querySelector("span:last-child").textContent === selectedItem.name);
-
-  if (selectedButton) {
-    selectedButton.classList.add("selected");
-  }
 
   if (selectedItem.type === "file") {
     document.getElementById("fileEditor").style.display = "block";
     document.getElementById("folderActions").style.display = "none";
-
     document.getElementById("editingName").textContent = selectedItem.name;
     document.getElementById("fileText").value = selectedItem.content || "";
   } else {
@@ -977,7 +1181,6 @@ function goUp() {
   if (currentFolder === "root") return;
 
   const folder = files.find(item => item.id === currentFolder);
-
   currentFolder = folder ? folder.parent : "root";
 
   renderFiles();
@@ -1008,9 +1211,7 @@ function confirmCreate() {
   }
 
   if (creationType === "rename") {
-    if (selectedItem) {
-      selectedItem.name = name;
-    }
+    if (selectedItem) selectedItem.name = name;
   } else {
     files.push({
       id:"item-" + Date.now() + "-" + Math.floor(Math.random()*10000),
@@ -1030,7 +1231,6 @@ function saveFile() {
   if (!selectedItem) return;
 
   selectedItem.content = document.getElementById("fileText").value;
-
   saveFiles();
 
   document.getElementById("editingName").textContent = selectedItem.name;
@@ -1043,7 +1243,6 @@ function renameSelected() {
   document.getElementById("newItemArea").style.display = "block";
 
   const input = document.getElementById("newItemName");
-
   input.value = selectedItem.name;
   input.placeholder = "اكتب الاسم الجديد";
 
@@ -1054,7 +1253,6 @@ function deleteSelected() {
   if (!selectedItem) return;
 
   const id = selectedItem.id;
-
   const idsToDelete = new Set([id]);
 
   let changed = true;
@@ -1072,19 +1270,14 @@ function deleteSelected() {
 
   files = files.filter(item => !idsToDelete.has(item.id));
 
-  if (idsToDelete.has(currentFolder)) {
-    currentFolder = "root";
-  }
+  if (idsToDelete.has(currentFolder)) currentFolder = "root";
 
   selectedItem = null;
-
   saveFiles();
   renderFiles();
 }
 
-/* =========================
-   المفكرة والحفظ التلقائي
-========================= */
+/* المفكرة */
 
 const notes = document.getElementById("notesText");
 
@@ -1092,14 +1285,10 @@ notes.value = localStorage.getItem("infinityNotes") || "";
 
 notes.addEventListener("input",() => {
   localStorage.setItem("infinityNotes",notes.value);
-
-  document.getElementById("notesStatus").textContent =
-    "تم الحفظ تلقائياً.";
+  document.getElementById("notesStatus").textContent = "تم الحفظ تلقائياً.";
 });
 
-/* =========================
-   المتصفح التجريبي
-========================= */
+/* المتصفح */
 
 function openWebsite() {
   let address = document.getElementById("siteAddress").value.trim();
@@ -1113,21 +1302,16 @@ function openWebsite() {
   try {
     const url = new URL(address);
 
-    if (url.protocol !== "http:" && url.protocol !== "https:") {
-      return;
-    }
+    if (url.protocol !== "http:" && url.protocol !== "https:") return;
 
     window.open(url.href,"_blank","noopener");
-
-  } catch (error) {
+  } catch(error) {
     document.getElementById("siteAddress").focus();
     alert("عنوان الموقع غير صحيح.");
   }
 }
 
-/* =========================
-   المظهر
-========================= */
+/* المظهر */
 
 function toggleTheme() {
   document.body.classList.toggle("light");
@@ -1142,9 +1326,7 @@ if (localStorage.getItem("infinityTheme") === "light") {
   document.body.classList.add("light");
 }
 
-/* =========================
-   بدء النظام
-========================= */
+/* بدء النظام */
 
 renderFiles();
 updateMinimizedDock();
