@@ -239,6 +239,18 @@ const apps={
  settings:['⚙️','الإعدادات'],
  monitor:['📊','النظام'],
  users:['👥','المستخدمون'],
+ profile:['🪪','ملفي الشخصي'],
+ notifications:['🔔','الإشعارات'],
+ control:['☰','مركز التحكم'],
+ about:['∞','حول النظام']
+};
+ assistant:['🤖','المساعد'],
+ files:['📁','الملفات'],
+ notes:['📝','المفكرة'],
+ browser:['🌐','المتصفح'],
+ settings:['⚙️','الإعدادات'],
+ monitor:['📊','النظام'],
+ users:['👥','المستخدمون'],
  notifications:['🔔','الإشعارات'],
  control:['☰','مركز التحكم'],
  about:['∞','حول النظام']
@@ -295,7 +307,9 @@ function escapeHTML(s){
  }[c]));
 }
 function owner(){
- return users.find(u=>u.id===currentUser)?.role==='owner';
+ return currentUser==='owner' &&
+ users.some(u=>u.id==='owner' && u.role==='owner');
+}
 }
 function saveData(){
  userData[currentUser]=data;
@@ -447,6 +461,21 @@ function makeDraggable(w){
  h.addEventListener('pointerup',()=>down=false);
 }
 function renderApp(id){
+ const c=$('content-'+id);
+ if(!c)return;
+
+ if(id==='assistant')assistant(c);
+ if(id==='files')fileApp(c);
+ if(id==='notes')notesApp(c);
+ if(id==='browser')browserApp(c);
+ if(id==='settings')settingsApp(c);
+ if(id==='monitor')monitorApp(c);
+ if(id==='users')usersApp(c);
+ if(id==='profile')profileApp(c);
+ if(id==='notifications')notificationsApp(c);
+ if(id==='control')controlApp(c);
+ if(id==='about')aboutApp(c);
+}
  const c=$('content-'+id);if(!c)return;
  if(id==='assistant')assistant(c);
  if(id==='files')fileApp(c);
@@ -622,7 +651,228 @@ function renderPinList(){
  });
 }
 
+/* إدارة المستخدمين والملفات الشخصية */
+
+function profileApp(c){
+ const u=users.find(x=>x.id===currentUser);
+ if(!u)return;
+
+ c.innerHTML=`
+ <h3>🪪 ملفي الشخصي</h3>
+
+ <div class="card" style="text-align:center">
+  <div style="font-size:65px">${escapeHTML(u.avatar)}</div>
+  <h2>${escapeHTML(u.name)}</h2>
+  <p class="muted">${u.role==='owner'?'مالك النظام':'مستخدم'}</p>
+ </div>
+
+ <div class="card">
+  <h4>تغيير الاسم</h4>
+  <input class="field" id="profileName"
+   value="${escapeHTML(u.name)}"
+   placeholder="الاسم الجديد">
+  <button class="action primary" onclick="saveProfileName()">
+   حفظ الاسم
+  </button>
+ </div>
+
+ <div class="card">
+  <h4>تغيير الصورة الرمزية</h4>
+  <div class="grid2" id="profileAvatars"></div>
+ </div>
+
+ <div class="card">
+  <h4>تغيير رمز الدخول</h4>
+  <input class="field" id="oldPin"
+   type="password" placeholder="رمز الدخول الحالي">
+  <input class="field" id="newPin"
+   type="password" placeholder="رمز الدخول الجديد">
+  <input class="field" id="confirmPin"
+   type="password" placeholder="تأكيد الرمز الجديد">
+  <button class="action primary" onclick="changeProfilePin()">
+   تحديث رمز الدخول
+  </button>
+  <p class="muted">
+   اترك الرمز الجديد فارغاً إذا أردت إزالة رمز الدخول.
+  </p>
+ </div>
+
+ <div class="card">
+  <h4>الحساب</h4>
+  <p>معرّف الحساب: ${escapeHTML(u.id)}</p>
+  <p>الصلاحية: ${u.role==='owner'?'مالك النظام':'مستخدم عادي'}</p>
+ </div>
+ `;
+
+ const avatars=['👨‍🚀','👩‍🚀','🧑‍💻','🤖','🦊','🐉','👑','🐺','🦅','👾','🧙','🌌'];
+ const box=$('profileAvatars');
+
+ avatars.forEach(a=>{
+  const b=document.createElement('button');
+  b.className='action';
+  b.style.fontSize='27px';
+  b.textContent=a;
+
+  b.onclick=()=>{
+   const current=users.find(x=>x.id===currentUser);
+   if(!current)return;
+
+   current.avatar=a;
+   saveUsers();
+   refreshUserLabel();
+   renderApp('profile');
+   toast('تم تحديث الصورة');
+  };
+
+  box.appendChild(b);
+ });
+}
+
+function saveUsers(){
+ write('infinityUsers',users);
+}
+
+function refreshUserLabel(){
+ const u=users.find(x=>x.id===currentUser);
+ if(!u)return;
+
+ $('currentUserLabel').textContent=u.avatar+' '+u.name;
+}
+
+function saveProfileName(){
+ const u=users.find(x=>x.id===currentUser);
+ if(!u)return;
+
+ const name=$('profileName').value.trim();
+
+ if(!name){
+  toast('اكتب اسماً صالحاً');
+  return;
+ }
+
+ if(name.length>30){
+  toast('الاسم طويل جداً');
+  return;
+ }
+
+ u.name=name;
+ saveUsers();
+ refreshUserLabel();
+ renderApp('profile');
+ toast('تم تحديث الاسم');
+}
+
+function changeProfilePin(){
+ const u=users.find(x=>x.id===currentUser);
+ if(!u)return;
+
+ const oldPin=$('oldPin').value;
+ const newPin=$('newPin').value;
+ const confirmPin=$('confirmPin').value;
+
+ if(u.pin && oldPin!==u.pin){
+  toast('رمز الدخول الحالي غير صحيح');
+  return;
+ }
+
+ if(newPin!==confirmPin){
+  toast('الرمزان غير متطابقين');
+  return;
+ }
+
+ if(newPin.length>30){
+  toast('الرمز طويل جداً');
+  return;
+ }
+
+ u.pin=newPin;
+ saveUsers();
+
+ toast(newPin?'تم تغيير رمز الدخول':'تم إلغاء رمز الدخول');
+
+ renderApp('profile');
+}
+
 /* إدارة المستخدمين */
+
+function usersApp(c){
+ const current=users.find(u=>u.id===currentUser);
+ if(!current)return;
+
+ c.innerHTML=`
+ <h3>👥 إدارة المستخدمين</h3>
+
+ <div class="card">
+  <h4>حسابك الحالي</h4>
+  <p>${escapeHTML(current.avatar)} ${escapeHTML(current.name)}</p>
+  <p class="muted">
+   ${current.role==='owner'?'مالك النظام':'مستخدم عادي'}
+  </p>
+  <button class="action primary"
+   onclick="openApp('profile')">
+   🪪 ملفي الشخصي
+  </button>
+  <button class="action"
+   onclick="switchUser()">
+   تبديل الحساب
+  </button>
+ </div>
+
+ <h4>الحسابات المسجلة</h4>
+ <div id="manageUsers"></div>
+ `;
+
+ const box=$('manageUsers');
+
+ users.forEach(u=>{
+  const d=document.createElement('div');
+  d.className='card';
+
+  const title=document.createElement('b');
+  title.textContent=u.avatar+' '+u.name+
+   (u.id==='owner'?' — المالك':'');
+
+  d.appendChild(title);
+
+  const role=document.createElement('p');
+  role.className='muted';
+  role.textContent=u.id==='owner'
+   ?'حساب المالك الرئيسي'
+   :'حساب مستخدم';
+
+  d.appendChild(role);
+
+  if(owner() && u.id!=='owner'){
+   const del=document.createElement('button');
+   del.className='action';
+   del.textContent='حذف المستخدم';
+
+   del.onclick=()=>{
+    if(!confirm('حذف حساب '+u.name+' وجميع بياناته؟'))return;
+
+    users=users.filter(x=>x.id!==u.id);
+    delete userData[u.id];
+
+    saveUsers();
+    write('infinityUserData',userData);
+
+    renderApp('users');
+    toast('تم حذف الحساب');
+   };
+
+   d.appendChild(del);
+  }
+
+  box.appendChild(d);
+ });
+
+ if(!owner()){
+  const p=document.createElement('p');
+  p.className='muted';
+  p.textContent='إدارة حذف الحسابات متاحة للمالك فقط.';
+  box.appendChild(p);
+ }
+}
 function usersApp(c){
  c.innerHTML=`
  <h3>👥 إدارة المستخدمين</h3>
