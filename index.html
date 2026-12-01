@@ -4,144 +4,337 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Infinity S</title>
+<meta name="theme-color" content="#090e20">
+<title>Infinity S 2.0</title>
+
 <style>
 :root {
-  --bg1:#10152f;
-  --bg2:#34205f;
-  --panel:rgba(19,24,48,.96);
-  --panel2:#20294b;
-  --text:#f4f5ff;
-  --muted:#aeb8d5;
+  --bg:#090e20;
+  --panel:rgba(17,25,49,.94);
+  --panel2:rgba(31,43,76,.88);
+  --text:#f4f6ff;
+  --muted:#9daecc;
   --accent:#8295ff;
-  --border:rgba(255,255,255,.13);
+  --accent2:#b18aff;
+  --border:rgba(255,255,255,.12);
+  --shadow:0 24px 80px rgba(0,0,0,.42);
 }
-* { box-sizing:border-box; }
+
+* {
+  box-sizing:border-box;
+}
+
 body {
   margin:0;
   min-height:100vh;
+  overflow:hidden;
   font-family:Arial,sans-serif;
   color:var(--text);
-  background:radial-gradient(circle at 20% 20%,#344b8b 0%,transparent 35%),
-             linear-gradient(135deg,var(--bg1),var(--bg2));
-  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 15% 15%,rgba(66,100,205,.35),transparent 38%),
+    radial-gradient(ellipse at 85% 75%,rgba(126,63,190,.28),transparent 38%),
+    linear-gradient(135deg,#080d1d,#151b38 55%,#211638);
 }
+
 body.light {
-  --panel:rgba(239,243,255,.97);
-  --panel2:#dce4fa;
-  --text:#17203b;
-  --muted:#526080;
-  --border:rgba(20,30,60,.16);
+  --panel:rgba(241,245,255,.96);
+  --panel2:rgba(222,230,250,.94);
+  --text:#17213d;
+  --muted:#5b6888;
+  --border:rgba(20,30,60,.14);
+  --shadow:0 24px 70px rgba(30,40,80,.18);
+  background:
+    radial-gradient(ellipse at 15% 15%,rgba(120,150,255,.25),transparent 38%),
+    linear-gradient(135deg,#e8edff,#dce3fa);
 }
+
+button,input,textarea {
+  font:inherit;
+}
+
+button {
+  -webkit-tap-highlight-color:transparent;
+}
+
 .topbar {
-  height:43px;
-  padding:0 14px;
+  height:52px;
+  padding:0 18px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  background:rgba(5,8,22,.48);
+  background:rgba(5,9,24,.55);
   border-bottom:1px solid var(--border);
-  font-size:13px;
-}
-.brand { font-weight:bold; letter-spacing:.5px; }
-.status { color:var(--muted); }
-.desktop {
-  height:calc(100vh - 43px);
+  backdrop-filter:blur(20px);
   position:relative;
-  padding:30px 20px 100px;
+  z-index:30;
 }
+
+body.light .topbar {
+  background:rgba(230,236,255,.7);
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:14px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.brand-symbol {
+  font-size:24px;
+  color:#9baaff;
+}
+
+.status {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.online-dot {
+  display:inline-block;
+  width:7px;
+  height:7px;
+  background:#43d99b;
+  border-radius:50%;
+  margin-left:5px;
+  box-shadow:0 0 10px #43d99b;
+}
+
+.desktop {
+  position:relative;
+  height:calc(100vh - 52px);
+  padding:20px;
+  overflow:hidden;
+}
+
 .welcome {
+  position:absolute;
+  top:27%;
+  left:0;
+  right:0;
   text-align:center;
-  margin-top:8vh;
   pointer-events:none;
+  user-select:none;
 }
+
+.welcome .eyebrow {
+  color:#9daeff;
+  font-size:12px;
+  letter-spacing:4px;
+  margin-bottom:14px;
+}
+
 .welcome h1 {
-  font-size:clamp(34px,8vw,58px);
-  margin:0 0 10px;
-  letter-spacing:2px;
+  margin:0;
+  font-size:clamp(38px,9vw,76px);
+  letter-spacing:3px;
+  font-weight:800;
+  background:linear-gradient(100deg,#ffffff,#a8b8ff,#c6a3ff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 5px 25px rgba(120,140,255,.2));
 }
-.welcome p { color:var(--muted); margin:0; }
+
+.welcome p {
+  color:var(--muted);
+  font-size:14px;
+  margin-top:12px;
+}
+
+.welcome-line {
+  width:70px;
+  height:3px;
+  margin:20px auto;
+  border-radius:5px;
+  background:linear-gradient(90deg,#8295ff,#bd91ff);
+}
+
+.desktop-label {
+  position:absolute;
+  bottom:105px;
+  right:22px;
+  color:var(--muted);
+  font-size:11px;
+  opacity:.65;
+}
+
 .dock {
   position:fixed;
   bottom:17px;
   left:50%;
   transform:translateX(-50%);
   display:flex;
-  gap:9px;
+  align-items:center;
+  gap:8px;
   padding:10px;
-  background:rgba(8,12,30,.68);
-  border:1px solid var(--border);
-  border-radius:22px;
-  backdrop-filter:blur(18px);
-  z-index:20;
-  max-width:95vw;
+  max-width:96vw;
+  min-height:70px;
+  background:rgba(8,13,31,.76);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:23px;
+  backdrop-filter:blur(24px);
+  box-shadow:0 12px 45px rgba(0,0,0,.3);
+  z-index:50;
+  overflow-x:auto;
 }
+
+body.light .dock {
+  background:rgba(235,240,255,.83);
+  border-color:rgba(30,40,70,.14);
+}
+
 .dock button {
+  position:relative;
+  flex:0 0 auto;
   width:49px;
   height:49px;
-  border:0;
+  border:1px solid var(--border);
   border-radius:15px;
   background:var(--panel2);
   color:var(--text);
   font-size:23px;
   cursor:pointer;
+  transition:transform .18s,background .18s;
 }
-.dock button:active { transform:scale(.93); }
-.window {
+
+.dock button:active {
+  transform:scale(.88);
+}
+
+.dock button.active::after {
+  content:"";
   position:absolute;
-  top:95px;
+  bottom:3px;
   left:50%;
   transform:translateX(-50%);
-  width:min(680px,94vw);
-  height:min(570px,70vh);
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#9eaeff;
+}
+
+.dock-divider {
+  width:1px;
+  height:36px;
+  flex:0 0 1px;
+  background:var(--border);
+  margin:0 2px;
+}
+
+.dock .mini-app {
+  width:43px;
+  height:43px;
+  font-size:19px;
+  border-radius:13px;
+  background:rgba(130,149,255,.17);
+  border-color:rgba(130,149,255,.35);
+}
+
+.window {
+  position:absolute;
+  top:75px;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(720px,94vw);
+  height:min(590px,72vh);
   min-height:300px;
   display:none;
   flex-direction:column;
   background:var(--panel);
   color:var(--text);
   border:1px solid var(--border);
-  border-radius:17px;
-  box-shadow:0 20px 65px rgba(0,0,0,.38);
+  border-radius:19px;
+  box-shadow:var(--shadow);
   overflow:hidden;
+  backdrop-filter:blur(25px);
   z-index:5;
-  backdrop-filter:blur(18px);
+  animation:windowIn .2s ease-out;
 }
-.window.open { display:flex; }
+
+.window.open {
+  display:flex;
+}
+
+@keyframes windowIn {
+  from {
+    opacity:0;
+    transform:translateX(-50%) scale(.97);
+  }
+  to {
+    opacity:1;
+    transform:translateX(-50%) scale(1);
+  }
+}
+
 .window.maximized {
-  top:50px;
-  left:2vw;
+  top:12px;
+  left:12px;
   transform:none;
-  width:96vw;
-  height:calc(100vh - 145px);
+  width:calc(100% - 24px);
+  height:calc(100% - 105px);
 }
+
 .titlebar {
-  min-height:48px;
+  min-height:49px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:0 12px;
+  padding:0 15px;
   background:var(--panel2);
   border-bottom:1px solid var(--border);
+  font-size:14px;
   font-weight:bold;
 }
-.window-actions { display:flex; gap:7px; }
-.window-actions button {
-  border:0;
-  width:29px;
-  height:29px;
-  border-radius:9px;
-  background:rgba(255,255,255,.12);
-  color:var(--text);
-  cursor:pointer;
+
+.window-actions {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  direction:ltr;
 }
+
+.window-actions button {
+  width:13px;
+  height:13px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  cursor:pointer;
+  font-size:0;
+  transition:transform .15s,filter .15s;
+}
+
+.window-actions button:hover {
+  transform:scale(1.18);
+  filter:brightness(1.15);
+}
+
+.window-actions .close-btn {
+  background:#ff5f57;
+}
+
+.window-actions .minimize-btn {
+  background:#febc2e;
+}
+
+.window-actions .maximize-btn {
+  background:#28c840;
+}
+
 .window-content {
-  padding:15px;
+  padding:17px;
   overflow:auto;
   flex:1;
 }
-button, input, textarea { font:inherit; }
+
 .action {
-  background:var(--accent);
+  background:linear-gradient(120deg,#8295ff,#a18aff);
   color:#10152f;
   border:0;
   border-radius:10px;
@@ -149,6 +342,7 @@ button, input, textarea { font:inherit; }
   cursor:pointer;
   font-weight:bold;
 }
+
 .secondary {
   background:var(--panel2);
   color:var(--text);
@@ -157,7 +351,8 @@ button, input, textarea { font:inherit; }
   padding:9px 12px;
   cursor:pointer;
 }
-input, textarea {
+
+input,textarea {
   width:100%;
   background:var(--panel2);
   color:var(--text);
@@ -166,82 +361,230 @@ input, textarea {
   padding:11px;
   outline:none;
 }
-textarea { resize:vertical; min-height:180px; }
-.row { display:flex; gap:8px; margin-bottom:12px; }
-.row > * { min-width:0; }
+
+input:focus,textarea:focus {
+  border-color:var(--accent);
+  box-shadow:0 0 0 2px rgba(130,149,255,.12);
+}
+
+textarea {
+  resize:vertical;
+  min-height:180px;
+}
+
+.row {
+  display:flex;
+  gap:8px;
+  margin-bottom:12px;
+}
+
+.row > * {
+  min-width:0;
+}
+
+.muted {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+
 .file-list {
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(125px,1fr));
-  gap:9px;
-  margin:14px 0;
+  gap:10px;
+  margin:15px 0;
 }
+
 .file-item {
   background:var(--panel2);
   border:1px solid var(--border);
-  border-radius:12px;
-  padding:13px 8px;
+  border-radius:13px;
+  padding:14px 8px;
   color:var(--text);
   text-align:center;
   cursor:pointer;
   overflow-wrap:anywhere;
 }
-.file-item.selected { outline:2px solid var(--accent); }
-.file-item .symbol { display:block; font-size:27px; margin-bottom:7px; }
-.muted { color:var(--muted); font-size:13px; }
-hr { border:0; border-top:1px solid var(--border); margin:14px 0; }
+
+.file-item.selected {
+  outline:2px solid var(--accent);
+}
+
+.file-item .symbol {
+  display:block;
+  font-size:28px;
+  margin-bottom:8px;
+}
+
 .info {
   background:var(--panel2);
+  border:1px solid var(--border);
   padding:13px;
   border-radius:12px;
   margin:9px 0;
+  font-size:13px;
 }
+
+hr {
+  border:0;
+  border-top:1px solid var(--border);
+  margin:15px 0;
+}
+
 .browser-frame {
   border:1px solid var(--border);
   border-radius:12px;
-  padding:15px;
+  padding:16px;
   margin-top:15px;
   color:var(--muted);
+  line-height:1.8;
 }
+
+.settings-heading {
+  margin-top:0;
+}
+
+#notesStatus {
+  margin-top:10px;
+}
+
+.empty-state {
+  grid-column:1/-1;
+  padding:25px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
+
 @media(max-width:500px) {
-  .desktop { padding:20px 10px 90px; }
-  .welcome { margin-top:12vh; }
-  .dock { gap:5px; padding:7px; }
-  .dock button { width:43px; height:43px; font-size:20px; }
-  .window { top:65px; height:calc(100vh - 155px); }
-  .window.maximized { top:48px; height:calc(100vh - 125px); }
+  .topbar {
+    padding:0 11px;
+  }
+
+  .brand {
+    font-size:12px;
+  }
+
+  .status {
+    gap:6px;
+    font-size:10px;
+  }
+
+  .desktop {
+    padding:10px;
+  }
+
+  .welcome {
+    top:29%;
+  }
+
+  .welcome p {
+    font-size:12px;
+  }
+
+  .dock {
+    bottom:10px;
+    gap:5px;
+    padding:7px;
+    min-height:60px;
+  }
+
+  .dock button {
+    width:43px;
+    height:43px;
+    font-size:20px;
+  }
+
+  .dock .mini-app {
+    width:39px;
+    height:39px;
+    font-size:17px;
+  }
+
+  .window {
+    top:55px;
+    width:96vw;
+    height:calc(100vh - 145px);
+    min-height:280px;
+  }
+
+  .window.maximized {
+    top:8px;
+    left:8px;
+    width:calc(100% - 16px);
+    height:calc(100% - 85px);
+  }
+
+  .window-content {
+    padding:12px;
+  }
+
+  .row {
+    flex-wrap:wrap;
+  }
+
+  .row > button {
+    flex:1;
+  }
+
+  .desktop-label {
+    right:12px;
+    bottom:85px;
+  }
 }
 </style>
 </head>
+
 <body>
+
 <header class="topbar">
-  <div class="brand">∞ INFINITY S</div>
-  <div class="status"><span id="clock">--:--</span>　|　النظام يعمل</div>
+  <div class="brand">
+    <span class="brand-symbol">∞</span>
+    <span>INFINITY S</span>
+    <span style="color:var(--muted);font-size:10px">2.0</span>
+  </div>
+
+  <div class="status">
+    <span><span class="online-dot"></span>النظام يعمل</span>
+    <span id="date">--</span>
+    <span id="clock">--:--</span>
+  </div>
 </header>
 
 <main class="desktop">
+
   <section class="welcome">
+    <div class="eyebrow">YOUR DIGITAL WORLD</div>
     <h1>INFINITY S</h1>
+    <div class="welcome-line"></div>
     <p>عالمك الرقمي يبدأ من هنا</p>
   </section>
 
+  <div class="desktop-label">Infinity S Desktop Environment</div>
+
+  <!-- مدير الملفات -->
   <section class="window" id="filesWindow">
     <div class="titlebar">
       <span>📁 مدير الملفات</span>
       <div class="window-actions">
-        <button onclick="minimizeWindow('filesWindow')">−</button>
-        <button onclick="maximizeWindow('filesWindow')">□</button>
-        <button onclick="closeWindow('filesWindow')">×</button>
+        <button class="close-btn" title="إغلاق" onclick="closeWindow('filesWindow')"></button>
+        <button class="minimize-btn" title="تصغير" onclick="minimizeWindow('filesWindow')"></button>
+        <button class="maximize-btn" title="تكبير" onclick="maximizeWindow('filesWindow')"></button>
       </div>
     </div>
+
     <div class="window-content">
       <div class="row">
         <button class="secondary" onclick="goUp()">⬅ رجوع</button>
         <button class="action" onclick="createItem('folder')">＋ مجلد</button>
         <button class="action" onclick="createItem('file')">＋ ملف</button>
       </div>
+
       <div class="muted" id="folderPath">الموقع: الرئيسية</div>
       <div class="file-list" id="fileList"></div>
+
       <hr>
+
       <div id="fileEditor" style="display:none">
         <p id="editingName"></p>
         <textarea id="fileText" placeholder="اكتب محتوى الملف هنا..."></textarea>
@@ -251,118 +594,284 @@ hr { border:0; border-top:1px solid var(--border); margin:14px 0; }
           <button class="secondary" onclick="deleteSelected()">حذف</button>
         </div>
       </div>
+
       <div id="folderActions" style="display:none">
         <div class="row">
           <button class="secondary" onclick="renameSelected()">إعادة تسمية المجلد</button>
           <button class="secondary" onclick="deleteSelected()">حذف المجلد</button>
         </div>
       </div>
+
       <div id="newItemArea" style="display:none">
         <hr>
         <input id="newItemName" placeholder="اكتب اسم الملف أو المجلد">
         <div class="row" style="margin-top:8px">
-          <button class="action" onclick="confirmCreate()">إنشاء</button>
+          <button class="action" onclick="confirmCreate()">تأكيد</button>
           <button class="secondary" onclick="cancelCreate()">إلغاء</button>
         </div>
       </div>
-      <p class="muted">هذه ملفات تجريبية تُحفظ داخل المتصفح، وليست ملفات تطبيق «الملفات» في الآيفون.</p>
+
+      <p class="muted">
+        هذه ملفات تجريبية تُحفظ داخل المتصفح، وليست ملفات تطبيق الملفات في الآيفون.
+      </p>
     </div>
   </section>
 
+  <!-- المفكرة -->
   <section class="window" id="notesWindow">
     <div class="titlebar">
       <span>📝 المفكرة</span>
       <div class="window-actions">
-        <button onclick="minimizeWindow('notesWindow')">−</button>
-        <button onclick="maximizeWindow('notesWindow')">□</button>
-        <button onclick="closeWindow('notesWindow')">×</button>
+        <button class="close-btn" title="إغلاق" onclick="closeWindow('notesWindow')"></button>
+        <button class="minimize-btn" title="تصغير" onclick="minimizeWindow('notesWindow')"></button>
+        <button class="maximize-btn" title="تكبير" onclick="maximizeWindow('notesWindow')"></button>
       </div>
     </div>
+
     <div class="window-content">
-      <p class="muted">اكتب ملاحظاتك، وسيتم حفظها على هذا الجهاز والمتصفح.</p>
+      <p class="muted">اكتب ملاحظاتك، وسيتم حفظها تلقائياً.</p>
       <textarea id="notesText" placeholder="ابدأ الكتابة هنا..."></textarea>
       <p id="notesStatus" class="muted">الحفظ تلقائي.</p>
     </div>
   </section>
 
+  <!-- المتصفح -->
   <section class="window" id="browserWindow">
     <div class="titlebar">
       <span>🌐 متصفح Infinity</span>
       <div class="window-actions">
-        <button onclick="minimizeWindow('browserWindow')">−</button>
-        <button onclick="maximizeWindow('browserWindow')">□</button>
-        <button onclick="closeWindow('browserWindow')">×</button>
+        <button class="close-btn" title="إغلاق" onclick="closeWindow('browserWindow')"></button>
+        <button class="minimize-btn" title="تصغير" onclick="minimizeWindow('browserWindow')"></button>
+        <button class="maximize-btn" title="تكبير" onclick="maximizeWindow('browserWindow')"></button>
       </div>
     </div>
+
     <div class="window-content">
       <p class="muted">متصفح تجريبي لفتح المواقع في تبويب جديد.</p>
+
       <div class="row">
-        <input id="siteAddress" placeholder="مثال: https://example.com" dir="ltr">
+        <input id="siteAddress" placeholder="اكتب عنوان الموقع" dir="ltr">
         <button class="action" onclick="openWebsite()">فتح</button>
       </div>
+
       <div class="browser-frame">
-        لم يتم فتح أي موقع بعد.
-        <p class="muted">بعض المواقع تمنع عرضها داخل صفحات أخرى؛ لذلك نفتحها في تبويب جديد.</p>
+        <div style="font-size:30px">🌐</div>
+        <strong>Infinity Browser</strong>
+        <p class="muted">
+          أدخل عنوان موقع للانتقال إليه. بعض المواقع لا تسمح بعرضها داخل صفحات أخرى.
+        </p>
       </div>
     </div>
   </section>
 
+  <!-- الإعدادات -->
   <section class="window" id="settingsWindow">
     <div class="titlebar">
       <span>⚙️ الإعدادات</span>
       <div class="window-actions">
-        <button onclick="minimizeWindow('settingsWindow')">−</button>
-        <button onclick="maximizeWindow('settingsWindow')">□</button>
-        <button onclick="closeWindow('settingsWindow')">×</button>
+        <button class="close-btn" title="إغلاق" onclick="closeWindow('settingsWindow')"></button>
+        <button class="minimize-btn" title="تصغير" onclick="minimizeWindow('settingsWindow')"></button>
+        <button class="maximize-btn" title="تكبير" onclick="maximizeWindow('settingsWindow')"></button>
       </div>
     </div>
+
     <div class="window-content">
-      <h3>إعدادات النظام</h3>
+      <h3 class="settings-heading">إعدادات النظام</h3>
+
       <div class="info">اسم النظام: Infinity S</div>
-      <div class="info">الإصدار: 0.5</div>
+      <div class="info">الإصدار: 2.0</div>
       <div class="info">اللغة: العربية</div>
       <div class="info">المنصة: واجهة ويب تجريبية</div>
+
       <hr>
+
+      <h3>المظهر</h3>
+      <p class="muted">غيّر مظهر سطح المكتب حسب تفضيلك.</p>
       <button class="action" onclick="toggleTheme()">تغيير المظهر الفاتح / الداكن</button>
+
+      <hr>
+
+      <h3>حول النظام</h3>
+      <div class="info">
+        <strong>∞ INFINITY S</strong>
+        <p class="muted">مشروع تجريبي لبناء بيئة تشغيل رقمية بهوية مستقلة.</p>
+      </div>
     </div>
   </section>
+
 </main>
 
-<nav class="dock">
-  <button title="مدير الملفات" onclick="openWindow('filesWindow')">📁</button>
-  <button title="المفكرة" onclick="openWindow('notesWindow')">📝</button>
-  <button title="المتصفح" onclick="openWindow('browserWindow')">🌐</button>
-  <button title="الإعدادات" onclick="openWindow('settingsWindow')">⚙️</button>
+<!-- شريط التطبيقات -->
+<nav class="dock" id="dock">
+
+  <button id="dock-files" title="مدير الملفات" onclick="openWindow('filesWindow')">📁</button>
+  <button id="dock-notes" title="المفكرة" onclick="openWindow('notesWindow')">📝</button>
+  <button id="dock-browser" title="المتصفح" onclick="openWindow('browserWindow')">🌐</button>
+  <button id="dock-settings" title="الإعدادات" onclick="openWindow('settingsWindow')">⚙️</button>
+
+  <div class="dock-divider" id="dockDivider" style="display:none"></div>
+  <div id="minimizedApps" style="display:flex;gap:7px;align-items:center"></div>
+
 </nav>
 
 <script>
+/* =========================
+   إعدادات النوافذ
+========================= */
+
+const appInfo = {
+  filesWindow: {
+    icon:"📁",
+    name:"مدير الملفات",
+    dockId:"dock-files"
+  },
+  notesWindow: {
+    icon:"📝",
+    name:"المفكرة",
+    dockId:"dock-notes"
+  },
+  browserWindow: {
+    icon:"🌐",
+    name:"المتصفح",
+    dockId:"dock-browser"
+  },
+  settingsWindow: {
+    icon:"⚙️",
+    name:"الإعدادات",
+    dockId:"dock-settings"
+  }
+};
+
+let activeWindow = null;
+
+function updateDockActive() {
+  Object.keys(appInfo).forEach(id => {
+    const button = document.getElementById(appInfo[id].dockId);
+    if (button) {
+      button.classList.toggle("active", activeWindow === id);
+    }
+  });
+}
+
+function removeMinimizedButton(id) {
+  const button = document.getElementById("mini-" + id);
+  if (button) button.remove();
+
+  updateMinimizedDock();
+}
+
+function updateMinimizedDock() {
+  const area = document.getElementById("minimizedApps");
+  const divider = document.getElementById("dockDivider");
+
+  const hasItems = area.children.length > 0;
+  divider.style.display = hasItems ? "block" : "none";
+}
+
+function openWindow(id) {
+  const win = document.getElementById(id);
+  if (!win) return;
+
+  document.querySelectorAll(".window").forEach(w => {
+    w.classList.remove("open");
+  });
+
+  removeMinimizedButton(id);
+
+  win.classList.add("open");
+  activeWindow = id;
+
+  updateDockActive();
+
+  if (id === "filesWindow") {
+    renderFiles();
+  }
+}
+
+function closeWindow(id) {
+  const win = document.getElementById(id);
+  if (!win) return;
+
+  win.classList.remove("open");
+  win.classList.remove("maximized");
+
+  removeMinimizedButton(id);
+
+  if (activeWindow === id) {
+    activeWindow = null;
+  }
+
+  updateDockActive();
+}
+
+function minimizeWindow(id) {
+  const win = document.getElementById(id);
+  if (!win) return;
+
+  win.classList.remove("open");
+
+  const area = document.getElementById("minimizedApps");
+  const buttonId = "mini-" + id;
+
+  if (!document.getElementById(buttonId)) {
+    const button = document.createElement("button");
+
+    button.id = buttonId;
+    button.className = "mini-app";
+    button.textContent = appInfo[id].icon;
+    button.title = "استعادة " + appInfo[id].name;
+    button.onclick = () => openWindow(id);
+
+    area.appendChild(button);
+  }
+
+  if (activeWindow === id) {
+    activeWindow = null;
+  }
+
+  updateDockActive();
+  updateMinimizedDock();
+}
+
+function maximizeWindow(id) {
+  const win = document.getElementById(id);
+  if (!win) return;
+
+  win.classList.toggle("maximized");
+}
+
+/* =========================
+   الساعة والتاريخ
+========================= */
+
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString("ar", {
+      hour:"2-digit",
+      minute:"2-digit"
+    });
+
+  document.getElementById("date").textContent =
+    now.toLocaleDateString("ar", {
+      day:"numeric",
+      month:"short"
+    });
+}
+
+updateClock();
+setInterval(updateClock,1000);
+
+/* =========================
+   مدير الملفات
+========================= */
+
 const storageKey = "infinityFiles";
+
 let currentFolder = "root";
 let selectedItem = null;
 let creationType = null;
-
-function openWindow(id) {
-  document.querySelectorAll(".window").forEach(w => w.classList.remove("open"));
-  const win = document.getElementById(id);
-  win.classList.add("open");
-  win.classList.remove("maximized");
-  if (id === "filesWindow") renderFiles();
-}
-function closeWindow(id) {
-  document.getElementById(id).classList.remove("open");
-}
-function minimizeWindow(id) {
-  document.getElementById(id).classList.remove("open");
-}
-function maximizeWindow(id) {
-  document.getElementById(id).classList.toggle("maximized");
-}
-function updateClock() {
-  document.getElementById("clock").textContent =
-    new Date().toLocaleTimeString("ar", {hour:"2-digit", minute:"2-digit"});
-}
-updateClock();
-setInterval(updateClock, 1000);
 
 const defaultFiles = [
   {id:"f1",name:"المستندات",type:"folder",parent:"root"},
@@ -379,33 +888,49 @@ function loadFiles() {
     return defaultFiles;
   }
 }
+
 let files = loadFiles();
 
 function saveFiles() {
-  localStorage.setItem(storageKey, JSON.stringify(files));
+  localStorage.setItem(storageKey,JSON.stringify(files));
 }
+
 function renderFiles() {
   const list = document.getElementById("fileList");
+
   list.innerHTML = "";
+
+  const currentFolderItem = files.find(item => item.id === currentFolder);
+
   document.getElementById("folderPath").textContent =
-    currentFolder === "root" ? "الموقع: الرئيسية" : "الموقع: داخل مجلد";
+    currentFolder === "root"
+      ? "الموقع: الرئيسية"
+      : "الموقع: " + (currentFolderItem ? currentFolderItem.name : "مجلد");
+
   document.getElementById("fileEditor").style.display = "none";
   document.getElementById("folderActions").style.display = "none";
+
   selectedItem = null;
 
   const visible = files.filter(item => item.parent === currentFolder);
+
   if (visible.length === 0) {
-    list.innerHTML = '<p class="muted">هذا المجلد فارغ.</p>';
+    list.innerHTML = '<div class="empty-state">هذا المجلد فارغ حالياً.</div>';
   }
 
   visible.forEach(item => {
     const button = document.createElement("button");
+
     button.className = "file-item";
-    button.innerHTML = '<span class="symbol">' +
+    button.innerHTML =
+      '<span class="symbol">' +
       (item.type === "folder" ? "📁" : "📄") +
       '</span><span></span>';
+
     button.querySelector("span:last-child").textContent = item.name;
+
     button.onclick = () => selectItem(item.id);
+
     button.ondblclick = () => {
       if (item.type === "folder") {
         currentFolder = item.id;
@@ -414,15 +939,32 @@ function renderFiles() {
         selectItem(item.id);
       }
     };
+
     list.appendChild(button);
   });
 }
+
 function selectItem(id) {
   selectedItem = files.find(item => item.id === id);
+
   if (!selectedItem) return;
+
+  document.querySelectorAll(".file-item").forEach(button => {
+    button.classList.remove("selected");
+  });
+
+  const selectedButton = Array.from(
+    document.querySelectorAll(".file-item")
+  ).find(button => button.querySelector("span:last-child").textContent === selectedItem.name);
+
+  if (selectedButton) {
+    selectedButton.classList.add("selected");
+  }
+
   if (selectedItem.type === "file") {
     document.getElementById("fileEditor").style.display = "block";
     document.getElementById("folderActions").style.display = "none";
+
     document.getElementById("editingName").textContent = selectedItem.name;
     document.getElementById("fileText").value = selectedItem.content || "";
   } else {
@@ -430,61 +972,96 @@ function selectItem(id) {
     document.getElementById("folderActions").style.display = "block";
   }
 }
+
 function goUp() {
   if (currentFolder === "root") return;
+
   const folder = files.find(item => item.id === currentFolder);
+
   currentFolder = folder ? folder.parent : "root";
+
   renderFiles();
 }
+
 function createItem(type) {
   creationType = type;
+
   document.getElementById("newItemArea").style.display = "block";
   document.getElementById("newItemName").value = "";
+
   document.getElementById("newItemName").placeholder =
     type === "folder" ? "اسم المجلد الجديد" : "اسم الملف الجديد";
-  document.getElementById("newItemName").focus();
 }
+
 function cancelCreate() {
   document.getElementById("newItemArea").style.display = "none";
+  creationType = null;
 }
+
 function confirmCreate() {
   const input = document.getElementById("newItemName");
   const name = input.value.trim();
+
   if (!name) {
     input.focus();
     return;
   }
-  files.push({
-    id:"item-" + Date.now() + "-" + Math.floor(Math.random()*10000),
-    name,
-    type:creationType,
-    parent:currentFolder,
-    content:""
-  });
+
+  if (creationType === "rename") {
+    if (selectedItem) {
+      selectedItem.name = name;
+    }
+  } else {
+    files.push({
+      id:"item-" + Date.now() + "-" + Math.floor(Math.random()*10000),
+      name:name,
+      type:creationType,
+      parent:currentFolder,
+      content:""
+    });
+  }
+
   saveFiles();
   cancelCreate();
   renderFiles();
 }
+
 function saveFile() {
   if (!selectedItem) return;
+
   selectedItem.content = document.getElementById("fileText").value;
+
   saveFiles();
-  document.getElementById("notesStatus").textContent = "تم حفظ الملف.";
+
+  document.getElementById("editingName").textContent = selectedItem.name;
+  alert("تم حفظ الملف بنجاح.");
 }
+
 function renameSelected() {
   if (!selectedItem) return;
-  const newName = document.getElementById("newItemName");
+
   document.getElementById("newItemArea").style.display = "block";
-  newName.value = selectedItem.name;
+
+  const input = document.getElementById("newItemName");
+
+  input.value = selectedItem.name;
+  input.placeholder = "اكتب الاسم الجديد";
+
   creationType = "rename";
 }
+
 function deleteSelected() {
   if (!selectedItem) return;
+
   const id = selectedItem.id;
+
   const idsToDelete = new Set([id]);
+
   let changed = true;
+
   while (changed) {
     changed = false;
+
     files.forEach(item => {
       if (idsToDelete.has(item.parent) && !idsToDelete.has(item.id)) {
         idsToDelete.add(item.id);
@@ -492,63 +1069,88 @@ function deleteSelected() {
       }
     });
   }
+
   files = files.filter(item => !idsToDelete.has(item.id));
+
+  if (idsToDelete.has(currentFolder)) {
+    currentFolder = "root";
+  }
+
   selectedItem = null;
+
   saveFiles();
   renderFiles();
 }
-const originalConfirmCreate = confirmCreate;
-confirmCreate = function() {
-  const input = document.getElementById("newItemName");
-  const name = input.value.trim();
-  if (!name) {
-    input.focus();
-    return;
-  }
-  if (creationType === "rename") {
-    if (selectedItem) selectedItem.name = name;
-  } else {
-    files.push({
-      id:"item-" + Date.now() + "-" + Math.floor(Math.random()*10000),
-      name,
-      type:creationType,
-      parent:currentFolder,
-      content:""
-    });
-  }
-  saveFiles();
-  cancelCreate();
-  renderFiles();
-};
+
+/* =========================
+   المفكرة والحفظ التلقائي
+========================= */
 
 const notes = document.getElementById("notesText");
+
 notes.value = localStorage.getItem("infinityNotes") || "";
-notes.addEventListener("input", () => {
-  localStorage.setItem("infinityNotes", notes.value);
-  document.getElementById("notesStatus").textContent = "تم الحفظ تلقائياً.";
+
+notes.addEventListener("input",() => {
+  localStorage.setItem("infinityNotes",notes.value);
+
+  document.getElementById("notesStatus").textContent =
+    "تم الحفظ تلقائياً.";
 });
+
+/* =========================
+   المتصفح التجريبي
+========================= */
 
 function openWebsite() {
   let address = document.getElementById("siteAddress").value.trim();
+
   if (!address) return;
-  if (!/^https?:\/\//i.test(address)) address = "https://" + address;
+
+  if (!/^https?:\/\//i.test(address)) {
+    address = "https://" + address;
+  }
+
   try {
     const url = new URL(address);
-    if (url.protocol !== "http:" && url.protocol !== "https:") return;
-    window.open(url.href, "_blank", "noopener");
+
+    if (url.protocol !== "http:" && url.protocol !== "https:") {
+      return;
+    }
+
+    window.open(url.href,"_blank","noopener");
+
   } catch (error) {
     document.getElementById("siteAddress").focus();
+    alert("عنوان الموقع غير صحيح.");
   }
 }
+
+/* =========================
+   المظهر
+========================= */
+
 function toggleTheme() {
   document.body.classList.toggle("light");
-  localStorage.setItem("infinityTheme",
-    document.body.classList.contains("light") ? "light" : "dark");
+
+  localStorage.setItem(
+    "infinityTheme",
+    document.body.classList.contains("light") ? "light" : "dark"
+  );
 }
+
 if (localStorage.getItem("infinityTheme") === "light") {
   document.body.classList.add("light");
 }
+
+/* =========================
+   بدء النظام
+========================= */
+
 renderFiles();
+updateMinimizedDock();
+updateDockActive();
+
 </script>
+
 </body>
 </html>
