@@ -360,24 +360,41 @@ function openApp(id){
  </div>
  <div class="win-content" id="content-${id}"></div>
  <div class="resize-handle" aria-label="تغيير حجم النافذة"></div>`;
+// نظام تحكم مباشر بأزرار النوافذ — Infinity S 6.5
+w.querySelectorAll('[data-window-action]').forEach(button=>{
+ let lastPointerAction=0;
 
- // ربط أزرار النافذة بمستمعات أحداث مباشرة
- w.querySelectorAll('[data-window-action]').forEach(button=>{
-  button.addEventListener('click',function(e){
-   e.preventDefault();
-   e.stopPropagation();
+ const executeAction=()=>{
+  const action=button.dataset.windowAction;
 
-   const action=this.dataset.windowAction;
+  if(action==='minimize'){
+   minimizeApp(id);
+  }else if(action==='maximize'){
+   maximizeApp(id);
+  }else if(action==='close'){
+   closeApp(id);
+  }
+ };
 
-   if(action==='minimize'){
-    minimizeApp(id);
-   }else if(action==='maximize'){
-    maximizeApp(id);
-   }else if(action==='close'){
-    closeApp(id);
-   }
-  });
+ button.addEventListener('pointerup',function(e){
+  e.preventDefault();
+  e.stopPropagation();
+
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+
+  lastPointerAction=Date.now();
+  executeAction();
  });
+
+ button.addEventListener('click',function(e){
+  e.preventDefault();
+  e.stopPropagation();
+
+  if(Date.now()-lastPointerAction<600)return;
+
+  executeAction();
+ });
+});
 
  document.body.appendChild(w);
  windows[id]=w;
