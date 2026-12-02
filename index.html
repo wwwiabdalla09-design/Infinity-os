@@ -5,36 +5,47 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#080d20">
-<title>Infinity S 6.1</title>
+<title>Infinity S 6.2</title>
 
 <style>
 *{box-sizing:border-box}
 :root{
  --bg:#080d20;
- --panel:rgba(18,28,55,.82);
- --glass:rgba(255,255,255,.08);
- --border:rgba(255,255,255,.14);
+ --panel:rgba(18,28,55,.76);
+ --glass:rgba(255,255,255,.075);
+ --glass2:rgba(255,255,255,.13);
+ --border:rgba(255,255,255,.17);
  --text:#f5f7ff;
  --muted:#aab5d3;
  --accent:#55c9ff;
+ --shadow:0 24px 70px rgba(0,0,0,.35);
 }
 body.light{
  --bg:#dce7f7;
- --panel:rgba(255,255,255,.88);
- --glass:rgba(255,255,255,.55);
+ --panel:rgba(255,255,255,.78);
+ --glass:rgba(255,255,255,.48);
+ --glass2:rgba(255,255,255,.7);
  --border:rgba(30,50,90,.15);
  --text:#17213b;
  --muted:#52617c;
+ --shadow:0 24px 70px rgba(30,50,90,.16);
 }
 body{
  margin:0;color:var(--text);font-family:Arial,sans-serif;
  background:var(--bg);overflow:hidden;min-height:100vh;
 }
 body:before{
- content:"";position:fixed;inset:0;z-index:-1;
- background:radial-gradient(circle at 20% 20%,#263e78,transparent 40%),
+ content:"";position:fixed;inset:0;z-index:-2;
+ background:
+ radial-gradient(circle at 20% 20%,#263e78,transparent 40%),
  radial-gradient(circle at 80% 80%,#39215f,transparent 40%),
  linear-gradient(140deg,#070b18,#101b38);
+}
+body:after{
+ content:"";position:fixed;inset:0;z-index:-1;
+ pointer-events:none;opacity:.12;
+ background-image:radial-gradient(#fff 1px,transparent 1px);
+ background-size:35px 35px;
 }
 button,input,textarea{font:inherit}
 button{color:inherit;cursor:pointer}
@@ -43,25 +54,32 @@ button{color:inherit;cursor:pointer}
 .brand{color:var(--accent);font-weight:bold;letter-spacing:1px}
 .action{
  background:var(--glass);border:1px solid var(--border);
- padding:10px 13px;border-radius:12px;margin:4px;
+ padding:10px 13px;border-radius:13px;margin:4px;
+ transition:background .2s,transform .2s,border-color .2s;
 }
-.primary{background:var(--accent);color:#071326;border:0;font-weight:bold}
+.action:active{transform:scale(.96)}
+.action:hover{background:var(--glass2);border-color:var(--accent)}
+.primary{
+ background:var(--accent);color:#071326;border:0;font-weight:bold;
+}
 .field{
  width:100%;padding:12px;border:1px solid var(--border);
- border-radius:12px;background:var(--glass);
+ border-radius:13px;background:var(--glass);
  color:var(--text);margin:7px 0;outline:none;
 }
+.field:focus{border-color:var(--accent);box-shadow:0 0 0 3px #55c9ff22}
 textarea.field{min-height:130px;resize:vertical}
 .card{
  background:var(--glass);border:1px solid var(--border);
- border-radius:17px;padding:14px;margin-bottom:12px;
+ border-radius:19px;padding:14px;margin-bottom:12px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
 }
 .topbar{
  height:48px;position:absolute;top:0;left:0;right:0;
  display:flex;align-items:center;justify-content:space-between;
  padding:0 13px;background:var(--glass);
- backdrop-filter:blur(20px);border-bottom:1px solid var(--border);
- z-index:20;font-size:13px;
+ backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+ border-bottom:1px solid var(--border);z-index:20;font-size:13px;
 }
 .desktop{
  position:absolute;top:58px;bottom:90px;left:0;right:0;
@@ -70,31 +88,62 @@ textarea.field{min-height:130px;resize:vertical}
  grid-auto-rows:100px;gap:12px;align-content:start;overflow:auto;
 }
 .app-icon{
- background:var(--glass);border:1px solid var(--border);
- border-radius:20px;display:flex;align-items:center;
- justify-content:center;flex-direction:column;gap:7px;
- backdrop-filter:blur(18px);min-width:0;
+ position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.035));
+ border:1px solid var(--border);border-radius:22px;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;gap:7px;min-width:0;
+ backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+ box-shadow:0 9px 25px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.18);
+ transition:transform .25s,box-shadow .25s,border-color .25s;
 }
-.app-icon .emoji{font-size:30px}
+.app-icon:before{
+ content:"";position:absolute;top:-60%;left:-45%;
+ width:90%;height:160%;transform:rotate(35deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);
+ pointer-events:none;z-index:-1;
+}
+.app-icon:active{transform:scale(.92)}
+.app-icon:hover{
+ transform:translateY(-3px);
+ border-color:var(--accent);
+ box-shadow:0 12px 30px rgba(0,0,0,.22),0 0 18px #55c9ff22;
+}
+.app-icon .emoji{font-size:30px;filter:drop-shadow(0 3px 5px #0005)}
 .app-icon span:last-child{font-size:11px}
 .dock{
  position:absolute;bottom:11px;left:50%;transform:translateX(-50%);
  display:flex;gap:8px;padding:10px;border:1px solid var(--border);
- border-radius:24px;background:var(--panel);
- backdrop-filter:blur(25px);z-index:30;
+ border-radius:26px;
+ background:var(--panel);backdrop-filter:blur(30px);
+ -webkit-backdrop-filter:blur(30px);z-index:30;
  max-width:95%;overflow-x:auto;
+ box-shadow:0 12px 40px #0004,inset 0 1px 0 #ffffff20;
 }
 .dock button{
- width:46px;height:46px;flex-shrink:0;
- background:var(--glass);border:0;border-radius:14px;font-size:24px;
+ width:47px;height:47px;flex-shrink:0;
+ background:linear-gradient(145deg,var(--glass2),var(--glass));
+ border:1px solid var(--border);border-radius:16px;font-size:24px;
+ transition:transform .2s,background .2s;
 }
+.dock button:active{transform:scale(.88)}
 .window{
  position:absolute;top:12%;left:5%;width:90%;height:70%;
  max-width:650px;max-height:620px;
- background:var(--panel);backdrop-filter:blur(28px);
- border:1px solid var(--border);border-radius:22px;
- box-shadow:0 25px 80px #0008;z-index:40;
- display:flex;flex-direction:column;overflow:hidden;
+ background:var(--panel);backdrop-filter:blur(32px);
+ -webkit-backdrop-filter:blur(32px);
+ border:1px solid var(--border);border-radius:23px;
+ box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.13);
+ z-index:40;display:flex;flex-direction:column;overflow:hidden;
+ animation:windowIn .28s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes windowIn{
+ from{opacity:0;transform:translateY(18px) scale(.96)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+.window.closing{animation:windowOut .18s ease forwards}
+@keyframes windowOut{
+ to{opacity:0;transform:translateY(12px) scale(.96)}
 }
 .window.maximized{
  top:52px;left:8px;width:calc(100% - 16px);
@@ -104,12 +153,14 @@ textarea.field{min-height:130px;resize:vertical}
  height:48px;flex-shrink:0;padding:0 12px;
  display:flex;align-items:center;justify-content:space-between;
  border-bottom:1px solid var(--border);font-weight:bold;
+ background:rgba(255,255,255,.025);
 }
 .win-actions{display:flex;gap:6px}
 .win-actions button{
- width:30px;height:30px;border:0;
- border-radius:9px;background:var(--glass);
+ width:30px;height:30px;border:1px solid var(--border);
+ border-radius:10px;background:var(--glass);
 }
+.win-actions button:active{background:var(--accent);color:#071326}
 .win-content{padding:14px;overflow:auto;flex:1}
 .taskbar{
  position:absolute;bottom:77px;left:50%;transform:translateX(-50%);
@@ -117,14 +168,17 @@ textarea.field{min-height:130px;resize:vertical}
 }
 .taskbar button{
  border:1px solid var(--border);background:var(--panel);
- border-radius:10px;padding:7px 10px;font-size:11px;
+ border-radius:11px;padding:7px 10px;font-size:11px;
+ backdrop-filter:blur(15px);
 }
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .stat{font-size:25px;color:var(--accent);font-weight:bold}
 #toast{
  position:absolute;top:58px;left:50%;transform:translateX(-50%);
  background:var(--panel);border:1px solid var(--border);
- border-radius:14px;padding:11px 17px;z-index:100;display:none;
+ border-radius:14px;padding:11px 17px;z-index:300;
+ display:none;backdrop-filter:blur(20px);
+ box-shadow:var(--shadow);white-space:nowrap;
 }
 #login{
  position:fixed;inset:0;z-index:200;
@@ -135,14 +189,18 @@ textarea.field{min-height:130px;resize:vertical}
 .login-box{
  width:100%;max-width:430px;text-align:center;
  background:rgba(255,255,255,.07);
- border:1px solid rgba(255,255,255,.15);
- backdrop-filter:blur(25px);border-radius:25px;padding:22px;
+ border:1px solid rgba(255,255,255,.17);
+ backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
+ border-radius:27px;padding:22px;box-shadow:var(--shadow);
 }
 .user-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
 .user-card{
  border:1px solid var(--border);background:var(--glass);
- border-radius:17px;padding:15px;cursor:pointer;
+ border-radius:18px;padding:15px;cursor:pointer;
+ transition:transform .2s,border-color .2s;
 }
+.user-card:active{transform:scale(.96)}
+.user-card:hover{border-color:var(--accent)}
 .user-card .avatar{font-size:35px}
 .user-card strong{display:block;margin-top:8px}
 .user-card small{color:var(--muted)}
@@ -150,35 +208,82 @@ textarea.field{min-height:130px;resize:vertical}
  position:absolute;top:60px;left:5%;right:5%;z-index:60;
  background:var(--panel);backdrop-filter:blur(25px);
  border:1px solid var(--border);border-radius:20px;
- padding:14px;max-height:70%;overflow:auto;
+ padding:14px;max-height:70%;overflow:auto;box-shadow:var(--shadow);
 }
 .result{padding:11px;border-bottom:1px solid var(--border);cursor:pointer}
+.result:active{background:var(--glass2)}
+#lockScreen{
+ position:fixed;inset:0;z-index:250;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;padding:20px;
+ background:
+ radial-gradient(circle at 50% 15%,#31518d88,transparent 45%),
+ linear-gradient(145deg,#070b18,#101a35 55%,#24133c);
+ animation:lockIn .35s ease;
+}
+@keyframes lockIn{from{opacity:0}to{opacity:1}}
+.lock-time{font-size:clamp(55px,15vw,90px);font-weight:200;letter-spacing:2px}
+.lock-date{color:#c4d2f2;margin:5px 0 35px}
+.lock-card{
+ width:100%;max-width:360px;padding:25px;
+ border:1px solid #ffffff28;border-radius:27px;
+ background:#ffffff0d;backdrop-filter:blur(25px);
+ box-shadow:0 25px 80px #0007;
+}
+.lock-avatar{font-size:55px;margin-bottom:8px}
+.lock-card .field{background:#ffffff12;color:white}
+.lock-card .field::placeholder{color:#c1cbe0}
+.lock-hint{color:#aebddd;font-size:12px;margin-top:13px}
+#controlShade{
+ position:fixed;inset:0;z-index:150;
+ background:#03081766;backdrop-filter:blur(8px);
+ display:flex;justify-content:flex-start;align-items:flex-start;
+ padding:58px 12px 12px;
+}
+.control-panel{
+ width:100%;max-width:440px;margin:auto;
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:25px;padding:18px;
+ backdrop-filter:blur(30px);box-shadow:var(--shadow);
+ animation:windowIn .25s ease;
+}
+.control-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.control-tile{
+ min-height:76px;border:1px solid var(--border);
+ border-radius:17px;background:var(--glass);
+ padding:12px;text-align:right;
+}
+.control-tile strong{display:block;margin-top:7px;font-size:13px}
+.control-tile.active{background:#55c9ff25;border-color:var(--accent)}
 @media(min-width:700px){
  .desktop{grid-template-columns:repeat(auto-fill,100px)}
  .window{left:calc(50% - 325px)}
+}
+@media(max-width:390px){
+ .topbar{font-size:11px;padding:0 7px}
+ .desktop{padding:12px;gap:9px}
+ .app-icon{border-radius:18px}
+ .dock{gap:6px;padding:8px}
+ .dock button{width:43px;height:43px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- شاشة الحسابات -->
 <div id="login">
  <div class="login-box">
   <div style="font-size:65px;color:#55c9ff">∞</div>
   <h1 style="margin:5px">INFINITY S</h1>
-  <p class="muted">الإصدار 6.1 — Identity & Permissions</p>
+  <p class="muted">الإصدار 6.2 — Glass Evolution</p>
   <h3>اختر ملفك الشخصي</h3>
-
   <div id="loginUsers" class="user-list"></div>
-
   <button class="action primary" onclick="showCreateUser()">＋ إنشاء مستخدم جديد</button>
 
   <div id="createUserBox" class="hidden">
    <hr style="border-color:#ffffff22;margin:17px 0">
    <h3>إنشاء حساب</h3>
    <input class="field" id="newUserName" placeholder="اسم المستخدم">
-
    <div class="grid2">
     <button class="action" onclick="chooseAvatar('👨‍🚀')">👨‍🚀</button>
     <button class="action" onclick="chooseAvatar('👩‍🚀')">👩‍🚀</button>
@@ -187,15 +292,12 @@ textarea.field{min-height:130px;resize:vertical}
     <button class="action" onclick="chooseAvatar('🦊')">🦊</button>
     <button class="action" onclick="chooseAvatar('🐉')">🐉</button>
    </div>
-
    <p id="chosenAvatar">الصورة المختارة: 👨‍🚀</p>
    <input class="field" id="newUserPin" type="password" placeholder="رمز دخول اختياري">
-
    <button class="action primary" onclick="createUser()">إنشاء الحساب</button>
    <button class="action" onclick="hideCreateUser()">إلغاء</button>
   </div>
-
-  <p class="muted">كل حساب يمتلك إعداداته وملفاته وملاحظاته الخاصة.</p>
+  <p class="muted">لكل حساب إعداداته وملفاته وملاحظاته الخاصة.</p>
  </div>
 </div>
 
@@ -203,7 +305,7 @@ textarea.field{min-height:130px;resize:vertical}
  <span class="brand">∞ INFINITY S</span>
  <span id="currentUserLabel">المستخدم</span>
  <span id="clock">00:00</span>
- <button class="action" onclick="openApp('control')">☰</button>
+ <button class="action" onclick="toggleControl()">☰</button>
 </div>
 
 <div class="desktop" id="desktop">
@@ -216,6 +318,7 @@ textarea.field{min-height:130px;resize:vertical}
  <div class="app-icon" onclick="openApp('monitor')"><span class="emoji">📊</span><span>النظام</span></div>
  <div class="app-icon" onclick="openApp('users')"><span class="emoji">👥</span><span>المستخدمون</span></div>
  <div class="app-icon" onclick="openApp('notifications')"><span class="emoji">🔔</span><span>الإشعارات</span></div>
+ <div class="app-icon" onclick="openApp('profile')"><span class="emoji">🪪</span><span>ملفي الشخصي</span></div>
  <div class="app-icon" onclick="openApp('about')"><span class="emoji">∞</span><span>حول النظام</span></div>
 </div>
 
@@ -226,6 +329,41 @@ textarea.field{min-height:130px;resize:vertical}
  <input class="field" id="searchInput" placeholder="ابحث في النظام..." oninput="runSearch(this.value)">
  <div id="searchResults"></div>
  <button class="action" onclick="hideSearch()">إغلاق</button>
+</div>
+
+<div id="controlShade" class="hidden" onclick="shadeBackdrop(event)">
+ <div class="control-panel">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+   <h3 style="margin:4px 0 15px">مركز التحكم</h3>
+   <button class="action" onclick="toggleControl()">✕</button>
+  </div>
+  <div class="control-grid">
+   <button class="control-tile" onclick="quickTheme('dark')">🌙<strong>الوضع الداكن</strong></button>
+   <button class="control-tile" onclick="quickTheme('light')">☀️<strong>الوضع الفاتح</strong></button>
+   <button class="control-tile" onclick="showSearch();toggleControl()">🔎<strong>البحث</strong></button>
+   <button class="control-tile" onclick="openApp('settings');toggleControl()">⚙️<strong>الإعدادات</strong></button>
+   <button class="control-tile" onclick="openApp('monitor');toggleControl()">📊<strong>مراقبة النظام</strong></button>
+   <button class="control-tile" onclick="openApp('notifications');toggleControl()">🔔<strong>الإشعارات</strong></button>
+   <button class="control-tile" onclick="lockScreen()">🔒<strong>قفل الشاشة</strong></button>
+   <button class="control-tile" onclick="switchUser()">👥<strong>تبديل المستخدم</strong></button>
+  </div>
+  <div class="card" style="margin-top:13px;margin-bottom:0">
+   <p class="muted">Infinity S 6.2</p>
+   <b id="controlUser">مرحباً بك</b>
+  </div>
+ </div>
+</div>
+
+<div id="lockScreen" class="hidden">
+ <div class="lock-time" id="lockTime">00:00</div>
+ <div class="lock-date" id="lockDate">Infinity S</div>
+ <div class="lock-card">
+  <div class="lock-avatar" id="lockAvatar">∞</div>
+  <h2 id="lockName">المستخدم</h2>
+  <input class="field" id="unlockPin" type="password" placeholder="رمز الدخول" autocomplete="off">
+  <button class="action primary" style="width:100%;margin:10px 0" onclick="unlockScreen()">فتح النظام</button>
+  <p class="lock-hint" id="lockHint">النظام في وضع القفل</p>
+ </div>
 </div>
 
 <div id="toast"></div>
@@ -264,6 +402,7 @@ let selectedAvatar='👨‍🚀';
 let windows={};
 let zIndex=50;
 let data={};
+let isLocked=false;
 
 function defaultData(){
  return {
@@ -278,7 +417,7 @@ function defaultData(){
  };
 }
 
-/* ترحيل بيانات الإصدارات القديمة إلى حساب المالك */
+/* ترحيل بيانات الإصدارات القديمة */
 function migrateOldData(){
  if(localStorage.getItem('infinity6Migrated'))return;
 
@@ -314,17 +453,13 @@ function toast(message){
 
 function escapeHTML(s){
  return String(s).replace(/[&<>"']/g,c=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
  }[c]));
 }
 
 function owner(){
  return currentUser==='owner' &&
- users.some(u=>u.id==='owner' && u.role==='owner');
+ users.some(u=>u.id==='owner'&&u.role==='owner');
 }
 
 function saveData(){
@@ -338,12 +473,13 @@ function loadUser(id){
 
  currentUser=id;
  localStorage.setItem('infinityCurrentUser',id);
-
  data={...defaultData(),...(userData[id]||{})};
  saveData();
 
  $('login').classList.add('hidden');
+ $('lockScreen').classList.add('hidden');
  $('currentUserLabel').textContent=u.avatar+' '+u.name;
+ $('controlUser').textContent='المستخدم الحالي: '+u.name;
 
  applyUserSettings();
  renderDock();
@@ -356,7 +492,6 @@ function renderLogin(){
  users.forEach(u=>{
   const b=document.createElement('div');
   b.className='user-card';
-
   b.innerHTML=
    '<div class="avatar">'+escapeHTML(u.avatar)+'</div>'+
    '<strong>'+escapeHTML(u.name)+'</strong>'+
@@ -378,13 +513,8 @@ function renderLogin(){
  });
 }
 
-function showCreateUser(){
- $('createUserBox').classList.remove('hidden');
-}
-
-function hideCreateUser(){
- $('createUserBox').classList.add('hidden');
-}
+function showCreateUser(){$('createUserBox').classList.remove('hidden')}
+function hideCreateUser(){$('createUserBox').classList.add('hidden')}
 
 function chooseAvatar(a){
  selectedAvatar=a;
@@ -393,30 +523,21 @@ function chooseAvatar(a){
 
 function createUser(){
  const name=$('newUserName').value.trim();
-
- if(!name){
-  toast('اكتب اسم المستخدم');
-  return;
- }
+ if(!name){toast('اكتب اسم المستخدم');return}
+ if(name.length>30){toast('الاسم طويل جداً');return}
 
  const id=uid();
-
  users.push({
-  id,
-  name,
-  avatar:selectedAvatar,
-  role:'user',
+  id,name,avatar:selectedAvatar,role:'user',
   pin:$('newUserPin').value
  });
 
  userData[id]=defaultData();
-
  write('infinityUsers',users);
  write('infinityUserData',userData);
 
  $('newUserName').value='';
  $('newUserPin').value='';
-
  hideCreateUser();
  renderLogin();
  toast('تم إنشاء الحساب');
@@ -443,55 +564,43 @@ function applyUserSettings(){
 
 function switchUser(){
  saveData();
-
  Object.values(windows).forEach(w=>w.remove());
  windows={};
  renderTaskbar();
-
+ $('controlShade').classList.add('hidden');
+ $('lockScreen').classList.add('hidden');
+ isLocked=false;
  currentUser='';
  localStorage.removeItem('infinityCurrentUser');
-
  $('login').classList.remove('hidden');
  renderLogin();
 }
 
 function updateDock(){
  $('dock').innerHTML='';
-
  data.pinned.forEach(id=>{
   if(!apps[id])return;
-
   const b=document.createElement('button');
   b.textContent=apps[id][0];
   b.title=apps[id][1];
   b.onclick=()=>openApp(id);
-
   $('dock').appendChild(b);
  });
 }
-
-function renderDock(){
- updateDock();
-}
+function renderDock(){updateDock()}
 
 function clock(){
- $('clock').textContent=new Date().toLocaleTimeString('ar',{
-  hour:'2-digit',
-  minute:'2-digit'
- });
+ const now=new Date();
+ $('clock').textContent=now.toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'});
+ $('lockTime').textContent=now.toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'});
+ $('lockDate').textContent=now.toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'});
 }
-
 setInterval(clock,1000);
 clock();
 
 function openApp(id){
- if(!currentUser)return;
-
- if(id==='search'){
-  showSearch();
-  return;
- }
-
+ if(!currentUser||isLocked)return;
+ if(id==='search'){showSearch();return}
  if(!apps[id])return;
 
  if(windows[id]){
@@ -518,16 +627,22 @@ function openApp(id){
 
  document.body.appendChild(w);
  windows[id]=w;
-
  makeDraggable(w);
  renderApp(id);
  renderTaskbar();
 }
 
 function closeApp(id){
- if(windows[id])windows[id].remove();
- delete windows[id];
- renderTaskbar();
+ if(!windows[id])return;
+ const w=windows[id];
+ w.classList.add('closing');
+ setTimeout(()=>{
+  if(windows[id]===w){
+   w.remove();
+   delete windows[id];
+   renderTaskbar();
+  }
+ },180);
 }
 
 function minimizeApp(id){
@@ -542,16 +657,13 @@ function maximizeApp(id){
 
 function renderTaskbar(){
  $('taskbar').innerHTML='';
-
  Object.keys(windows).forEach(id=>{
   const b=document.createElement('button');
   b.textContent=apps[id][0]+' '+apps[id][1];
-
   b.onclick=()=>{
    windows[id].style.display='flex';
    windows[id].style.zIndex=++zIndex;
   };
-
   $('taskbar').appendChild(b);
  });
 }
@@ -562,32 +674,25 @@ function makeDraggable(w){
 
  h.addEventListener('pointerdown',e=>{
   if(e.target.tagName==='BUTTON'||w.classList.contains('maximized'))return;
-
-  down=true;
-  sx=e.clientX;
-  sy=e.clientY;
-
+  down=true;sx=e.clientX;sy=e.clientY;
   const r=w.getBoundingClientRect();
-  l=r.left;
-  t=r.top;
-
+  l=r.left;t=r.top;
   h.setPointerCapture(e.pointerId);
  });
 
  h.addEventListener('pointermove',e=>{
   if(!down)return;
-
   w.style.left=(l+e.clientX-sx)+'px';
   w.style.top=Math.max(50,t+e.clientY-sy)+'px';
  });
 
  h.addEventListener('pointerup',()=>down=false);
+ h.addEventListener('pointercancel',()=>down=false);
 }
 
 function renderApp(id){
  const c=$('content-'+id);
  if(!c)return;
-
  if(id==='assistant')assistant(c);
  if(id==='files')fileApp(c);
  if(id==='notes')notesApp(c);
@@ -615,7 +720,6 @@ function ask(){
  const input=$('ask');
  const q=input.value.trim();
  if(!q)return;
-
  const chat=$('chat');
  const p=document.createElement('p');
  p.textContent='أنت: '+q;
@@ -643,17 +747,16 @@ function ask(){
   answer='سأفتح ملفك الشخصي.';
   setTimeout(()=>openApp('profile'),200);
  }
- else if(q.includes('Infinity')||q.includes('النظام')){
-  answer='Infinity S مشروع واجهة نظام تشغيل تجريبي يعمل داخل المتصفح.';
- }
  else if(q.includes('مرحبا')||q.includes('السلام')){
   answer='أهلاً بك في Infinity S.';
+ }
+ else if(q.includes('النظام')||q.includes('Infinity')){
+  answer='Infinity S واجهة نظام رقمية تجريبية تعمل داخل المتصفح.';
  }
 
  const r=document.createElement('p');
  r.textContent='المساعد: '+answer;
  chat.appendChild(r);
-
  chat.scrollTop=chat.scrollHeight;
  input.value='';
 }
@@ -667,28 +770,16 @@ function fileApp(c){
  <textarea class="field" id="fileText" placeholder="محتوى الملف"></textarea>
  <button class="action primary" onclick="createFile()">إنشاء ملف</button>
  <div id="fileList"></div>`;
-
  refreshFiles();
 }
 
 function createFile(){
  const name=$('fileName').value.trim();
-
- if(!name){
-  toast('اكتب اسم الملف');
-  return;
- }
-
- data.files.push({
-  name,
-  content:$('fileText').value
- });
-
+ if(!name){toast('اكتب اسم الملف');return}
+ data.files.push({name,content:$('fileText').value});
  saveData();
-
  $('fileName').value='';
  $('fileText').value='';
-
  refreshFiles();
  toast('تم حفظ الملف');
 }
@@ -696,69 +787,48 @@ function createFile(){
 function refreshFiles(){
  const box=$('fileList');
  if(!box)return;
-
  box.innerHTML='';
 
  data.files.forEach((f,i)=>{
   const d=document.createElement('div');
   d.className='card';
-
   const title=document.createElement('b');
   title.textContent='📄 '+f.name;
-
   const open=document.createElement('button');
-  open.className='action';
-  open.textContent='فتح';
+  open.className='action';open.textContent='فتح';
   open.onclick=()=>editFile(i);
-
   const del=document.createElement('button');
-  del.className='action';
-  del.textContent='حذف';
-
+  del.className='action';del.textContent='حذف';
   del.onclick=()=>{
    if(confirm('حذف الملف؟')){
-    data.files.splice(i,1);
-    saveData();
-    refreshFiles();
+    data.files.splice(i,1);saveData();refreshFiles();
    }
   };
-
   d.append(title,open,del);
   box.appendChild(d);
  });
 
- if(!data.files.length){
-  box.innerHTML='<p class="muted">لا توجد ملفات بعد.</p>';
- }
+ if(!data.files.length)box.innerHTML='<p class="muted">لا توجد ملفات بعد.</p>';
 }
 
 function editFile(i){
  const f=data.files[i];
  const c=$('content-files');
  if(!f||!c)return;
-
  c.innerHTML=`
  <h3>📄 تحرير الملف</h3>
  <input class="field" id="editName">
  <textarea class="field" id="editText" style="height:220px"></textarea>
  <button class="action primary" onclick="saveFile(${i})">حفظ</button>
  <button class="action" onclick="renderApp('files')">رجوع</button>`;
-
  $('editName').value=f.name;
  $('editText').value=f.content;
 }
 
 function saveFile(i){
  if(!data.files[i])return;
-
- data.files[i]={
-  name:$('editName').value,
-  content:$('editText').value
- };
-
- saveData();
- renderApp('files');
- toast('تم الحفظ');
+ data.files[i]={name:$('editName').value,content:$('editText').value};
+ saveData();renderApp('files');toast('تم الحفظ');
 }
 
 /* المفكرة */
@@ -768,9 +838,7 @@ function notesApp(c){
  <p class="muted">مفكرة خاصة بهذا الحساب.</p>
  <textarea class="field" id="noteText" style="height:55vh"></textarea>
  <p class="muted" id="noteStatus">الحفظ التلقائي</p>`;
-
  $('noteText').value=data.notes;
-
  $('noteText').oninput=()=>{
   data.notes=$('noteText').value;
   saveData();
@@ -790,31 +858,23 @@ function browserApp(c){
   <button class="action" onclick="quickWeb('https://github.com')">GitHub</button>
  </div>`;
 }
-
 function goWeb(){
  let u=$('address').value.trim();
  if(!u)return;
-
  if(!/^https?:\/\//i.test(u))u='https://'+u;
-
  window.open(u,'_blank','noopener');
 }
+function quickWeb(u){window.open(u,'_blank','noopener')}
 
-function quickWeb(u){
- window.open(u,'_blank','noopener');
-}
-
-/* الإعدادات الشخصية */
+/* الإعدادات */
 function settingsApp(c){
  c.innerHTML=`
  <h3>⚙️ إعداداتي الشخصية</h3>
-
  <div class="card">
   <h4>المظهر</h4>
   <button class="action" onclick="setTheme('dark')">داكن 🌙</button>
   <button class="action" onclick="setTheme('light')">فاتح ☀️</button>
  </div>
-
  <div class="card">
   <h4>الخلفية</h4>
   <button class="action" onclick="setWallpaper('space')">فضاء 🌌</button>
@@ -823,7 +883,6 @@ function settingsApp(c){
   <button class="action" onclick="setWallpaper('sunset')">غروب 🌅</button>
   <button class="action" onclick="setWallpaper('black')">أسود ⚫</button>
  </div>
-
  <div class="card">
   <h4>لون النظام</h4>
   <button class="action" onclick="setAccent('#55c9ff')">أزرق</button>
@@ -831,79 +890,48 @@ function settingsApp(c){
   <button class="action" onclick="setAccent('#55e0a3')">أخضر</button>
   <button class="action" onclick="setAccent('#ffad67')">برتقالي</button>
  </div>
-
  <div class="card">
   <h4>حجم الأيقونات</h4>
   <button class="action" onclick="setIconSize(25)">صغير</button>
   <button class="action" onclick="setIconSize(30)">متوسط</button>
   <button class="action" onclick="setIconSize(38)">كبير</button>
  </div>
-
  <div class="card">
   <h4>التطبيقات المثبتة</h4>
   <div id="pinList"></div>
  </div>
-
- <button class="action" onclick="switchUser()">تبديل المستخدم</button>`;
-
+ <button class="action" onclick="switchUser()">تبديل المستخدم</button>
+ <button class="action" onclick="lockScreen()">قفل الشاشة 🔒</button>`;
  renderPinList();
 }
 
 function setTheme(t){
- data.theme=t;
- saveData();
- applyUserSettings();
- toast('تم تغيير المظهر');
+ data.theme=t;saveData();applyUserSettings();toast('تم تغيير المظهر');
 }
-
 function setWallpaper(w){
- data.wallpaper=w;
- saveData();
- applyUserSettings();
- toast('تم تغيير الخلفية');
+ data.wallpaper=w;saveData();applyUserSettings();toast('تم تغيير الخلفية');
 }
-
 function setAccent(a){
- data.accent=a;
- saveData();
- applyUserSettings();
- toast('تم تغيير اللون');
+ data.accent=a;saveData();applyUserSettings();toast('تم تغيير اللون');
 }
-
 function setIconSize(n){
- data.iconSize=n;
- saveData();
- applyUserSettings();
- toast('تم تغيير حجم الأيقونات');
+ data.iconSize=n;saveData();applyUserSettings();toast('تم تغيير حجم الأيقونات');
 }
 
 function renderPinList(){
  const box=$('pinList');
  if(!box)return;
-
  box.innerHTML='';
-
  Object.keys(apps).forEach(id=>{
   const label=document.createElement('label');
-  label.style.display='block';
-  label.style.padding='7px';
-
+  label.style.display='block';label.style.padding='7px';
   const cb=document.createElement('input');
-  cb.type='checkbox';
-  cb.checked=data.pinned.includes(id);
-
+  cb.type='checkbox';cb.checked=data.pinned.includes(id);
   cb.onchange=()=>{
-   if(cb.checked&&!data.pinned.includes(id)){
-    data.pinned.push(id);
-   }
-   else{
-    data.pinned=data.pinned.filter(x=>x!==id);
-   }
-
-   saveData();
-   updateDock();
+   if(cb.checked&&!data.pinned.includes(id))data.pinned.push(id);
+   else data.pinned=data.pinned.filter(x=>x!==id);
+   saveData();updateDock();
   };
-
   label.append(cb,' '+apps[id][0]+' '+apps[id][1]);
   box.appendChild(label);
  });
@@ -913,213 +941,123 @@ function renderPinList(){
 function profileApp(c){
  const u=users.find(x=>x.id===currentUser);
  if(!u)return;
-
  c.innerHTML=`
  <h3>🪪 ملفي الشخصي</h3>
-
  <div class="card" style="text-align:center">
   <div style="font-size:65px">${escapeHTML(u.avatar)}</div>
   <h2>${escapeHTML(u.name)}</h2>
   <p class="muted">${u.role==='owner'?'مالك النظام':'مستخدم'}</p>
  </div>
-
  <div class="card">
   <h4>تغيير الاسم</h4>
-  <input class="field" id="profileName"
-   value="${escapeHTML(u.name)}"
-   placeholder="الاسم الجديد">
-  <button class="action primary" onclick="saveProfileName()">
-   حفظ الاسم
-  </button>
+  <input class="field" id="profileName" value="${escapeHTML(u.name)}" placeholder="الاسم الجديد">
+  <button class="action primary" onclick="saveProfileName()">حفظ الاسم</button>
  </div>
-
  <div class="card">
   <h4>تغيير الصورة الرمزية</h4>
   <div class="grid2" id="profileAvatars"></div>
  </div>
-
  <div class="card">
   <h4>تغيير رمز الدخول</h4>
-  <input class="field" id="oldPin"
-   type="password" placeholder="رمز الدخول الحالي">
-  <input class="field" id="newPin"
-   type="password" placeholder="رمز الدخول الجديد">
-  <input class="field" id="confirmPin"
-   type="password" placeholder="تأكيد الرمز الجديد">
-  <button class="action primary" onclick="changeProfilePin()">
-   تحديث رمز الدخول
-  </button>
-  <p class="muted">
-   اترك الرمز الجديد فارغاً إذا أردت إزالة رمز الدخول.
-  </p>
+  <input class="field" id="oldPin" type="password" placeholder="رمز الدخول الحالي">
+  <input class="field" id="newPin" type="password" placeholder="رمز الدخول الجديد">
+  <input class="field" id="confirmPin" type="password" placeholder="تأكيد الرمز الجديد">
+  <button class="action primary" onclick="changeProfilePin()">تحديث رمز الدخول</button>
+  <p class="muted">اترك الرمز الجديد فارغاً إذا أردت إزالة رمز الدخول.</p>
  </div>
-
  <div class="card">
   <h4>الحساب</h4>
   <p>معرّف الحساب: ${escapeHTML(u.id)}</p>
   <p>الصلاحية: ${u.role==='owner'?'مالك النظام':'مستخدم عادي'}</p>
  </div>`;
 
- const avatars=[
-  '👨‍🚀','👩‍🚀','🧑‍💻','🤖','🦊','🐉',
-  '👑','🐺','🦅','👾','🧙','🌌'
- ];
-
+ const avatars=['👨‍🚀','👩‍🚀','🧑‍💻','🤖','🦊','🐉','👑','🐺','🦅','👾','🧙','🌌'];
  const box=$('profileAvatars');
-
  avatars.forEach(a=>{
   const b=document.createElement('button');
-  b.className='action';
-  b.style.fontSize='27px';
-  b.textContent=a;
-
+  b.className='action';b.style.fontSize='27px';b.textContent=a;
   b.onclick=()=>{
    const current=users.find(x=>x.id===currentUser);
    if(!current)return;
-
-   current.avatar=a;
-   saveUsers();
-   refreshUserLabel();
-   renderApp('profile');
-   toast('تم تحديث الصورة');
+   current.avatar=a;saveUsers();refreshUserLabel();
+   renderApp('profile');toast('تم تحديث الصورة');
   };
-
   box.appendChild(b);
  });
 }
 
-function saveUsers(){
- write('infinityUsers',users);
-}
-
+function saveUsers(){write('infinityUsers',users)}
 function refreshUserLabel(){
  const u=users.find(x=>x.id===currentUser);
  if(!u)return;
-
  $('currentUserLabel').textContent=u.avatar+' '+u.name;
+ $('controlUser').textContent='المستخدم الحالي: '+u.name;
 }
 
 function saveProfileName(){
  const u=users.find(x=>x.id===currentUser);
  if(!u)return;
-
  const name=$('profileName').value.trim();
-
- if(!name){
-  toast('اكتب اسماً صالحاً');
-  return;
- }
-
- if(name.length>30){
-  toast('الاسم طويل جداً');
-  return;
- }
-
- u.name=name;
- saveUsers();
- refreshUserLabel();
- renderApp('profile');
- toast('تم تحديث الاسم');
+ if(!name){toast('اكتب اسماً صالحاً');return}
+ if(name.length>30){toast('الاسم طويل جداً');return}
+ u.name=name;saveUsers();refreshUserLabel();
+ renderApp('profile');toast('تم تحديث الاسم');
 }
 
 function changeProfilePin(){
  const u=users.find(x=>x.id===currentUser);
  if(!u)return;
-
  const oldPin=$('oldPin').value;
  const newPin=$('newPin').value;
  const confirmPin=$('confirmPin').value;
-
- if(u.pin && oldPin!==u.pin){
-  toast('رمز الدخول الحالي غير صحيح');
-  return;
- }
-
- if(newPin!==confirmPin){
-  toast('الرمزان غير متطابقين');
-  return;
- }
-
- if(newPin.length>30){
-  toast('الرمز طويل جداً');
-  return;
- }
-
- u.pin=newPin;
- saveUsers();
-
+ if(u.pin&&oldPin!==u.pin){toast('رمز الدخول الحالي غير صحيح');return}
+ if(newPin!==confirmPin){toast('الرمزان غير متطابقين');return}
+ if(newPin.length>30){toast('الرمز طويل جداً');return}
+ u.pin=newPin;saveUsers();
  toast(newPin?'تم تغيير رمز الدخول':'تم إلغاء رمز الدخول');
  renderApp('profile');
 }
 
-/* إدارة المستخدمين */
+/* المستخدمون */
 function usersApp(c){
  const current=users.find(u=>u.id===currentUser);
  if(!current)return;
-
  c.innerHTML=`
  <h3>👥 إدارة المستخدمين</h3>
-
  <div class="card">
   <h4>حسابك الحالي</h4>
   <p>${escapeHTML(current.avatar)} ${escapeHTML(current.name)}</p>
-  <p class="muted">
-   ${current.role==='owner'?'مالك النظام':'مستخدم عادي'}
-  </p>
-
-  <button class="action primary" onclick="openApp('profile')">
-   🪪 ملفي الشخصي
-  </button>
-
-  <button class="action" onclick="switchUser()">
-   تبديل الحساب
-  </button>
+  <p class="muted">${current.role==='owner'?'مالك النظام':'مستخدم عادي'}</p>
+  <button class="action primary" onclick="openApp('profile')">🪪 ملفي الشخصي</button>
+  <button class="action" onclick="switchUser()">تبديل الحساب</button>
  </div>
-
  <h4>الحسابات المسجلة</h4>
  <div id="manageUsers"></div>`;
 
  const box=$('manageUsers');
-
  users.forEach(u=>{
   const d=document.createElement('div');
   d.className='card';
-
   const title=document.createElement('b');
-  title.textContent=u.avatar+' '+u.name+
-   (u.id==='owner'?' — المالك':'');
-
+  title.textContent=u.avatar+' '+u.name+(u.id==='owner'?' — المالك':'');
   d.appendChild(title);
-
   const role=document.createElement('p');
   role.className='muted';
-  role.textContent=u.id==='owner'
-   ?'حساب المالك الرئيسي'
-   :'حساب مستخدم';
-
+  role.textContent=u.id==='owner'?'حساب المالك الرئيسي':'حساب مستخدم';
   d.appendChild(role);
 
-  if(owner() && u.id!=='owner'){
+  if(owner()&&u.id!=='owner'){
    const del=document.createElement('button');
-   del.className='action';
-   del.textContent='حذف المستخدم';
-
+   del.className='action';del.textContent='حذف المستخدم';
    del.onclick=()=>{
     if(!confirm('حذف حساب '+u.name+' وجميع بياناته؟'))return;
-
     users=users.filter(x=>x.id!==u.id);
     delete userData[u.id];
-
-    saveUsers();
-    write('infinityUserData',userData);
-
-    renderApp('users');
-    toast('تم حذف الحساب');
+    saveUsers();write('infinityUserData',userData);
+    renderApp('users');toast('تم حذف الحساب');
    };
-
    d.appendChild(del);
   }
-
   box.appendChild(d);
  });
 
@@ -1134,20 +1072,17 @@ function usersApp(c){
 /* مراقبة النظام */
 function monitorApp(c){
  const current=users.find(u=>u.id===currentUser);
-
  c.innerHTML=`
  <h3>📊 حالة النظام</h3>
- <p class="muted">مؤشرات محاكاة لواجهة Infinity S وليست بيانات فعلية عن الآيفون.</p>
-
+ <p class="muted">مؤشرات محاكاة وليست بيانات فعلية عن الآيفون.</p>
  <div class="grid2">
   <div class="card">التطبيقات المفتوحة<div class="stat">${Object.keys(windows).length}</div></div>
   <div class="card">الملفات<div class="stat">${data.files.length}</div></div>
   <div class="card">الإشعارات<div class="stat">${data.notifications.length}</div></div>
   <div class="card">الحسابات<div class="stat">${users.length}</div></div>
  </div>
-
  <div class="card">
-  <b>الإصدار</b><p>Infinity S 6.1</p>
+  <b>الإصدار</b><p>Infinity S 6.2</p>
   <b>التخزين</b><p>محلي داخل المتصفح</p>
   <b>المستخدم</b><p>${escapeHTML(current?current.name:'')}</p>
  </div>`;
@@ -1156,31 +1091,20 @@ function monitorApp(c){
 /* الإشعارات */
 function notificationsApp(c){
  c.innerHTML='<h3>🔔 إشعاراتي</h3>';
-
- if(!data.notifications.length){
-  c.innerHTML+='<p class="muted">لا توجد إشعارات.</p>';
- }
-
+ if(!data.notifications.length)c.innerHTML+='<p class="muted">لا توجد إشعارات.</p>';
  data.notifications.forEach(n=>{
   const d=document.createElement('div');
-  d.className='card';
-  d.textContent=n;
-  c.appendChild(d);
+  d.className='card';d.textContent=n;c.appendChild(d);
  });
-
  const b=document.createElement('button');
- b.className='action';
- b.textContent='مسح الإشعارات';
-
+ b.className='action';b.textContent='مسح الإشعارات';
  b.onclick=()=>{
-  data.notifications=[];
-  saveData();
-  renderApp('notifications');
+  data.notifications=[];saveData();renderApp('notifications');
  };
-
  c.appendChild(b);
 }
 
+/* مركز التحكم داخل التطبيق */
 function controlApp(c){
  c.innerHTML=`
  <h3>☰ مركز التحكم</h3>
@@ -1190,96 +1114,126 @@ function controlApp(c){
   <button class="action" onclick="showSearch()">🔎 بحث</button>
   <button class="action" onclick="openApp('users')">👥 المستخدمون</button>
   <button class="action" onclick="openApp('monitor')">📊 النظام</button>
+  <button class="action" onclick="lockScreen()">🔒 قفل الشاشة</button>
   <button class="action" onclick="switchUser()">تبديل الحساب</button>
  </div>`;
 }
 
+/* لوحة التحكم العلوية */
+function toggleControl(){
+ if(!currentUser||isLocked)return;
+ $('controlShade').classList.toggle('hidden');
+}
+
+function shadeBackdrop(e){
+ if(e.target===$('controlShade'))toggleControl();
+}
+
+function quickTheme(t){
+ setTheme(t);
+ $('controlShade').classList.add('hidden');
+}
+
+/* شاشة القفل */
+function lockScreen(){
+ if(!currentUser)return;
+ saveData();
+ const u=users.find(x=>x.id===currentUser);
+ if(!u)return;
+ isLocked=true;
+ $('lockAvatar').textContent=u.avatar;
+ $('lockName').textContent=u.name;
+ $('unlockPin').value='';
+ $('lockHint').textContent=u.pin?'أدخل رمز الدخول للمتابعة':'اضغط فتح النظام للمتابعة';
+ $('controlShade').classList.add('hidden');
+ $('searchPanel').classList.add('hidden');
+ $('lockScreen').classList.remove('hidden');
+}
+
+function unlockScreen(){
+ const u=users.find(x=>x.id===currentUser);
+ if(!u)return;
+ const pin=$('unlockPin').value;
+ if(u.pin&&pin!==u.pin){
+  $('lockHint').textContent='رمز الدخول غير صحيح';
+  $('unlockPin').value='';
+  return;
+ }
+ isLocked=false;
+ $('lockScreen').classList.add('hidden');
+ toast('تم فتح Infinity S');
+}
+
+/* حول النظام */
 function aboutApp(c){
  c.innerHTML=`
  <div style="text-align:center;padding:20px">
   <div style="font-size:65px;color:var(--accent)">∞</div>
   <h2>INFINITY S</h2>
-  <p>الإصدار 6.1 — Identity & Permissions</p>
+  <p>الإصدار 6.2 — Glass Evolution</p>
  </div>
-
  <div class="card">
   <h3>رؤيتنا</h3>
   <p>إنشاء تجربة نظام رقمية من تطويرنا، تجمع بين الابتكار والتخصيص والاستقلالية.</p>
  </div>
-
  <div class="card">
   <p>واجهة محاكاة تعمل داخل المتصفح، وليست نظام تشغيل مستقلاً.</p>
   <p>الحسابات محلية على هذا الجهاز والمتصفح، ولا تتم مزامنتها عبر الإنترنت.</p>
+ </div>
+ <div class="card">
+  <h4>ما الجديد في 6.2؟</h4>
+  <p>• تصميم زجاجي مطوّر</p>
+  <p>• حركات انتقال للنوافذ</p>
+  <p>• شاشة قفل داخلية</p>
+  <p>• مركز تحكم سريع</p>
  </div>`;
 }
 
-/* البحث الشامل داخل حساب المستخدم الحالي */
+/* البحث الشامل */
 function showSearch(){
+ if(!currentUser||isLocked)return;
  $('searchPanel').classList.remove('hidden');
  $('searchInput').value='';
  $('searchResults').innerHTML='';
  $('searchInput').focus();
 }
-
-function hideSearch(){
- $('searchPanel').classList.add('hidden');
-}
+function hideSearch(){$('searchPanel').classList.add('hidden')}
 
 function runSearch(q){
  const box=$('searchResults');
  box.innerHTML='';
-
  q=q.trim().toLowerCase();
  if(!q)return;
 
  Object.keys(apps).forEach(id=>{
   if(apps[id][1].toLowerCase().includes(q)){
-   addResult(
-    box,
-    apps[id][0]+' '+apps[id][1],
-    ()=>{
-     hideSearch();
-     openApp(id);
-    }
-   );
+   addResult(box,apps[id][0]+' '+apps[id][1],()=>{
+    hideSearch();openApp(id);
+   });
   }
  });
 
  data.files.forEach((f,i)=>{
   if((f.name+' '+f.content).toLowerCase().includes(q)){
-   addResult(
-    box,
-    '📄 '+f.name,
-    ()=>{
-     hideSearch();
-     openApp('files');
-     setTimeout(()=>editFile(i),100);
-    }
-   );
+   addResult(box,'📄 '+f.name,()=>{
+    hideSearch();openApp('files');
+    setTimeout(()=>editFile(i),100);
+   });
   }
  });
 
  if(data.notes.toLowerCase().includes(q)){
-  addResult(
-   box,
-   '📝 نتيجة في المفكرة',
-   ()=>{
-    hideSearch();
-    openApp('notes');
-   }
-  );
+  addResult(box,'📝 نتيجة في المفكرة',()=>{
+   hideSearch();openApp('notes');
+  });
  }
 
- if(!box.children.length){
-  box.textContent='لا توجد نتائج.';
- }
+ if(!box.children.length)box.textContent='لا توجد نتائج.';
 }
 
 function addResult(box,text,fn){
  const d=document.createElement('div');
- d.className='result';
- d.textContent=text;
- d.onclick=fn;
+ d.className='result';d.textContent=text;d.onclick=fn;
  box.appendChild(d);
 }
 
@@ -1288,11 +1242,9 @@ renderLogin();
 
 if(currentUser&&users.some(u=>u.id===currentUser)){
  loadUser(currentUser);
-}
-else{
+}else{
  $('login').classList.remove('hidden');
 }
 </script>
-
 </body>
 </html>
