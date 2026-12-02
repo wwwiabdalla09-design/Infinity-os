@@ -945,6 +945,446 @@ else $('login').classList.remove('hidden');
 
 /* الصق كود 6.5 هنا */
 
+/* ==========================================
+   INFINITY S 6.5 — FLOATING CONTROL SYSTEM
+   ========================================== */
+
+(function InfinityS65() {
+  'use strict';
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #is65-bubble {
+      position:fixed;
+      z-index:180;
+      right:18px;
+      bottom:115px;
+      width:58px;
+      height:58px;
+      border-radius:50%;
+      border:1px solid #ffffff70;
+      background:linear-gradient(145deg,#ffffff55,#55c9ff22 45%,#111d45cc);
+      box-shadow:0 8px 30px #0008,inset 0 1px 8px #ffffff80,0 0 22px #55c9ff55;
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:27px;
+      color:white;
+      touch-action:none;
+      user-select:none;
+      cursor:grab;
+    }
+
+    #is65-panel {
+      position:fixed;
+      z-index:179;
+      right:14px;
+      bottom:184px;
+      width:min(310px,calc(100vw - 28px));
+      padding:16px;
+      border-radius:24px;
+      border:1px solid var(--border);
+      background:var(--panel);
+      color:var(--text);
+      backdrop-filter:blur(30px);
+      -webkit-backdrop-filter:blur(30px);
+      box-shadow:0 20px 65px #0008;
+      display:none;
+      animation:windowIn .22s ease;
+    }
+
+    #is65-panel.open { display:block; }
+
+    .is65-heading {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:13px;
+    }
+
+    .is65-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:9px;
+    }
+
+    .is65-tile {
+      min-height:76px;
+      border:1px solid var(--border);
+      border-radius:16px;
+      background:var(--glass);
+      color:var(--text);
+      padding:11px;
+      text-align:right;
+      font-size:13px;
+    }
+
+    .is65-tile:active {
+      transform:scale(.96);
+      background:var(--glass2);
+    }
+
+    .is65-tile strong {
+      display:block;
+      margin-top:8px;
+      color:var(--accent);
+      font-size:13px;
+    }
+
+    #is65-mouse {
+      position:fixed;
+      z-index:170;
+      left:50%;
+      top:50%;
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      border:2px solid #fff;
+      background:#55c9ff55;
+      box-shadow:0 0 0 5px #55c9ff30,0 0 20px #55c9ff;
+      display:none;
+      touch-action:none;
+      user-select:none;
+      pointer-events:auto;
+    }
+
+    #is65-mouse:after {
+      content:"";
+      position:absolute;
+      width:7px;
+      height:7px;
+      background:white;
+      border-radius:50%;
+      left:11px;
+      top:11px;
+    }
+
+    body.infinity-game-mode .window {
+      animation-duration:.12s;
+      transition-duration:.12s;
+    }
+
+    body.infinity-game-mode .app-icon {
+      transition-duration:.1s;
+    }
+
+    body.infinity-game-mode:after {
+      opacity:.04;
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      #is65-panel,#is65-bubble {
+        animation:none!important;
+        transition:none!important;
+      }
+    }
+  `;
+  document.head.appendChild(style);
+
+  const bubble = document.createElement('button');
+  bubble.id = 'is65-bubble';
+  bubble.type = 'button';
+  bubble.textContent = '∞';
+  bubble.setAttribute('aria-label','أدوات Infinity S العائمة');
+
+  const panel = document.createElement('div');
+  panel.id = 'is65-panel';
+  panel.innerHTML = `
+    <div class="is65-heading">
+      <strong style="color:var(--accent)">∞ INFINITY TOOLS 6.5</strong>
+      <button class="action" id="is65-close" type="button">✕</button>
+    </div>
+
+    <div class="card" style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between">
+        <span>🕒 الساعة</span>
+        <strong id="is65-time">--:--</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:12px">
+        <span>🔋 البطارية</span>
+        <strong id="is65-battery">غير متاحة</strong>
+      </div>
+    </div>
+
+    <div class="is65-grid">
+      <button class="is65-tile" id="is65-assistant">
+        🤖 المساعد
+        <strong>فتح المساعد</strong>
+      </button>
+
+      <button class="is65-tile" id="is65-game">
+        🎮 وضع الألعاب
+        <strong id="is65-game-status">متوقف</strong>
+      </button>
+
+      <button class="is65-tile" id="is65-mouse-toggle">
+        🖱️ الماوس العائم
+        <strong id="is65-mouse-status">متوقف</strong>
+      </button>
+
+      <button class="is65-tile" id="is65-lock">
+        🔒 الأمان
+        <strong>قفل النظام</strong>
+      </button>
+    </div>
+
+    <p class="muted" style="margin:12px 2px 0">
+      أدوات Infinity S التجريبية
+    </p>
+  `;
+
+  const mouse = document.createElement('div');
+  mouse.id = 'is65-mouse';
+  mouse.setAttribute('aria-label','المؤشر العائم');
+
+  document.body.append(bubble, panel, mouse);
+
+  let panelOpen = false;
+  let mouseEnabled = false;
+  let bubbleDragging = false;
+  let bubbleStartX = 0;
+  let bubbleStartY = 0;
+  let bubbleOriginX = 0;
+  let bubbleOriginY = 0;
+  let mouseDragging = false;
+  let mousePointerId = null;
+  let lastBubbleMove = 0;
+
+  function isDesktopVisible() {
+    return Boolean(
+      currentUser &&
+      !isLocked &&
+      $('login').classList.contains('hidden') &&
+      $('lockScreen').classList.contains('hidden')
+    );
+  }
+
+  function syncVisibility() {
+    const visible = isDesktopVisible();
+
+    bubble.style.display = visible ? 'flex' : 'none';
+
+    if (!visible) {
+      panel.classList.remove('open');
+      panelOpen = false;
+      mouse.style.display = 'none';
+      mouseEnabled = false;
+      document.body.classList.remove('infinity-game-mode');
+      $('is65-game-status').textContent = 'متوقف';
+      $('is65-mouse-status').textContent = 'متوقف';
+    } else if (mouseEnabled) {
+      mouse.style.display = 'block';
+    }
+  }
+
+  function togglePanel() {
+    if (!isDesktopVisible()) return;
+    panelOpen = !panelOpen;
+    panel.classList.toggle('open',panelOpen);
+  }
+
+  bubble.addEventListener('pointerdown',e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+    bubbleDragging = true;
+    bubbleStartX = e.clientX;
+    bubbleStartY = e.clientY;
+
+    const rect = bubble.getBoundingClientRect();
+    bubbleOriginX = rect.left;
+    bubbleOriginY = rect.top;
+
+    bubble.setPointerCapture(e.pointerId);
+  });
+
+  bubble.addEventListener('pointermove',e => {
+    if (!bubbleDragging) return;
+
+    const dx = e.clientX - bubbleStartX;
+    const dy = e.clientY - bubbleStartY;
+
+    if (Math.abs(dx) + Math.abs(dy) > 5) {
+      lastBubbleMove = Date.now();
+    }
+
+    const x = Math.max(5,Math.min(
+      window.innerWidth - bubble.offsetWidth - 5,
+      bubbleOriginX + dx
+    ));
+
+    const y = Math.max(55,Math.min(
+      window.innerHeight - bubble.offsetHeight - 85,
+      bubbleOriginY + dy
+    ));
+
+    bubble.style.left = x + 'px';
+    bubble.style.top = y + 'px';
+    bubble.style.right = 'auto';
+    bubble.style.bottom = 'auto';
+  });
+
+  function stopBubbleDrag() {
+    bubbleDragging = false;
+  }
+
+  bubble.addEventListener('pointerup',stopBubbleDrag);
+  bubble.addEventListener('pointercancel',stopBubbleDrag);
+
+  bubble.addEventListener('click',() => {
+    if (Date.now() - lastBubbleMove < 250) return;
+    togglePanel();
+  });
+
+  $('is65-close').onclick = () => {
+    panel.classList.remove('open');
+    panelOpen = false;
+  };
+
+  $('is65-assistant').onclick = () => {
+    panel.classList.remove('open');
+    panelOpen = false;
+    openApp('assistant');
+  };
+
+  $('is65-game').onclick = () => {
+    if (!isDesktopVisible()) return;
+
+    const enabled = document.body.classList.toggle('infinity-game-mode');
+    $('is65-game-status').textContent = enabled ? 'نشط' : 'متوقف';
+    toast(enabled ? 'تم تفعيل وضع الألعاب التجريبي' : 'تم إيقاف وضع الألعاب');
+  };
+
+  $('is65-mouse-toggle').onclick = () => {
+    if (!isDesktopVisible()) return;
+
+    mouseEnabled = !mouseEnabled;
+    mouse.style.display = mouseEnabled ? 'block' : 'none';
+    $('is65-mouse-status').textContent = mouseEnabled ? 'نشط' : 'متوقف';
+
+    toast(mouseEnabled
+      ? 'تم تشغيل الماوس العائم'
+      : 'تم إيقاف الماوس العائم');
+  };
+
+  $('is65-lock').onclick = () => {
+    panel.classList.remove('open');
+    panelOpen = false;
+    lockScreen();
+    syncVisibility();
+  };
+
+  mouse.addEventListener('pointerdown',e => {
+    if (!mouseEnabled || !isDesktopVisible()) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    mouseDragging = true;
+    mousePointerId = e.pointerId;
+    mouse.setPointerCapture(e.pointerId);
+  });
+
+  mouse.addEventListener('pointermove',e => {
+    if (!mouseDragging || e.pointerId !== mousePointerId) return;
+
+    const x = Math.max(0,Math.min(
+      window.innerWidth - mouse.offsetWidth,
+      e.clientX - mouse.offsetWidth / 2
+    ));
+
+    const y = Math.max(48,Math.min(
+      window.innerHeight - mouse.offsetHeight,
+      e.clientY - mouse.offsetHeight / 2
+    ));
+
+    mouse.style.left = x + 'px';
+    mouse.style.top = y + 'px';
+  });
+
+  function stopMouseDrag(e) {
+    if (mousePointerId !== null && e.pointerId !== mousePointerId) return;
+    mouseDragging = false;
+    mousePointerId = null;
+  }
+
+  mouse.addEventListener('pointerup',stopMouseDrag);
+  mouse.addEventListener('pointercancel',stopMouseDrag);
+
+  mouse.addEventListener('dblclick',e => {
+    if (!mouseEnabled || !isDesktopVisible()) return;
+
+    const x = e.clientX;
+    const y = e.clientY;
+
+    mouse.style.pointerEvents = 'none';
+    const target = document.elementFromPoint(x,y);
+    mouse.style.pointerEvents = 'auto';
+
+    if (target && target !== mouse && !mouse.contains(target)) {
+      target.click();
+    }
+  });
+
+  function updateFloatingClock() {
+    const now = new Date();
+    $('is65-time').textContent = now.toLocaleTimeString('ar', {
+      hour:'2-digit',
+      minute:'2-digit'
+    });
+  }
+
+  updateFloatingClock();
+  const floatingClockTimer = setInterval(updateFloatingClock,1000);
+
+  if (navigator.getBattery) {
+    navigator.getBattery().then(battery => {
+      function updateBattery() {
+        $('is65-battery').textContent =
+          Math.round(battery.level * 100) + '%';
+      }
+
+      updateBattery();
+      battery.addEventListener('levelchange',updateBattery);
+      battery.addEventListener('chargingchange',updateBattery);
+    }).catch(() => {
+      $('is65-battery').textContent = 'غير متاحة';
+    });
+  } else {
+    $('is65-battery').textContent = 'غير متاحة في Safari';
+  }
+
+  const visibilityObserver = new MutationObserver(syncVisibility);
+
+  visibilityObserver.observe($('login'),{
+    attributes:true,
+    attributeFilter:['class']
+  });
+
+  visibilityObserver.observe($('lockScreen'),{
+    attributes:true,
+    attributeFilter:['class']
+  });
+
+  syncVisibility();
+
+  window.addEventListener('resize',() => {
+    const rect = bubble.getBoundingClientRect();
+
+    if (rect.left + bubble.offsetWidth > window.innerWidth) {
+      bubble.style.left = Math.max(5,window.innerWidth - bubble.offsetWidth - 5) + 'px';
+    }
+
+    if (rect.top + bubble.offsetHeight > window.innerHeight) {
+      bubble.style.top = Math.max(55,window.innerHeight - bubble.offsetHeight - 85) + 'px';
+    }
+  });
+
+  console.log('Infinity S 6.5 Floating Tools initialized');
+})();
+
 </script>
 </body>
 </html>
