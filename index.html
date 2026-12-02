@@ -303,7 +303,73 @@ function clampWindow(w){
  w.style.top=top+'px';
 }
 
+
 function openApp(id){
+ if(!currentUser||isLocked)return;
+ if(id==='search'){showSearch();return}
+ if(!apps[id])return;
+
+ if(windows[id]){
+  const w=windows[id];
+  clearWindowTimer(id);
+  w.classList.remove('minimizing','closing','restoring');
+  w.style.display='flex';
+  clampWindow(w);
+  focusWindow(id);
+  renderTaskbar();
+  return;
+ }
+
+ const w=document.createElement('div');
+ w.className='window';
+ w.id='win-'+id;
+ w.style.zIndex=++zIndex;
+
+ w.innerHTML=`
+ <div class="win-head">
+  <span>${apps[id][0]} ${apps[id][1]}</span>
+  <div class="win-actions">
+   <button type="button" data-window-action="minimize" aria-label="تصغير">—</button>
+   <button type="button" data-window-action="maximize" aria-label="تكبير أو استعادة">□</button>
+   <button type="button" data-window-action="close" aria-label="إغلاق">×</button>
+  </div>
+ </div>
+ <div class="win-content" id="content-${id}"></div>
+ <div class="resize-handle" aria-label="تغيير حجم النافذة"></div>`;
+
+ // ربط أزرار النافذة بمستمعات أحداث مباشرة
+ w.querySelectorAll('[data-window-action]').forEach(button=>{
+  button.addEventListener('click',function(e){
+   e.preventDefault();
+   e.stopPropagation();
+
+   const action=this.dataset.windowAction;
+
+   if(action==='minimize'){
+    minimizeApp(id);
+   }else if(action==='maximize'){
+    maximizeApp(id);
+   }else if(action==='close'){
+    closeApp(id);
+   }
+  });
+ });
+
+ document.body.appendChild(w);
+ windows[id]=w;
+
+ makeDraggable(w);
+ makeResizable(w);
+
+ w.addEventListener('pointerdown',()=>{
+  if(windows[id]===w)focusWindow(id);
+ });
+
+ focusWindow(id);
+ renderApp(id);
+ renderTaskbar();
+}
+
  if(!currentUser||isLocked)return;
  if(id==='search'){showSearch();return}
  if(!apps[id])return;
