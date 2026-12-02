@@ -370,50 +370,6 @@ function openApp(id){
  renderTaskbar();
 }
 
- if(!currentUser||isLocked)return;
- if(id==='search'){showSearch();return}
- if(!apps[id])return;
-
- if(windows[id]){
-  const w=windows[id];
-  clearWindowTimer(id);
-  w.classList.remove('minimizing','closing','restoring');
-  w.style.display='flex';
-  clampWindow(w);
-  focusWindow(id);
-  renderTaskbar();
-  return;
- }
-
- const w=document.createElement('div');
- w.className='window';
- w.id='win-'+id;
- w.style.zIndex=++zIndex;
- w.innerHTML=`
- <div class="win-head">
- <span>${apps[id][0]} ${apps[id][1]}</span>
- <div class="win-actions">
- <button aria-label="تصغير" onclick="minimizeApp('${id}')">—</button>
- <button aria-label="تكبير أو استعادة" onclick="maximizeApp('${id}')">□</button>
- <button aria-label="إغلاق" onclick="closeApp('${id}')">×</button>
- </div></div>
- <div class="win-content" id="content-${id}"></div>
- <div class="resize-handle" aria-label="تغيير حجم النافذة"></div>`;
-
- document.body.appendChild(w);
- windows[id]=w;
- makeDraggable(w);
- makeResizable(w);
-
- w.addEventListener('pointerdown',()=>{
-  if(windows[id]===w)focusWindow(id);
- });
-
- focusWindow(id);
- renderApp(id);
- renderTaskbar();
-}
-
 function closeApp(id){
  const w=windows[id];if(!w)return;
  clearWindowTimer(id);
