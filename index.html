@@ -176,7 +176,23 @@ let currentUser=localStorage.getItem('infinityCurrentUser')||'';
 let selectedAvatar='👨‍🚀',windows={},zIndex=50,activeWindow='',data={},isLocked=false;
 let windowTimers={};
 
-function defaultData(){return{files:[],notes:'',theme:'dark',wallpaper:'space',pinned:['assistant','files','notes','settings'],notifications:[],accent:'#55c9ff',iconSize:30}}
+function defaultData(){
+ return{
+  files:[],
+  notes:'',
+  theme:'dark',
+  wallpaper:'space',
+  pinned:['assistant','files','notes','settings'],
+  notifications:[],
+  accent:'#55c9ff',
+  iconSize:30,
+
+  // Infinity S 6.6
+  bubbleStyle:'glass',
+  bubbleColor:'#55c9ff',
+  bubbleSize:58
+ };
+}
 
 function migrateOldData(){
  if(localStorage.getItem('infinity6Migrated'))return;
@@ -742,6 +758,31 @@ function settingsApp(c){
  <div class="card"><h4>الخلفية</h4><button class="action" onclick="setWallpaper('space')">فضاء 🌌</button><button class="action" onclick="setWallpaper('ocean')">محيط 🌊</button><button class="action" onclick="setWallpaper('purple')">بنفسجي 💜</button><button class="action" onclick="setWallpaper('sunset')">غروب 🌅</button><button class="action" onclick="setWallpaper('black')">أسود ⚫</button></div>
  <div class="card"><h4>لون النظام</h4><button class="action" onclick="setAccent('#55c9ff')">أزرق</button><button class="action" onclick="setAccent('#b58aff')">بنفسجي</button><button class="action" onclick="setAccent('#55e0a3')">أخضر</button><button class="action" onclick="setAccent('#ffad67')">برتقالي</button></div>
  <div class="card"><h4>حجم الأيقونات</h4><button class="action" onclick="setIconSize(25)">صغير</button><button class="action" onclick="setIconSize(30)">متوسط</button><button class="action" onclick="setIconSize(38)">كبير</button></div>
+<div class="card">
+ <h4>✨ تخصيص الفقاعة العائمة</h4>
+
+ <p class="muted">شكل الفقاعة</p>
+ <button class="action" onclick="setBubbleStyle('glass')">🫧 زجاجي</button>
+ <button class="action" onclick="setBubbleStyle('neon')">💠 نيون</button>
+ <button class="action" onclick="setBubbleStyle('matte')">⚫ مطفأ</button>
+
+ <hr style="border-color:var(--border);margin:13px 0">
+
+ <p class="muted">لون الفقاعة</p>
+ <button class="action" onclick="setBubbleColor('#55c9ff')">🔵 أزرق</button>
+ <button class="action" onclick="setBubbleColor('#b58aff')">🟣 بنفسجي</button>
+ <button class="action" onclick="setBubbleColor('#55e0a3')">🟢 أخضر</button>
+ <button class="action" onclick="setBubbleColor('#ffad67')">🟠 برتقالي</button>
+
+ <hr style="border-color:var(--border);margin:13px 0">
+
+ <p class="muted">حجم الفقاعة</p>
+ <button class="action" onclick="setBubbleSize(48)">صغير</button>
+ <button class="action" onclick="setBubbleSize(58)">متوسط</button>
+ <button class="action" onclick="setBubbleSize(68)">كبير</button>
+
+ <p class="muted">يتم حفظ التخصيص تلقائياً في حسابك.</p>
+</div>
  <div class="card"><h4>التطبيقات المثبتة</h4><div id="pinList"></div></div>
  <button class="action" onclick="switchUser()">تبديل المستخدم</button><button class="action" onclick="lockScreen()">قفل الشاشة 🔒</button>`;
  renderPinList();
@@ -750,7 +791,47 @@ function setTheme(t){data.theme=t;saveData();applyUserSettings();toast('تم ت�
 function setWallpaper(w){data.wallpaper=w;saveData();applyUserSettings();toast('تم تغيير الخلفية')}
 function setAccent(a){data.accent=a;saveData();applyUserSettings();toast('تم تغيير اللون')}
 function setIconSize(n){data.iconSize=n;saveData();applyUserSettings();toast('تم تغيير حجم الأيقونات')}
-function renderPinList(){
+/* Infinity S 6.6 — Bubble Customization */
+
+function setBubbleStyle(style){
+ if(!['glass','neon','matte'].includes(style))return;
+ data.bubbleStyle=style;
+ saveData();
+
+ if(window.infinityS65ApplySettings){
+  window.infinityS65ApplySettings();
+ }
+
+ toast('تم تغيير شكل الفقاعة');
+}
+
+function setBubbleColor(color){
+ const allowed=['#55c9ff','#b58aff','#55e0a3','#ffad67'];
+ if(!allowed.includes(color))return;
+
+ data.bubbleColor=color;
+ saveData();
+
+ if(window.infinityS65ApplySettings){
+  window.infinityS65ApplySettings();
+ }
+
+ toast('تم تغيير لون الفقاعة');
+}
+
+function setBubbleSize(size){
+ if(![48,58,68].includes(size))return;
+
+ data.bubbleSize=size;
+ saveData();
+
+ if(window.infinityS65ApplySettings){
+  window.infinityS65ApplySettings();
+ }
+
+ toast('تم تغيير حجم الفقاعة');
+}
+ function renderPinList(){
  const box=$('pinList');if(!box)return;box.innerHTML='';
  Object.keys(apps).forEach(id=>{
   const label=document.createElement('label');
@@ -1140,7 +1221,43 @@ else $('login').classList.remove('hidden');
   mouse.setAttribute('aria-label','المؤشر العائم');
 
   document.body.append(bubble, panel, mouse);
+/* تطبيق إعدادات الفقاعة — Infinity S 6.6 */
 
+function applyFloatingSettings(){
+ const color=data.bubbleColor||'#55c9ff';
+ const size=Number(data.bubbleSize)||58;
+ const styleName=data.bubbleStyle||'glass';
+
+ bubble.style.width=size+'px';
+ bubble.style.height=size+'px';
+ bubble.style.fontSize=Math.round(size*.47)+'px';
+ bubble.style.borderColor=color+'99';
+
+ if(styleName==='neon'){
+  bubble.style.background=
+   `linear-gradient(145deg,${color}88,#08142c)`;
+
+  bubble.style.boxShadow=
+   `0 0 12px ${color},0 0 30px ${color}88,inset 0 1px 8px #ffffff80`;
+
+ }else if(styleName==='matte'){
+  bubble.style.background=
+   `linear-gradient(145deg,${color},${color}99)`;
+
+  bubble.style.boxShadow=
+   '0 8px 25px #0008,inset 0 1px 3px #ffffff55';
+
+ }else{
+  bubble.style.background=
+   `linear-gradient(145deg,#ffffff66,${color}44 45%,#111d45cc)`;
+
+  bubble.style.boxShadow=
+   `0 8px 30px #0008,inset 0 1px 8px #ffffff80,0 0 22px ${color}88`;
+ }
+}
+
+window.infinityS65ApplySettings=applyFloatingSettings;
+applyFloatingSettings();
   let panelOpen = false;
   let mouseEnabled = false;
   let bubbleDragging = false;
