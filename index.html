@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#080d20">
-<title>Infinity S 6.4</title>
+<title>Infinity S 6.6</title>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#080d20;--panel:rgba(18,28,55,.82);--glass:rgba(255,255,255,.075);--glass2:rgba(255,255,255,.13);--border:rgba(255,255,255,.17);--text:#f5f7ff;--muted:#aab5d3;--accent:#55c9ff;--shadow:0 24px 70px #0006}
@@ -105,7 +105,7 @@ textarea.field{min-height:130px;resize:vertical}
 
 <div id="login"><div class="login-box">
 <div style="font-size:65px;color:#55c9ff">∞</div><h1 style="margin:5px">INFINITY S</h1>
-<p class="muted">الإصدار 6.4 — Advanced Window Experience</p><h3>اختر ملفك الشخصي</h3>
+<p class="muted">الإصدار 6.6 — Advanced Window Experience</p><h3>اختر ملفك الشخصي</h3>
 <div id="loginUsers" class="user-list"></div>
 <button class="action primary" onclick="showCreateUser()">＋ إنشاء مستخدم جديد</button>
 <div id="createUserBox" class="hidden"><hr style="border-color:#ffffff22;margin:17px 0"><h3>إنشاء حساب</h3>
@@ -375,7 +375,7 @@ function openApp(id){
  </div>
  <div class="win-content" id="content-${id}"></div>
  <div class="resize-handle" aria-label="تغيير حجم النافذة"></div>`;
-// نظام تحكم مباشر بأزرار النوافذ — Infinity S 6.5
+// نظام تحكم مباشر بأزرار النوافذ — Infinity S 6.6
 w.querySelectorAll('[data-window-action]').forEach(button=>{
  let lastPointerAction=0;
 
@@ -1024,7 +1024,7 @@ renderLogin();
 if(currentUser&&users.some(u=>u.id===currentUser))loadUser(currentUser);
 else $('login').classList.remove('hidden');
 
-/* الصق كود 6.5 هنا */
+/* الصق كود 6.6 هنا */
 
 /* ==========================================
    INFINITY S 6.5 — FLOATING CONTROL SYSTEM
@@ -1174,7 +1174,7 @@ else $('login').classList.remove('hidden');
   panel.id = 'is65-panel';
   panel.innerHTML = `
     <div class="is65-heading">
-      <strong style="color:var(--accent)">∞ INFINITY TOOLS 6.5</strong>
+      <strong style="color:var(--accent)">∞ INFINITY TOOLS 6.6</strong>
       <button class="action" id="is65-close" type="button">✕</button>
     </div>
 
@@ -1499,7 +1499,7 @@ applyFloatingSettings();
     }
   });
 
-  console.log('Infinity S 6.5 Floating Tools initialized');
+  console.log('Infinity S 6.6 Floating Tools initialized');
 })();
 
 </script>
