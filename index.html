@@ -312,7 +312,7 @@ function clock(){
 }
 setInterval(clock,1000);clock();
 
-/* محرك النوافذ — الإصدار 6.4 */
+/* محرك النوافذ — الإصدار 6.6 */
 
 function focusWindow(id){
  const w=windows[id];
@@ -762,30 +762,48 @@ function settingsApp(c){
  <h4>✨ تخصيص الفقاعة العائمة</h4>
 
  <p class="muted">شكل الفقاعة</p>
- <button class="action" onclick="setBubbleStyle('glass')">🫧 زجاجي</button>
- <button class="action" onclick="setBubbleStyle('neon')">💠 نيون</button>
- <button class="action" onclick="setBubbleStyle('matte')">⚫ مطفأ</button>
+ <button class="action" data-bubble-style="glass">🫧 زجاجي</button>
+<button class="action" data-bubble-style="neon">💠 نيون</button>
+<button class="action" data-bubble-style="matte">⚫ مطفأ</button>
 
- <hr style="border-color:var(--border);margin:13px 0">
+<hr style="border-color:var(--border);margin:13px 0">
 
- <p class="muted">لون الفقاعة</p>
- <button class="action" onclick="setBubbleColor('#55c9ff')">🔵 أزرق</button>
- <button class="action" onclick="setBubbleColor('#b58aff')">🟣 بنفسجي</button>
- <button class="action" onclick="setBubbleColor('#55e0a3')">🟢 أخضر</button>
- <button class="action" onclick="setBubbleColor('#ffad67')">🟠 برتقالي</button>
+<p class="muted">لون الفقاعة</p>
+<button class="action" data-bubble-color="#55c9ff">🔵 أزرق</button>
+<button class="action" data-bubble-color="#b58aff">🟣 بنفسجي</button>
+<button class="action" data-bubble-color="#55e0a3">🟢 أخضر</button>
+<button class="action" data-bubble-color="#ffad67">🟠 برتقالي</button>
 
- <hr style="border-color:var(--border);margin:13px 0">
+<hr style="border-color:var(--border);margin:13px 0">
 
- <p class="muted">حجم الفقاعة</p>
- <button class="action" onclick="setBubbleSize(48)">صغير</button>
- <button class="action" onclick="setBubbleSize(58)">متوسط</button>
- <button class="action" onclick="setBubbleSize(68)">كبير</button>
+<p class="muted">حجم الفقاعة</p>
+<button class="action" data-bubble-size="48">صغير</button>
+<button class="action" data-bubble-size="58">متوسط</button>
+<button class="action" data-bubble-size="68">كبير</button>
 
  <p class="muted">يتم حفظ التخصيص تلقائياً في حسابك.</p>
 </div>
  <div class="card"><h4>التطبيقات المثبتة</h4><div id="pinList"></div></div>
  <button class="action" onclick="switchUser()">تبديل المستخدم</button><button class="action" onclick="lockScreen()">قفل الشاشة 🔒</button>`;
- renderPinList();
+ c.querySelectorAll('[data-bubble-style]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    setBubbleStyle(button.dataset.bubbleStyle);
+  });
+});
+
+c.querySelectorAll('[data-bubble-color]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    setBubbleColor(button.dataset.bubbleColor);
+  });
+});
+
+c.querySelectorAll('[data-bubble-size]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    setBubbleSize(Number(button.dataset.bubbleSize));
+  });
+});
+
+renderPinList();
 }
 function setTheme(t){data.theme=t;saveData();applyUserSettings();toast('تم تغيير المظهر')}
 function setWallpaper(w){data.wallpaper=w;saveData();applyUserSettings();toast('تم تغيير الخلفية')}
