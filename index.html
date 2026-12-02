@@ -43,7 +43,31 @@ textarea.field{min-height:130px;resize:vertical}
 .win-head{height:48px;flex-shrink:0;padding:0 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);font-weight:bold;background:#ffffff08;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .win-head:active{cursor:grabbing}
 .win-actions{display:flex;gap:6px}
-.win-actions button{width:30px;height:30px;border:1px solid var(--border);border-radius:10px;background:var(--glass);touch-action:manipulation}
+.win-actions{
+ display:flex;
+ gap:6px;
+ position:relative;
+ z-index:10;
+ pointer-events:auto;
+}
+.win-actions button{
+ width:34px;
+ height:34px;
+ flex-shrink:0;
+ border:1px solid var(--border);
+ border-radius:10px;
+ background:var(--glass);
+ touch-action:manipulation;
+ pointer-events:auto;
+ position:relative;
+ z-index:11;
+ user-select:none;
+ -webkit-user-select:none;
+}
+.win-actions button:active{
+ background:var(--accent);
+ color:#071326;
+}
 .win-actions button:active{background:var(--accent);color:#071326}
 .win-content{padding:14px;overflow:auto;flex:1;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .resize-handle{position:absolute;bottom:0;left:0;width:34px;height:34px;z-index:5;cursor:nesw-resize;touch-action:none}
