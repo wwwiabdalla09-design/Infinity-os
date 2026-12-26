@@ -218,7 +218,7 @@ export function WindowManager({ isMobile }: { isMobile: boolean }) {
   const list = Object.values(windows).filter((w): w is WindowInstance => Boolean(w));
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-40">
+    <div className="pointer-events-auto fixed inset-0 z-40">
       {list.map((win) => (
         <WindowFrame key={win.id} win={win} isMobile={isMobile} isActive={activeId === win.id} />
       ))}
