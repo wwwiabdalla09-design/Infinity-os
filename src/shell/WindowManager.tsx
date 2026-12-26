@@ -35,7 +35,7 @@ function WindowFrame({ win, isMobile, isActive }: { win: WindowInstance; isMobil
         <article
           inert={win.minimized}
           aria-hidden={win.minimized}
-    
+    onPointerDown={() => focusApp(win.id, isMobile)}
           className={`glass-elevated sheet-in pointer-events-auto fixed bottom-0 left-0 right-0 flex flex-col overflow-hidden rounded-t-[28px] border-x-0 border-b-0 ${
             win.minimized ? 'pointer-events-none opacity-0' : 'opacity-100'
           } ${isActive ? 'glass-elevated-active' : ''}`}
