@@ -21,7 +21,7 @@ interface SettingsStore extends LocalSettings {
   setPulseSize: (size: number) => void;
   togglePinnedApp: (appId: AppId) => void;
   setWelcomeSeen: (seen: boolean) => void;
-  hydrateFromMigration: (partial: Partial<LocalSettings>) => void;
+  hydrateFromMigration: (partial: Partial<LocalSettings>) => boolean;
 }
 
 const initial: LocalSettings = {
@@ -29,8 +29,8 @@ const initial: LocalSettings = {
   ...localAdapter.get<Partial<LocalSettings>>('settings', {}),
 };
 
-function persist(state: SettingsStore) {
-  localAdapter.set<LocalSettings>('settings', {
+function persist(state: SettingsStore): boolean {
+  return localAdapter.set<LocalSettings>('settings', {
     theme: state.theme,
     accent: state.accent,
     performanceMode: state.performanceMode,
@@ -79,7 +79,8 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
     persist(get());
   },
   hydrateFromMigration: (partial) => {
-    set((s) => ({ ...s, ...partial }));
-    persist(get());
+  set((s) => ({ ...s, ...partial }));
+  return persist(get());
+},
   },
 }));
