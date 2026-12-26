@@ -11,6 +11,7 @@ interface CommandItem {
   title: string;
   subtitle: string;
   tag: string;
+  searchText?: string;
   icon: AppId | 'eco';
   run: () => void;
 }
@@ -109,6 +110,7 @@ export function CommandPortal({ isMobile, focusSignal, onReplayWelcome }: Props)
             id: `file-${f.id}`,
             title: f.name,
             subtitle: `ملف في مجلد ${f.folder}`,
+            searchText: f.content,
             tag: 'ملف',
             icon: 'files',
             run: () => openApp('files', APP_REGISTRY.files.defaultSize, isMobile),
@@ -120,13 +122,14 @@ export function CommandPortal({ isMobile, focusSignal, onReplayWelcome }: Props)
           id: 'note-hit',
           title: 'نتيجة مطابقة داخل المفكرة',
           subtitle: 'اضغط للانتقال إلى المفكرة السريعة',
+          searchText: notes,
           tag: 'مفكرة',
           icon: 'notes',
           run: () => openApp('notes', APP_REGISTRY.notes.defaultSize, isMobile),
         });
       }
       return base.filter((item) =>
-        (item.title + ' ' + item.subtitle + ' ' + item.tag).toLowerCase().includes(q),
+        (item.title + ' ' + item.subtitle + ' ' + item.tag + ' ' + (item.searchText ?? '')).toLowerCase().includes(q),
       );
     }
 
