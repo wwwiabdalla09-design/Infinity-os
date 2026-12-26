@@ -21,7 +21,7 @@ interface WindowStore {
   closeApp: (id: AppId) => void;
   minimizeApp: (id: AppId) => void;
   toggleMaximize: (id: AppId) => void;
-  focusApp: (id: AppId) => void;
+  focusApp: (id: AppId, isMobile?: boolean) => void;
   updateGeometry: (id: AppId, geom: { x: number; y: number; w: number; h: number }) => void;
   minimizeAll: () => void;
   arrangeAll: () => void;
@@ -134,13 +134,20 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
     }
   },
 
-  focusApp: (id) => {
+  focusApp: (id, isMobile = false) => {
     const win = get().windows[id];
     if (!win) return;
     if (get().activeId === id && !win.minimized) return;
     const nextZ = get().topZ + 1;
+    const windows = { ...get().windows };
+    if (isMobile) {
+      for (const key of Object.keys(windows) as AppId[]) {
+        const other = windows[key];
+        if (other && key !== id) windows[key] = { ...other, minimized: true };
+      }
+    }
     set({
-      windows: { ...get().windows, [id]: { ...win, z: nextZ, minimized: false } },
+      windows: { ...windows, [id]: { ...win, z: nextZ, minimized: false } },
       activeId: id,
       topZ: nextZ,
     });
@@ -163,7 +170,7 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
   },
 
   arrangeAll: () => {
-    const ids = Object.keys(get().windows) as AppId[];
+    const ids = (Object.keys(get().windows) as AppId[]).filter((id) => !get().windows[id]?.minimized);
     if (!ids.length) return;
     const vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
     const vh = typeof window !== 'undefined' ? window.innerHeight : 800;

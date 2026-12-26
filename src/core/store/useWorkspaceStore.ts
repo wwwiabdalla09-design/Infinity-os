@@ -56,17 +56,19 @@ interface WorkspaceStore extends WorkspaceSnapshot {
 const persisted = localAdapter.get<Partial<WorkspaceSnapshot>>('workspace', {});
 
 function saveWorkspace(s: WorkspaceStore) {
-  localAdapter.set<WorkspaceSnapshot>('workspace', {
+  const saved = localAdapter.set<WorkspaceSnapshot>('workspace', {
     files: s.files,
     notes: s.notes,
     notifications: s.notifications,
   });
+  if (!saved) s.showToast('تعذر الحفظ المحلي؛ قد تضيع التغييرات بعد إعادة التشغيل');
+  return saved;
 }
 
 let toastTimer: number | undefined;
 
 export const useWorkspaceStore = create<WorkspaceStore>((set, get) => ({
-  files: persisted.files && persisted.files.length > 0 ? persisted.files : SEED_FILES,
+  files: Array.isArray(persisted.files) ? persisted.files : SEED_FILES,
   notes:
     typeof persisted.notes === 'string'
       ? persisted.notes
@@ -79,27 +81,34 @@ export const useWorkspaceStore = create<WorkspaceStore>((set, get) => ({
     if (typeof window === 'undefined') return;
     if (localAdapter.get<boolean>(APP_CONFIG.legacyMigratedKey, false)) return;
     const legacy = readLegacyV66Data(window.localStorage);
-    localAdapter.set(APP_CONFIG.legacyMigratedKey, true);
-    if (!legacy.migrated) return;
+    if (!legacy.migrated) {
+      localAdapter.set(APP_CONFIG.legacyMigratedKey, true);
+      return;
+    }
 
-    const mergedFiles = [...legacy.files, ...get().files];
-    const nextNotes = legacy.notes.trim() ? legacy.notes : get().notes;
-    const nextNotifs = [...legacy.notifications, ...get().notifications].slice(0, 25);
+    const current = get();
+    const mergedFiles = [...current.files, ...legacy.files.filter((f) => !current.files.some((existing) => existing.id === f.id))];
+    const nextNotes = typeof persisted.notes === 'string' ? current.notes : (legacy.notes.trim() ? legacy.notes : current.notes);
+    const nextNotifs = [...current.notifications, ...legacy.notifications.filter((n) => !current.notifications.some((existing) => existing.id === n.id))].slice(0, 25);
 
     set({
       files: mergedFiles,
       notes: nextNotes,
       notifications: nextNotifs,
-      migratedFromV66: true,
     });
-    saveWorkspace(get());
+    if (!saveWorkspace(get())) return;
 
-    useSettingsStore.getState().hydrateFromMigration({
+    const settingsSaved = useSettingsStore.getState().hydrateFromMigration({
       ...(legacy.theme ? { theme: legacy.theme } : {}),
       ...(legacy.accent ? { accent: legacy.accent } : {}),
       ...(legacy.pinnedApps ? { pinnedApps: legacy.pinnedApps } : {}),
     });
+    if (!settingsSaved || !localAdapter.set(APP_CONFIG.legacyMigratedKey, true)) {
+      get().showToast('لم يكتمل حفظ الترحيل؛ ستتم إعادة المحاولة');
+      return;
+    }
 
+    set({ migratedFromV66: true });
     get().showToast(`تم استيراد ${legacy.files.length} ملف من الإصدار 6.6 بأمان`);
   },
 
@@ -153,6 +162,7 @@ export const useWorkspaceStore = create<WorkspaceStore>((set, get) => ({
 
   showToast: (msg) => {
     set({ toast: msg });
+    if (typeof window === 'undefined') return;
     if (toastTimer !== undefined) window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => set({ toast: null }), 2200);
   },
